@@ -3,405 +3,302 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кафе Adagio — Гомель, пр-т Ленина, 3</title>
-  <meta name="description" content="Кафе Adagio в центре Гомеля возле набережной: европейская и авторская кухня, обеденное меню, живая музыка по пятницам и субботам, банкеты до 65 гостей и караоке-зал.">
-  <meta property="og:title" content="Кафе Adagio — Гомель, пр-т Ленина, 3">
-  <meta property="og:description" content="Европейская кухня, живая музыка, два зала для банкетов и бронь столиков онлайн.">
+  <title>Adagio — кафе на проспекте Ленина, 3 · Гомель</title>
+  <meta name="description" content="Кафе Adagio в центре Гомеля: европейская и японская кухня, обеды 12:00–16:00, живая музыка по пятницам и субботам, банкеты до 65 гостей и караоке-зал.">
+  <meta property="og:title" content="Adagio — кафе и живая музыка в Гомеле">
+  <meta property="og:description" content="Проспект Ленина, 3. Интерактивный выбор зала, меню и быстрая бронь столика на выходные.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Mulish:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=PT+Root+UI:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="container header-grid">
-      <nav class="nav nav-left" id="main-nav" aria-label="Навигация">
-        <a href="#menu">Меню</a>
-        <a href="#halls">Залы и банкеты</a>
-        <a href="#reserve">Бронь и карта</a>
+  <header class="float-head">
+    <div class="container float-head-inner">
+      <a href="#top" class="mini-mark">Adagio <span>/ Ленина, 3</span></a>
+
+      <nav class="mini-nav" aria-label="Разделы">
+        <a href="#rhythm">Ритм дня</a>
+        <a href="#floorplan">Залы</a>
+        <a href="#sheet">Меню</a>
+        <a href="#visit">Адрес</a>
       </nav>
 
-      <a href="#top" class="wordmark">
-        <span class="wordmark-title">ADAGIO</span>
-        <span class="wordmark-sub">кафе · пр-т Ленина, 3</span>
-      </a>
-
-      <div class="header-right">
-        <a href="tel:+375293200555" class="header-tel">+375 (29) 320-05-55</a>
-        <a href="#reserve" class="btn btn-brass btn-sm">Забронировать</a>
-        <button type="button" class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+      <div class="head-right">
+        <span class="open-badge" id="live-status">Сегодня · до 23:00</span>
+        <button type="button" class="btn-book" data-open-drawer="Столик на ужин">Бронь стола</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="poster-hero">
+    <section class="cover">
+      <div class="container cover-inner">
+        <div class="cover-meta">
+          <span>Гомель · Центральный район</span>
+          <span class="tempo-mark" aria-hidden="true">♩ = 66 · adagio</span>
+          <a href="tel:+375293200555">+375 (29) 320-05-55</a>
+        </div>
+
+        <div class="cover-center">
+          <p class="phonetic">/ aˈdaːdʒo / — неспешно, в спокойном темпе</p>
+          <h1 class="cover-title">Adagio</h1>
+          <p class="cover-sub">
+            Кафе на проспекте Ленина, 3: европейская и японская кухня, обеды по будням, караоке-зал и вечера с живой музыкой каждую пятницу и субботу.
+          </p>
+          <div class="cover-actions">
+            <button type="button" class="btn-solid" data-open-drawer="Столик на ужин">Забронировать столик</button>
+            <a href="#floorplan" class="btn-text">Выбрать зал на схеме ↓</a>
+          </div>
+        </div>
+
+        <div class="cover-strip">
+          <div class="strip-cell">
+            <span class="strip-k">Обеды</span>
+            <span class="strip-v">Пн–Пт · 12:00–16:00</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-k">Живая музыка</span>
+            <span class="strip-v">Пт–Сб · с 20:00 до 01:00</span>
+          </div>
+          <div class="strip-cell">
+            <span class="strip-k">Банкеты</span>
+            <span class="strip-v">Два зала · до 65 и до 25 гостей</span>
+          </div>
+          <div class="strip-cell strip-cell--warn">
+            <span class="strip-k">На выходные</span>
+            <span class="strip-v">Лучше бронировать заранее</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rhythm" class="band">
       <div class="container">
-        <div class="poster-frame">
-          <div class="poster-top">
-            <span>Гомель · пр-т Ленина, 3 (возле набережной)</span>
-            <span>Пн–Чт 11:00–23:00 · Пт 11:00–01:00 · Сб 12:00–01:00</span>
+        <div class="rhythm-head">
+          <span class="mono-kicker">01 · Ритм заведения</span>
+          <h2>Три сценария одного дня на Ленина, 3</h2>
+        </div>
+
+        <div class="rhythm-bar" role="tablist" aria-label="Время суток в Adagio">
+          <button type="button" class="rhythm-step is-active" data-rhythm="lunch" role="tab" aria-selected="true">
+            <span class="r-time">12:00 — 16:00</span>
+            <strong>Обед в центре</strong>
+          </button>
+          <button type="button" class="rhythm-step" data-rhythm="dinner" role="tab" aria-selected="false">
+            <span class="r-time">17:00 — 20:00</span>
+            <strong>Спокойный ужин</strong>
+          </button>
+          <button type="button" class="rhythm-step" data-rhythm="live" role="tab" aria-selected="false">
+            <span class="r-time">20:00 — 01:00</span>
+            <strong>Пт–Сб · Живая музыка</strong>
+          </button>
+        </div>
+
+        <div class="rhythm-stage">
+          <div class="rhythm-copy" id="rhythm-copy">
+            <span class="r-badge" id="r-badge">Будние дни · быстрая подача</span>
+            <h3 id="r-title">Деловой обед без суеты в двух минутах от набережной</h3>
+            <p id="r-text">Отдельное обеденное меню с горячими супами, салатами и сытными вторыми блюдами. Удобно зайти в перерыв на 35–40 минут и спокойно переговорить с коллегами.</p>
+            <div class="r-tags" id="r-tags">
+              <span>Суп дня</span>
+              <span>Салаты</span>
+              <span>Горячее</span>
+              <span>Авторский чай</span>
+            </div>
           </div>
 
-          <div class="poster-grid">
-            <div class="poster-copy">
-              <span class="eyebrow">Авторская и европейская кухня</span>
-              <h1>Уютные ужины, живая музыка и банкеты в центре Гомеля</h1>
-              <p class="poster-lead">
-                Два отдельных зала для праздников, обеденное меню по будням, бар с авторскими коктейлями и живые выступления каждую пятницу и субботу.
-              </p>
-              <div class="poster-actions">
-                <a href="#reserve" class="btn btn-brass" data-mode-jump="table">Забронировать столик</a>
-                <a href="#reserve" class="btn btn-line" data-mode-jump="banquet">Рассчитать банкет</a>
-              </div>
-            </div>
-
-            <div class="poster-photo-slot" role="img" aria-label="Здесь может быть фото зала или фирменных блюд кафе Adagio">
-              <div class="slot-inner">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-                <strong>Здесь может быть фотография вашего зала или блюд...</strong>
-                <span>Интерьер, сервировка, летняя терраса или вечерняя сцена Adagio</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="poster-facts">
-            <div class="fact">
-              <strong>До 65 гостей</strong>
-              <span>Основной зал со сценой и танцполом</span>
-            </div>
-            <div class="fact">
-              <strong>18–25 гостей</strong>
-              <span>Малый камерный зал с караоке</span>
-            </div>
-            <div class="fact">
-              <strong>Пт и Сб до 01:00</strong>
-              <span>Живая музыка и вечерняя программа</span>
+          <div class="rhythm-visual" role="img" aria-label="Место под живую фотографию зала или блюд Adagio">
+            <div class="photo-cue">
+              <span class="cue-num" id="r-cue-num">Фото 01</span>
+              <strong id="r-cue-title">Здесь разместим ваше фото обеденной подачи или дневного зала</strong>
+              <span>Подставим реальные снимки из вашего Instagram или проведём быструю загрузку</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="menu" class="section">
+    <section id="floorplan" class="band band-ink">
       <div class="container">
-        <div class="section-head">
+        <div class="floor-head">
           <div>
-            <span class="eyebrow">Карта кухни и бара</span>
-            <h2>Меню кафе</h2>
+            <span class="mono-kicker mono-kicker--light">02 · Интерактивная схема пространств</span>
+            <h2>Выберите зону на плане кафе</h2>
           </div>
-          <p class="section-note">Позиции и цены показаны как пример вёрстки — при запуске загрузим ваше актуальное меню и ланчи.</p>
+          <p class="floor-note">Нажмите на нужный зал на схеме — увидите вместимость, формат и сможете сразу забронировать его под дату.</p>
         </div>
 
-        <div class="menu-tabs" role="tablist" aria-label="Разделы меню">
-          <button type="button" class="m-tab is-active" data-tab="main" role="tab" aria-selected="true">Основное меню</button>
-          <button type="button" class="m-tab" data-tab="lunch" role="tab" aria-selected="false">Обеденное</button>
-          <button type="button" class="m-tab" data-tab="bar" role="tab" aria-selected="false">Бар и коктейли</button>
-          <button type="button" class="m-tab" data-tab="banquet" role="tab" aria-selected="false">Банкетное</button>
+        <div class="floor-grid">
+          <div class="floor-svg-box">
+            <svg viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Схема зон кафе Adagio">
+              <rect x="16" y="16" width="528" height="328" rx="4" stroke="rgba(244,239,230,0.22)" stroke-width="1.2"/>
+
+              <g class="zone-shape is-active" data-zone="main" tabindex="0" role="button" aria-label="Основной зал со сценой, до 65 гостей">
+                <rect x="32" y="32" width="316" height="212" rx="3" class="zone-fill"/>
+                <rect x="46" y="46" width="110" height="44" rx="2" stroke="currentColor" stroke-dasharray="4 3" opacity="0.7"/>
+                <text x="101" y="72" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="11">СЦЕНА</text>
+                <text x="190" y="148" text-anchor="middle" fill="currentColor" font-family="Cormorant Infant, serif" font-size="24">Основной зал</text>
+                <text x="190" y="172" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="12" opacity="0.78">до 65 гостей · живая музыка</text>
+              </g>
+
+              <g class="zone-shape" data-zone="karaoke" tabindex="0" role="button" aria-label="Малый зал с караоке, 18–25 гостей">
+                <rect x="364" y="32" width="164" height="212" rx="3" class="zone-fill"/>
+                <text x="446" y="130" text-anchor="middle" fill="currentColor" font-family="Cormorant Infant, serif" font-size="22">Малый зал</text>
+                <text x="446" y="154" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="11" opacity="0.8">18–25 гостей</text>
+                <text x="446" y="174" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="11" opacity="0.8">караоке</text>
+              </g>
+
+              <g class="zone-shape" data-zone="terrace" tabindex="0" role="button" aria-label="Летняя веранда вдоль проспекта Ленина">
+                <rect x="32" y="260" width="496" height="68" rx="3" class="zone-fill"/>
+                <text x="280" y="299" text-anchor="middle" fill="currentColor" font-family="Cormorant Infant, serif" font-size="20">Летняя веранда · выход на проспект Ленина</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="zone-detail" aria-live="polite">
+            <span class="zone-cap" id="z-cap">до 65 гостей · сцена и танцпол</span>
+            <h3 id="z-title">Основной зал</h3>
+            <p id="z-desc">Просторный зонированный зал для вечерних ужинов, свадеб, юбилеев и корпоративов. По пятницам и субботам с 20:00 здесь проходит живая музыкальная программа.</p>
+            <ul class="zone-bullets" id="z-bullets">
+              <li>Сцена и качественный звук для живого вокала</li>
+              <li>Комфортная банкетная рассадка до 65 персон</li>
+              <li>Индивидуальное согласование меню с администратором</li>
+            </ul>
+            <button type="button" class="btn-solid btn-solid--light" id="z-book-btn" data-open-drawer="Основной зал (до 65 гостей)">
+              Забронировать эту зону
+            </button>
+          </aside>
         </div>
+      </div>
+    </section>
 
-        <div class="menu-card">
-          <div class="menu-panel is-active" data-panel="main" role="tabpanel">
-            <div class="menu-cols">
-              <div class="menu-col">
-                <h3 class="col-title">Закуски и салаты</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Тёплый салат с говядиной и печёным перцем</span>
-                    <span class="dish-price">24 BYN</span>
-                  </div>
-                  <p class="dish-meta">240 г · микс зелени, медово-горчичный соус</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Тартар из лосося с авокадо и хрустящей чиабаттой</span>
-                    <span class="dish-price">26 BYN</span>
-                  </div>
-                  <p class="dish-meta">190 г · лаймовая заправка, каперсы</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Сырное плато к вину на компанию</span>
-                    <span class="dish-price">32 BYN</span>
-                  </div>
-                  <p class="dish-meta">300 г · выдержанные сыры, мёд, орехи, виноград</p>
-                </div>
-              </div>
+    <section id="sheet" class="band">
+      <div class="container sheet-grid">
+        <aside class="sheet-index">
+          <span class="mono-kicker">03 · Лист меню</span>
+          <h2>Кухня и бар</h2>
+          <p class="sheet-hint">Позиции собраны по отзывам гостей Adagio как пример оформления. При запуске вставим ваш актуальный прайс и сезонные новинки.</p>
+          <nav class="chapter-links" aria-label="Разделы меню">
+            <a href="#ch-euro">Европейская классика</a>
+            <a href="#ch-japan">Японские позиции</a>
+            <a href="#ch-bar">Коктейли и авторский чай</a>
+          </nav>
+        </aside>
 
-              <div class="menu-col">
-                <h3 class="col-title">Горячие блюда</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Медальоны из говядины с соусом демиглас</span>
-                    <span class="dish-price">36 BYN</span>
-                  </div>
-                  <p class="dish-meta">260 г · картофельный гратен, розмарин</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Филе судака на гриле со сливочно-икорным соусом</span>
-                    <span class="dish-price">29 BYN</span>
-                  </div>
-                  <p class="dish-meta">250 г · брокколи и запечённые черри</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Паста с тигровыми креветками и пармезаном</span>
-                    <span class="dish-price">27 BYN</span>
-                  </div>
-                  <p class="dish-meta">280 г · сливочный соус с белым вином</p>
-                </div>
+        <div class="sheet-body">
+          <div class="chapter" id="ch-euro">
+            <h3>Европейская и авторская кухня</h3>
+            <div class="line-item">
+              <div>
+                <strong>Тартар из говядины с хрустящей гренкой</strong>
+                <span>Фирменная холодная закуска, которую чаще всего советуют гости</span>
               </div>
+              <em>26 BYN</em>
+            </div>
+            <div class="line-item">
+              <div>
+                <strong>Тёплый салат с вырезкой и печёными овощами</strong>
+                <span>Свежий микс зелени и пряная горчичная заправка</span>
+              </div>
+              <em>24 BYN</em>
+            </div>
+            <div class="line-item">
+              <div>
+                <strong>Паста с морепродуктами в сливочном соусе</strong>
+                <span>С выдержанным пармезаном и белым вином</span>
+              </div>
+              <em>28 BYN</em>
+            </div>
+            <div class="line-item">
+              <div>
+                <strong>Медальоны из свинины / говядины с гарниром</strong>
+                <span>Горячая подача под соусом демиглас</span>
+              </div>
+              <em>34 BYN</em>
             </div>
           </div>
 
-          <div class="menu-panel" data-panel="lunch" role="tabpanel" hidden>
-            <div class="menu-cols">
-              <div class="menu-col">
-                <h3 class="col-title">Обеденное предложение · Пн–Пт 12:00–16:00</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Крем-суп дня из шампиньонов с гренками</span>
-                    <span class="dish-price">8 BYN</span>
-                  </div>
-                  <p class="dish-meta">280 мл · подаётся горячим</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Салат «Цезарь» с куриным филе</span>
-                    <span class="dish-price">11 BYN</span>
-                  </div>
-                  <p class="dish-meta">190 г</p>
-                </div>
+          <div class="chapter" id="ch-japan">
+            <h3>Японское направление</h3>
+            <div class="line-item">
+              <div>
+                <strong>Запечённый ролл с лососем и сливочным сыром</strong>
+                <span>Тёплая сырная шапочка, соус унаги, кунжут</span>
               </div>
-              <div class="menu-col">
-                <h3 class="col-title">Горячее и комплексы</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Куриное филе в сливочном соусе с картофельным пюре</span>
-                    <span class="dish-price">14 BYN</span>
-                  </div>
-                  <p class="dish-meta">270 г</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Комплекс «Суп + Горячее + Напиток»</span>
-                    <span class="dish-price">19 BYN</span>
-                  </div>
-                  <p class="dish-meta">Быстрая подача за 15 минут</p>
-                </div>
+              <em>23 BYN</em>
+            </div>
+            <div class="line-item">
+              <div>
+                <strong>Запечённый ролл с тигровой креветкой</strong>
+                <span>Идеально к белому вину или коктейлям на компанию</span>
               </div>
+              <em>25 BYN</em>
+            </div>
+            <div class="line-item">
+              <div>
+                <strong>Сет для компании на вечер</strong>
+                <span>Ассорти тёплых и классических роллов</span>
+              </div>
+              <em>58 BYN</em>
             </div>
           </div>
 
-          <div class="menu-panel" data-panel="bar" role="tabpanel" hidden>
-            <div class="menu-cols">
-              <div class="menu-col">
-                <h3 class="col-title">Авторские коктейли</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Adagio Spritz</span>
-                    <span class="dish-price">17 BYN</span>
-                  </div>
-                  <p class="dish-meta">Игристое, бузина, цитрус, розмарин</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Виски Сауэр на бурбоне</span>
-                    <span class="dish-price">19 BYN</span>
-                  </div>
-                  <p class="dish-meta">Классическая подача с лёгкой пеной</p>
-                </div>
+          <div class="chapter" id="ch-bar">
+            <h3>Бар, вино и эксклюзивный чай</h3>
+            <div class="line-item">
+              <div>
+                <strong>Авторские коктейли от бармена</strong>
+                <span>Лёгкие аперитивы и вечерняя классика</span>
               </div>
-              <div class="menu-col">
-                <h3 class="col-title">Безалкогольный бар и кофе</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Домашний облепиховый чай (чайник)</span>
-                    <span class="dish-price">13 BYN</span>
-                  </div>
-                  <p class="dish-meta">600 мл · апельсин, имбирь, мёд</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Цитрусовый лимонад на графин</span>
-                    <span class="dish-price">16 BYN</span>
-                  </div>
-                  <p class="dish-meta">1 000 мл · мята, грейпфрут, лайм</p>
-                </div>
-              </div>
+              <em>от 16 BYN</em>
             </div>
-          </div>
-
-          <div class="menu-panel" data-panel="banquet" role="tabpanel" hidden>
-            <div class="menu-cols">
-              <div class="menu-col">
-                <h3 class="col-title">Банкетные сеты на персону</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Юбилейный / Корпоративный стол</span>
-                    <span class="dish-price">от 95 BYN / гость</span>
-                  </div>
-                  <p class="dish-meta">Холодные и горячие закуски, салат, основное горячее, сервировка</p>
-                </div>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Свадебное меню (под закрытие зала)</span>
-                    <span class="dish-price">от 120 BYN / гость</span>
-                  </div>
-                  <p class="dish-meta">Индивидуальная дегустация, рассадка, сцена для ведущего</p>
-                </div>
+            <div class="line-item">
+              <div>
+                <strong>Чайная карта: облепиха-имбирь / ягодный сбор</strong>
+                <span>Подача в стеклянном чайнике на 600 мл</span>
               </div>
-              <div class="menu-col">
-                <h3 class="col-title">Условия проведения</h3>
-                <div class="dish">
-                  <div class="dish-top">
-                    <span class="dish-name">Закрытие зала без отдельной аренды</span>
-                    <span class="dish-price">По согласованию</span>
-                  </div>
-                  <p class="dish-meta">Помогаем с составлением меню и рассадкой под любой формат</p>
-                </div>
-              </div>
+              <em>13 BYN</em>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="halls" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Мероприятия и атмосфера</span>
-            <h2>Два зала и вечера с живой музыкой</h2>
+    <section id="visit" class="visit-banner">
+      <div class="container visit-banner-grid">
+        <div>
+          <span class="mono-kicker mono-kicker--light">04 · Визит в Adagio</span>
+          <h2>Планируете вечер пятницы или банкет?</h2>
+          <p class="visit-sub">В выходные свободные столики разбирают быстро — лучше оставить бронь заранее или позвонить администратору напрямую.</p>
+          <div class="visit-btns">
+            <button type="button" class="btn-solid btn-solid--light" data-open-drawer="Столик на выходные">Оставить бронь онлайн</button>
+            <a href="https://yandex.by/maps/org/adagio/68615959321/" target="_blank" rel="noopener noreferrer" class="btn-ghost-light">Открыть маршрут на Яндекс.Картах ↗</a>
           </div>
         </div>
 
-        <div class="halls-grid">
-          <article class="hall-card">
-            <span class="hall-cap">Основной зал · до 65 гостей</span>
-            <h3>Свадьбы, юбилеи и корпоративы</h3>
-            <p>Просторный зал со сценой, светом и зоной танцпола. Комфортная рассадка на большие компании, отдельный выход к проспекту Ленина.</p>
-            <ul class="hall-list">
-              <li>Собственная сцена и акустика</li>
-              <li>Помощь в подборе банкетного меню</li>
-              <li>Летняя веранда в тёплый сезон</li>
-            </ul>
-            <a href="#reserve" class="btn btn-line btn-sm" data-mode-jump="banquet">Уточнить свободную дату</a>
-          </article>
-
-          <article class="hall-card">
-            <span class="hall-cap">Малый зал · 18–25 гостей</span>
-            <h3>Камерный праздник и караоке</h3>
-            <p>Уютное закрытое пространство для дня рождения, девичника или семейного ужина в своём кругу, не мешая остальным гостям кафе.</p>
-            <ul class="hall-list">
-              <li>Профессиональное караоке</li>
-              <li>Полная приватность компании</li>
-              <li>Обслуживание отдельным официантом</li>
-            </ul>
-            <a href="#reserve" class="btn btn-line btn-sm" data-mode-jump="banquet">Забронировать малый зал</a>
-          </article>
-
-          <article class="hall-card hall-card--accent">
-            <span class="hall-cap">Афиша · Пятница и Суббота</span>
-            <h3>Живая музыка до 01:00</h3>
-            <p>Каждые выходные в Adagio звучит живой вокал и инструментальные программы. Рекомендуем бронировать столики у сцены заранее.</p>
-            <div class="schedule-mini">
-              <div><span>Пн–Чт</span><strong>11:00 – 23:00</strong></div>
-              <div><span>Пятница</span><strong>11:00 – 01:00</strong></div>
-              <div><span>Суббота</span><strong>12:00 – 01:00</strong></div>
-              <div><span>Воскресенье</span><strong>12:00 – 23:00</strong></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="reserve" class="section">
-      <div class="container reserve-grid">
-        <form id="reserve-form" class="reserve-form" novalidate>
-          <span class="eyebrow">Онлайн-бронирование</span>
-          <h2>Забронировать столик или праздник</h2>
-
-          <div class="mode-switch" role="tablist" aria-label="Формат брони">
-            <button type="button" class="mode-btn is-active" data-mode="table" role="tab" aria-selected="true">Столик на ужин</button>
-            <button type="button" class="mode-btn" data-mode="banquet" role="tab" aria-selected="false">Банкет / Караоке-зал</button>
+        <div class="visit-card">
+          <div class="vc-row">
+            <span>Адрес</span>
+            <strong>г. Гомель, пр-т Ленина, 3</strong>
           </div>
-
-          <input type="hidden" id="r-mode" name="mode" value="Столик на ужин">
-
-          <div class="form-row">
-            <div class="field">
-              <label for="r-name">Ваше имя</label>
-              <input id="r-name" name="name" type="text" placeholder="Например, Александр" required autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="r-phone">Телефон</label>
-              <input id="r-phone" name="phone" type="tel" placeholder="+375 29 ..." required autocomplete="tel">
-            </div>
+          <div class="vc-row">
+            <span>Телефон</span>
+            <a href="tel:+375293200555"><strong>+375 (29) 320-05-55</strong></a>
           </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="r-date">Дата и время</label>
-              <input id="r-date" name="datetime" type="text" placeholder="Например, пятница в 19:30" required>
-            </div>
-            <div class="field">
-              <label for="r-guests">Количество гостей</label>
-              <input id="r-guests" name="guests" type="number" min="1" max="65" value="2">
-            </div>
+          <div class="vc-row">
+            <span>Пн–Чт</span>
+            <strong>11:00 – 23:00</strong>
           </div>
-
-          <div class="field is-hidden" id="banquet-hall-field">
-            <label for="r-hall">Желаемый зал</label>
-            <select id="r-hall" name="hall">
-              <option value="Основной зал (до 65 гостей)">Основной зал (до 65 гостей)</option>
-              <option value="Малый зал с караоке (до 25 гостей)">Малый зал с караоке (до 25 гостей)</option>
-              <option value="Нужна консультация администратора">Пока не определились</option>
-            </select>
+          <div class="vc-row">
+            <span>Пт / Сб</span>
+            <strong>11:00 – 01:00 / 12:00 – 01:00</strong>
           </div>
-
-          <div class="field">
-            <label for="r-note">Пожелания (необязательно)</label>
-            <input id="r-note" name="note" type="text" placeholder="Столик у окна / ближе к сцене / повод праздника">
+          <div class="vc-row">
+            <span>Воскресенье</span>
+            <strong>12:00 – 23:00</strong>
           </div>
-
-          <button type="submit" class="btn btn-brass btn-full">Отправить бронь</button>
-          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-        </form>
-
-        <div class="location-card">
-          <span class="eyebrow">Как нас найти</span>
-          <h2>пр-т Ленина, 3 · Гомель</h2>
-          <p class="loc-desc">Центральный район, в нескольких минутах ходьбы от набережной и парка.</p>
-
-          <div class="loc-contacts">
-            <div>
-              <span>Телефон для брони</span>
-              <a href="tel:+375293200555"><strong>+375 (29) 320-05-55</strong></a>
-            </div>
-            <div>
-              <span>Адрес</span>
-              <strong>г. Гомель, пр-т Ленина, 3</strong>
-            </div>
-          </div>
-
-          <iframe
-            class="map-frame"
-            title="Кафе Adagio на Яндекс.Картах (Гомель, пр-т Ленина, 3)"
-            src="https://yandex.by/map-widget/v1/?ll=31.010679%2C52.424842&z=17&pt=31.010679,52.424842,pm2orm"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
         </div>
       </div>
     </section>
@@ -409,10 +306,54 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Кафе «Adagio» · г. Гомель, пр-т Ленина, 3</span>
-      <span>Черновик-концепт сайта · Подставим ваши фото и актуальное меню</span>
+      <span>Adagio · г. Гомель, пр-т Ленина, 3</span>
+      <span>Индивидуальный концепт сайта · подключим ваше меню, фото и заявки в Telegram/Viber</span>
     </div>
   </footer>
+
+  <dialog id="booking-drawer" class="drawer" aria-label="Бронирование в кафе Adagio">
+    <div class="drawer-inner">
+      <div class="drawer-top">
+        <div>
+          <span class="mono-kicker">Adagio · пр-т Ленина, 3</span>
+          <h3>Бронь столика или зала</h3>
+        </div>
+        <button type="button" id="drawer-close" class="close-btn" aria-label="Закрыть">×</button>
+      </div>
+
+      <form id="drawer-form" class="drawer-form" novalidate>
+        <div class="field">
+          <label for="d-zone">Формат / зона</label>
+          <input id="d-zone" name="zone" type="text" value="Столик на ужин">
+        </div>
+        <div class="field">
+          <label for="d-name">Ваше имя</label>
+          <input id="d-name" name="name" type="text" placeholder="Например, Марина" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="d-phone">Телефон для подтверждения</label>
+          <input id="d-phone" name="phone" type="tel" placeholder="+375 29 ..." required autocomplete="tel">
+        </div>
+        <div class="drawer-two">
+          <div class="field">
+            <label for="d-date">Дата и время</label>
+            <input id="d-date" name="date" type="text" placeholder="Пт, 20:00" required>
+          </div>
+          <div class="field">
+            <label for="d-guests">Гостей</label>
+            <input id="d-guests" name="guests" type="number" min="1" max="65" value="2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="d-note">Комментарий</label>
+          <input id="d-note" name="note" type="text" placeholder="У сцены / день рождения / караоке">
+        </div>
+
+        <button type="submit" class="btn-solid btn-full">Отправить бронь</button>
+        <p id="drawer-status" class="drawer-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
