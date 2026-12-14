@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог и цены — Мастерская Форма (Минск)</title>
+  <meta name="description" content="Базовые модели кухонь, распашных шкафов и гардеробных на заказ в Минске с ценами в BYN и точными размерами.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge" aria-hidden="true">Ф</span>
+        <span class="brand-meta">
+          <span class="brand-title">Мастерская Форма</span>
+          <span class="brand-sub">Мебель на заказ · Минск</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" aria-current="page">Каталог и цены</a>
+        <a href="cases.html">Кейсы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+375293104455" class="header-phone">+375 (29) 310-44-55</a>
+        <a href="contacts.html#measure" class="btn btn-primary btn-sm">Вызвать замерщика</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Каталог и цены</span>
+        </nav>
+        <h1>Базовые модели и ориентиры цен</h1>
+        <p>Любую позицию адаптируем под ваши габариты, высоту потолка и оттенок фасадов из каталога Egger / AGT / NCS.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="seg-row" role="group" aria-label="Фильтр категорий">
+            <button type="button" class="seg-pill is-active" data-filter="all" aria-pressed="true">Все модели (6)</button>
+            <button type="button" class="seg-pill" data-filter="kitchens" aria-pressed="false">Кухни</button>
+            <button type="button" class="seg-pill" data-filter="wardrobes" aria-pressed="false">Шкафы</button>
+            <button type="button" class="seg-pill" data-filter="walkin" aria-pressed="false">Гардеробные</button>
+          </div>
+
+          <select id="catalog-sort" class="sort-select" aria-label="Сортировка по цене">
+            <option value="default">Сортировка: по умолчанию</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <article class="product-card" data-category="kitchens" data-price="3650" data-order="1">
+            <div class="product-art">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="20" width="60" height="140" fill="#1E3A2F" stroke="#171918"/>
+                <rect x="80" y="20" width="220" height="44" fill="#FFFFFF" stroke="#171918"/>
+                <line x1="153" y1="20" x2="153" y2="64" stroke="#171918"/>
+                <line x1="226" y1="20" x2="226" y2="64" stroke="#171918"/>
+                <rect x="80" y="106" width="220" height="54" fill="#D9C5AD" stroke="#171918"/>
+                <line x1="153" y1="106" x2="153" y2="160" stroke="#171918"/>
+                <line x1="226" y1="106" x2="226" y2="160" stroke="#171918"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Кухни · 3 000 мм</span>
+              <h3>Нордик Прямая</h3>
+              <p class="product-specs">Фасады Egger Кашемир + Дуб, профиль Gola, фурнитура GTV, столешница 38 мм.</p>
+              <div class="product-foot">
+                <span class="product-price">3 650 BYN</span>
+                <button type="button" class="btn btn-outline btn-sm" data-open-quote="Кухня Нордик Прямая (от 3 650 BYN)">Расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="kitchens" data-price="5400" data-order="2">
+            <div class="product-art">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="20" width="280" height="36" fill="#EDEAE2" stroke="#171918"/>
+                <rect x="20" y="56" width="280" height="34" fill="#1E3A2F" fill-opacity="0.85" stroke="#171918"/>
+                <rect x="20" y="114" width="200" height="46" fill="#FFFFFF" stroke="#171918"/>
+                <rect x="220" y="90" width="80" height="70" fill="#9C7248" fill-opacity="0.7" stroke="#171918"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Кухни · 2 400 × 1 800 мм</span>
+              <h3>Верона Угловая</h3>
+              <p class="product-specs">Антресоли в потолок, МДФ AGT Supramat, механизмы Blum Aventos и Tandembox.</p>
+              <div class="product-foot">
+                <span class="product-price">5 400 BYN</span>
+                <button type="button" class="btn btn-outline btn-sm" data-open-quote="Кухня Верона Угловая (от 5 400 BYN)">Расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="wardrobes" data-price="1850" data-order="3">
+            <div class="product-art">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="52" y="18" width="216" height="144" fill="#FFFFFF" stroke="#171918"/>
+                <line x1="106" y1="18" x2="106" y2="162" stroke="#171918"/>
+                <line x1="160" y1="18" x2="160" y2="162" stroke="#171918"/>
+                <line x1="214" y1="18" x2="214" y2="162" stroke="#171918"/>
+                <line x1="98" y1="78" x2="98" y2="104" stroke="#1E3A2F" stroke-width="2.5"/>
+                <line x1="168" y1="78" x2="168" y2="104" stroke="#1E3A2F" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Шкафы · 2 200 × 2 700 мм</span>
+              <h3>Шкаф Монолит 4D</h3>
+              <p class="product-specs">Встроенный 4-створчатый шкаф в спальню. ЛДСП Egger, скрытые петли с доводчиком.</p>
+              <div class="product-foot">
+                <span class="product-price">1 850 BYN</span>
+                <button type="button" class="btn btn-outline btn-sm" data-open-quote="Шкаф Монолит 4D (от 1 850 BYN)">Расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="wardrobes" data-price="2350" data-order="4">
+            <div class="product-art">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="30" y="18" width="180" height="144" fill="#EDEAE2" stroke="#171918"/>
+                <line x1="90" y1="18" x2="90" y2="162" stroke="#171918"/>
+                <line x1="150" y1="18" x2="150" y2="162" stroke="#171918"/>
+                <rect x="210" y="18" width="80" height="96" fill="#D9C5AD" stroke="#171918"/>
+                <rect x="210" y="114" width="80" height="48" fill="#1E3A2F" stroke="#171918"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Шкафы · 2 600 × 2 650 мм</span>
+              <h3>Прихожая с мягкой зоной</h3>
+              <p class="product-specs">Закрытый шкаф для верхней одежды, ниша-банкетка с реечной панелью и обувница.</p>
+              <div class="product-foot">
+                <span class="product-price">2 350 BYN</span>
+                <button type="button" class="btn btn-outline btn-sm" data-open-quote="Прихожая с мягкой зоной (от 2 350 BYN)">Расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="walkin" data-price="2200" data-order="5">
+            <div class="product-art">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="20" width="272" height="140" fill="#FFFFFF" stroke="#171918"/>
+                <line x1="114" y1="20" x2="114" y2="160" stroke="#171918"/>
+                <line x1="206" y1="20" x2="206" y2="160" stroke="#171918"/>
+                <line x1="24" y1="52" x2="296" y2="52" stroke="#171918"/>
+                <line x1="34" y1="74" x2="104" y2="74" stroke="#9C7248" stroke-width="3"/>
+                <rect x="122" y="106" width="76" height="22" fill="#EDEAE2" stroke="#171918"/>
+                <rect x="122" y="132" width="76" height="22" fill="#EDEAE2" stroke="#171918"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Гардеробные · П-образная</span>
+              <h3>Гардеробная Лайн</h3>
+              <p class="product-specs">Открытое хранение, 6 выдвижных ящиков с доводчиками, врезная LED-лента 3000K.</p>
+              <div class="product-foot">
+                <span class="product-price">2 200 BYN</span>
+                <button type="button" class="btn btn-outline btn-sm" data-open-quote="Гардеробная Лайн (от 2 200 BYN)">Расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="walkin" data-price="3100" data-order="6">
+            <div class="product-art">
+              <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="20" width="272" height="140" fill="#1E3A2F" fill-opacity="0.12" stroke="#171918"/>
+                <rect x="34" y="28" width="80" height="124" fill="#FFFFFF" stroke="#171918"/>
+                <rect x="120" y="28" width="80" height="124" fill="#FFFFFF" stroke="#171918"/>
+                <rect x="206" y="28" width="80" height="124" fill="#FFFFFF" stroke="#171918"/>
+              </svg>
+            </div>
+            <div class="product-body">
+              <span class="product-cat">Гардеробные · Алюминиевый профиль</span>
+              <h3>Гардеробная со стеклом</h3>
+              <p class="product-specs">Витринные фасады в тонкой чёрной раме, тонированное стекло «графит» и брючница.</p>
+              <div class="product-foot">
+                <span class="product-price">3 100 BYN</span>
+                <button type="button" class="btn btn-outline btn-sm" data-open-quote="Гардеробная со стеклом (от 3 100 BYN)">Расчёт</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span>© Мастерская Форма · Минск · УНП 193456789 (демо-проект)</span>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="cases.html">Кейсы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="quote-modal" class="modal" aria-label="Запрос расчёта модели">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <h3>Расчёт под ваши размеры</h3>
+        <button type="button" id="modal-close" class="btn btn-outline btn-sm" aria-label="Закрыть">×</button>
+      </div>
+      <p id="modal-model-title" class="kicker" style="margin:0"></p>
+      <form class="form-grid" data-lead-form novalidate>
+        <input type="hidden" id="modal-model" name="model">
+        <div class="field">
+          <label for="m-name">Ваше имя</label>
+          <input id="m-name" name="name" type="text" placeholder="Например, Ольга" required>
+        </div>
+        <div class="field">
+          <label for="m-contact">Телефон или Telegram</label>
+          <input id="m-contact" name="contact" type="text" placeholder="+375 29 ... или @username" required>
+        </div>
+        <div class="field">
+          <label for="m-size">Примерные размеры (если знаете)</label>
+          <input id="m-size" name="size" type="text" placeholder="Например, стена 3.2 м, потолок 2.7 м">
+        </div>
+        <button type="submit" class="btn btn-primary">Получить смету</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

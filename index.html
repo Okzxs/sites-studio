@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио сайтов для малого бизнеса — РБ</title>
+  <meta name="description" content="Примеры лендингов и многостраничных сайтов для локального бизнеса в Беларуси: бьюти-студия, детейлинг, мебель на заказ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #141413;
+      --muted: #66635D;
+      --border: rgba(20, 20, 19, 0.1);
+      --border-strong: rgba(20, 20, 19, 0.22);
+      --r: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      max-width: 22ch;
+    }
+    .lead {
+      margin: 0 0 36px;
+      color: var(--muted);
+      max-width: 56ch;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 32px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="kicker">Портфолио · Беларусь</span>
+    <h1>Сайты для малого и локального бизнеса под ключ</h1>
+    <p class="lead">Три живых демонстрационных проекта в разных стилях и форматах: от быстрого лендинга с онлайн-записью до многостраничного сайта с каталогом и калькулятором. Все адаптированы под телефон.</p>
+
+    <div class="grid">
+      <a class="card" href="./beauty-demo/">
+        <div class="tag-row">
+          <span>01 · Лендинг · Бьюти</span>
+          <span class="swatch" style="background:#E2A884"></span>
+        </div>
+        <h2>Линия Ухода</h2>
+        <p>Камерная студия маникюра. Светлая/тёмная тема, живой конструктор записи с расчётом суммы в BYN и длительности, фото-галерея с лайтбоксом.</p>
+        <span class="open">Открыть демо →</span>
+      </a>
+
+      <a class="card" href="./detailing-demo/">
+        <div class="tag-row">
+          <span>02 · Лендинг · Авто</span>
+          <span class="swatch" style="background:#F26419"></span>
+        </div>
+        <h2>Контур Детейлинг</h2>
+        <p>Студия PPF и полировки. Тёмный full-bleed авто-стиль, 3 пакета с пересчётом под класс кузова, bento-галерея и горизонтальный конфигуратор сметы.</p>
+        <span class="open">Открыть демо →</span>
+      </a>
+
+      <a class="card" href="./mebel-demo/">
+        <div class="tag-row">
+          <span>03 · Многостраничник · Мебель</span>
+          <span class="swatch" style="background:#1E3A2F"></span>
+        </div>
+        <h2>Мастерская Форма</h2>
+        <p>Полноценный 4-страничный сайт (Главная, Каталог с фильтрами и сортировкой, Кейсы, Контакты с картой и 404) + калькулятор кухни и шкафа.</p>
+        <span class="open">Открыть демо →</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>Разработка сайтов для бизнеса в РБ · адаптив, скорость, форма в Telegram</span>
+      <span>Демо-витрина</span>
+    </footer>
+  </main>
+</body>
+</html>

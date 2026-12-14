@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КОНТУР — студия автодетейлинга и оклейки PPF в Минске</title>
+  <meta name="description" content="Защита кузова полиуретановой плёнкой PPF, восстановительная полировка, керамика и химчистка в Минске. Автоконфигуратор цены по классу кузова.">
+  <meta property="og:title" content="КОНТУР — автодетейлинг и PPF в Минске">
+  <meta property="og:description" content="Полиуретан 200 мкм, полировка и химчистка в закрытом боксе. Онлайн-конфигуратор сметы.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('kontur-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-square" aria-hidden="true"></span>
+        <span>КОНТУР</span>
+        <span class="logo-sub">/ Минск</span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#packages">Пакеты</a>
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#cases">Работы</a>
+        <a href="#contacts">Бокс</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="tel:+375297654321" class="topbar-phone">+375 (29) 765-43-21</a>
+        <button type="button" id="theme-toggle" class="square-btn" aria-label="Переключить тему" title="Переключить тему">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="menu-toggle square-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-stage">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero.jpg" alt="" width="1344" height="756">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Бокс на Тимирязева, 65Б · Свободное окно со среды
+          </p>
+          <h1>Оклейка PPF и полировка кузова с замером лака</h1>
+          <p class="hero-text">
+            Работаем в чистом боксе на два поста. Подворачиваем плёнку без резов по ЛКП, фиксируем стоимость в акте приёмки и присылаем фото каждого этапа в Telegram.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#configurator" class="btn btn-primary">Собрать смету</a>
+            <a href="https://t.me/example_detailing" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Оценка по фото в Telegram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-specbar">
+        <div class="container specbar-grid">
+          <div class="spec-item">
+            <span class="spec-num">200 мкм</span>
+            <span class="spec-label">Полиуретановая плёнка с самозаживлением</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">5 лет</span>
+            <span class="spec-label">Гарантия на оклейку и контрольная мойка</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">CRI 96+</span>
+            <span class="spec-label">Инспекционный свет при приёмке и выдаче</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="band">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="band-tag">01 / Готовые пакеты</span>
+            <h2>Три базовых сценария защиты</h2>
+          </div>
+          <div class="segment-switch" id="pkg-class-switch" role="radiogroup" aria-label="Класс авто для пакетов">
+            <button type="button" class="seg-btn is-active" data-mult="1" data-class="Седан" role="radio" aria-checked="true">Седан</button>
+            <button type="button" class="seg-btn" data-mult="1.15" data-class="Кроссовер" role="radio" aria-checked="false">Кроссовер</button>
+            <button type="button" class="seg-btn" data-mult="1.3" data-class="Внедорожник" role="radio" aria-checked="false">Внедорожник</button>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-code">Пакет A</span>
+              <span class="pkg-time">1 день</span>
+            </div>
+            <h3>Глубокий глянец</h3>
+            <p class="pkg-desc">Для машин с пробегом, чтобы убрать паутинку от моек и закрыть лак на 2 года.</p>
+            <div class="pkg-price" data-pkg-base="890">890 BYN</div>
+            <ul class="pkg-list">
+              <li>Трёхфазная мойка и очистка от битума</li>
+              <li>Восстановительная полировка в 2 этапа</li>
+              <li>Керамика 2 слоя + антидождь на лобовое</li>
+            </ul>
+            <a href="#configurator" class="btn btn-outline pkg-action" data-preset="polish-2,ceramic-2">Выбрать в конфигураторе</a>
+          </article>
+
+          <article class="pkg-card pkg-card--featured">
+            <div class="pkg-top">
+              <span class="pkg-code">Пакет B · Популярный</span>
+              <span class="pkg-time">1–2 дня</span>
+            </div>
+            <h3>Зона риска PPF</h3>
+            <p class="pkg-desc">Защита всех ударных деталей от сколов, пескоструя и зимних реагентов.</p>
+            <div class="pkg-price" data-pkg-base="1450">1 450 BYN</div>
+            <ul class="pkg-list">
+              <li>Бампер, капот, передние крылья и фары</li>
+              <li>Стойки лобового, полоса на крышу, зеркала</li>
+              <li>Зоны под ручками + контроль через 10 дней</li>
+            </ul>
+            <a href="#configurator" class="btn btn-primary pkg-action" data-preset="ppf-risk">Выбрать в конфигураторе</a>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-code">Пакет C</span>
+              <span class="pkg-time">4–5 дней</span>
+            </div>
+            <h3>Полная броня кузова</h3>
+            <p class="pkg-desc">Максимальная сохранность заводского ЛКП для новых авто и трассовой езды.</p>
+            <div class="pkg-price" data-pkg-base="4200">4 200 BYN</div>
+            <ul class="pkg-list">
+              <li>Оклейка всех окрашенных элементов кузова</li>
+              <li>Глянцевый или матовый сатин на выбор</li>
+              <li>Антидождь в круг и защита экрана в салоне</li>
+            </ul>
+            <a href="#configurator" class="btn btn-outline pkg-action" data-preset="ppf-full,antidogd">Выбрать в конфигураторе</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="band band-alt">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="band-tag">02 / Работы бокса</span>
+            <h2>Крупным планом, без ретуши</h2>
+          </div>
+          <p class="band-note">Нажмите на любой кадр, чтобы рассмотреть детали и состав работ.</p>
+        </div>
+
+        <div class="bento-gallery">
+          <button type="button" class="bento-card bento-card--wide" data-src="assets/work-2.jpg" data-title="Детейлинг-химчистка и пропитка кожи" data-meta="Кроссовер · 415 BYN · 1 день">
+            <img src="assets/work-2.jpg" alt="Чистый матовый кожаный салон современного автомобиля после детейлинг-химчистки" width="900" height="675" loading="lazy">
+            <div class="bento-overlay">
+              <span class="bento-tag">Салон</span>
+              <div class="bento-bottom">
+                <strong>Детейлинг-химчистка и консервация кожи</strong>
+                <span>415 BYN</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="bento-stack">
+            <button type="button" class="bento-card" data-src="assets/work-1.jpg" data-title="Двухэтапная полировка + керамика 2 слоя" data-meta="Седан · 890 BYN · 1 день">
+              <img src="assets/work-1.jpg" alt="Плотные капли воды на тёмном капоте после нанесения керамического покрытия" width="800" height="600" loading="lazy">
+              <div class="bento-overlay">
+                <span class="bento-tag">Керамика</span>
+                <div class="bento-bottom">
+                  <strong>Полировка + керамика 2 слоя</strong>
+                  <span>890 BYN</span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="bento-card" data-src="assets/work-3.jpg" data-title="Оклейка передней части PPF 200 мкм" data-meta="Спорткупе · 1 450 BYN · 2 дня">
+              <img src="assets/work-3.jpg" alt="Отражение линейного света на крыле купе после оклейки полиуретаном" width="800" height="600" loading="lazy">
+              <div class="bento-overlay">
+                <span class="bento-tag">PPF 200 мкм</span>
+                <div class="bento-bottom">
+                  <strong>Зона риска с подворотом краёв</strong>
+                  <span>1 450 BYN</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="standards-strip">
+          <div class="std-cell">
+            <span class="std-idx">A1</span>
+            <div>
+              <strong>Карта толщины ЛКП</strong>
+              <p>Замеряем каждый элемент толщиномером до начала полировки и фиксируем в акте.</p>
+            </div>
+          </div>
+          <div class="std-cell">
+            <span class="std-idx">A2</span>
+            <div>
+              <strong>Без резов по лаку</strong>
+              <p>Режем лекала на плоттере или используем нить для подворота — заводская краска не страдает.</p>
+            </div>
+          </div>
+          <div class="std-cell">
+            <span class="std-idx">A3</span>
+            <div>
+              <strong>Охраняемый тёплый бокс</strong>
+              <p>Видеонаблюдение 24/7, закрытая территория и постоянная температура +21 °C для сушки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="configurator" class="band">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="band-tag">03 / Конфигуратор сметы</span>
+            <h2>Соберите свой набор работ</h2>
+          </div>
+          <div class="segment-switch" id="cfg-class-switch" role="radiogroup" aria-label="Класс авто в конфигураторе">
+            <button type="button" class="seg-btn is-active" data-mult="1" data-class="Седан" role="radio" aria-checked="true">Седан</button>
+            <button type="button" class="seg-btn" data-mult="1.15" data-class="Кроссовер" role="radio" aria-checked="false">Кроссовер</button>
+            <button type="button" class="seg-btn" data-mult="1.3" data-class="Внедорожник" role="radio" aria-checked="false">Внедорожник</button>
+          </div>
+        </div>
+
+        <div class="tiles-grid" id="tiles-grid">
+          <label class="tile">
+            <input type="checkbox" class="tile-input" data-id="ppf-risk" data-name="Зона риска PPF" data-base="1450" data-days="2" checked>
+            <span class="tile-head">
+              <span class="tile-title">Зона риска PPF</span>
+              <span class="tile-price" data-tile-price>1 450 BYN</span>
+            </span>
+            <span class="tile-desc">Бампер, капот, крылья, фары, стойки, зеркала · 200 мкм</span>
+          </label>
+
+          <label class="tile">
+            <input type="checkbox" class="tile-input" data-id="ppf-full" data-name="Полная оклейка PPF" data-base="4200" data-days="4">
+            <span class="tile-head">
+              <span class="tile-title">Полная оклейка кузова PPF</span>
+              <span class="tile-price" data-tile-price>4 200 BYN</span>
+            </span>
+            <span class="tile-desc">Весь кузов в глянец или матовый сатин с разбором мелочей</span>
+          </label>
+
+          <label class="tile">
+            <input type="checkbox" class="tile-input" data-id="polish-2" data-name="Полировка в 2 этапа" data-base="520" data-days="1">
+            <span class="tile-head">
+              <span class="tile-title">Полировка кузова в 2 этапа</span>
+              <span class="tile-price" data-tile-price>520 BYN</span>
+            </span>
+            <span class="tile-desc">Удаление до 90% рисок и голограмм без истончения лака</span>
+          </label>
+
+          <label class="tile">
+            <input type="checkbox" class="tile-input" data-id="ceramic-2" data-name="Керамика 2 слоя" data-base="440" data-days="1">
+            <span class="tile-head">
+              <span class="tile-title">Керамика кузова (2 слоя)</span>
+              <span class="tile-price" data-tile-price>440 BYN</span>
+            </span>
+            <span class="tile-desc">Гидрофоб, лёгкая мойка и защита от реагентов до 2 лет</span>
+          </label>
+
+          <label class="tile">
+            <input type="checkbox" class="tile-input" data-id="dry-clean" data-name="Химчистка салона" data-base="360" data-days="1">
+            <span class="tile-head">
+              <span class="tile-title">Детейлинг-химчистка салона</span>
+              <span class="tile-price" data-tile-price>360 BYN</span>
+            </span>
+            <span class="tile-desc">Кожа, алькантара, ковролин, озонация и матовая пропитка</span>
+          </label>
+
+          <label class="tile">
+            <input type="checkbox" class="tile-input" data-id="antidogd" data-name="Антидождь всех стёкол" data-base="110" data-days="0.5">
+            <span class="tile-head">
+              <span class="tile-title">Антидождь всех стёкол</span>
+              <span class="tile-price" data-tile-price>110 BYN</span>
+            </span>
+            <span class="tile-desc">Очистка от водного камня и состав на 6–8 месяцев</span>
+          </label>
+        </div>
+
+        <form id="booking-form" class="summary-dock" novalidate>
+          <div class="dock-meta">
+            <span class="dock-kicker">Предварительная смета · <span id="dock-class">Седан</span></span>
+            <div class="dock-total-row">
+              <strong id="dock-price">1 450 BYN</strong>
+              <span id="dock-days">1–2 дня в боксе</span>
+            </div>
+            <p class="dock-picked" id="dock-picked">Выбрано: Зона риска PPF</p>
+          </div>
+
+          <div class="dock-inputs">
+            <input id="car-model" name="car" type="text" placeholder="Марка и модель (напр. BMW 3 G20)" aria-label="Марка и модель авто" required>
+            <input id="client-contact" name="contact" type="text" placeholder="Телефон или @telegram" aria-label="Телефон или Telegram" required autocomplete="tel">
+            <button type="submit" class="btn btn-primary">Забронировать бокс</button>
+          </div>
+
+          <p id="form-status" class="dock-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contacts" class="band band-alt">
+      <div class="container">
+        <div class="reviews-row">
+          <blockquote class="quote-item">
+            <p>«Забирал новую Geely из салона и сразу пригнал на зону риска. Подвороты идеальные, стыков не видно, через 10 дней бесплатно помыли и проверили края.»</p>
+            <footer><strong>Алексей В.</strong> · Geely Monjaro</footer>
+          </blockquote>
+          <blockquote class="quote-item">
+            <p>«После двухэтапной полировки и керамики чёрная BMW стала как новая. Цена совпала с расчётом на сайте рубль в рубль.»</p>
+            <footer><strong>Павел С.</strong> · BMW 3 G20</footer>
+          </blockquote>
+        </div>
+
+        <div class="contact-strip">
+          <div class="c-col">
+            <span class="c-label">Адрес бокса</span>
+            <div class="c-val">
+              <strong>Минск, ул. Тимирязева, 65Б, бокс 4</strong>
+              <button type="button" class="mini-copy" data-copy="Минск, ул. Тимирязева, 65Б, бокс 4">Копировать</button>
+            </div>
+          </div>
+          <div class="c-col">
+            <span class="c-label">Запись и консультация</span>
+            <div class="c-val">
+              <a href="tel:+375297654321"><strong>+375 (29) 765-43-21</strong></a>
+              <button type="button" class="mini-copy" data-copy="+375297654321">Копировать</button>
+            </div>
+          </div>
+          <div class="c-col">
+            <span class="c-label">Мессенджеры и карта</span>
+            <div class="c-links">
+              <a href="https://t.me/example_detailing" target="_blank" rel="noopener noreferrer" class="mini-link">Telegram</a>
+              <a href="https://instagram.com/example_detailing" target="_blank" rel="noopener noreferrer" class="mini-link">Instagram</a>
+              <a href="https://yandex.by/maps" target="_blank" rel="noopener noreferrer" class="mini-link">Яндекс.Карты</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>КОНТУР · Автодетейлинг в Минске · Пн–Сб 09:00–20:00</span>
+      <span>ООО «Контур Авто» · Демо-кейс портфолио</span>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Просмотр фото">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <div>
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-meta" class="lightbox-meta"></span>
+        </div>
+        <button type="button" id="lightbox-close" class="square-btn" aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lightbox-prev" class="mini-copy">Назад</button>
+        <button type="button" id="lightbox-next" class="mini-copy">Дальше</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
