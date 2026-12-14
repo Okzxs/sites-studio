@@ -147,7 +147,7 @@ p {
 }
 
 .cover {
-  min-height: calc(100svh - 62px);
+  min-height: min(720px, calc(100svh - 62px));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
