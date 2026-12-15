@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЗЕРНО · Интернет-магазин кофе свежей обжарки и аксессуаров, РБ</title>
+  <meta name="description" content="Кофе свежей обжарки, дрип-пакеты и оборудование с доставкой по всей Беларуси. Выбор помола, фасовка 250 г и 1 кг, бесплатная доставка от 90 BYN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="promo-bar">
+    <div class="wrap promo-inner">
+      <span>Обжарка по вторникам и пятницам · Отправка по всей Беларуси за 1-2 дня</span>
+      <span class="promo-code-chip">Промокод <strong>FIRST10</strong> дает -10% на первый заказ</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>
+          <strong>ЗЕРНО</strong>
+          <small>Обжарка · Беларусь</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы магазина">
+        <a href="#catalog">Каталог</a>
+        <a href="#guides">Подбор по способу</a>
+        <a href="#delivery">Доставка по РБ</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+375290001122">+375 (29) 000-11-22</a>
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12L6 6zm0 0L5 3H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/>
+            <circle cx="17.5" cy="19.5" r="1.4" fill="currentColor"/>
+          </svg>
+          <span>Корзина</span>
+          <strong class="cart-badge" id="headerCartCount">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">Свежая обжарка · Гомель, Минск и Европочта по РБ</span>
+            <h1>Кофе, который приезжает через 48 часов после обжарки</h1>
+            <p class="hero-lead">
+              Подбираем лоты под домашнюю кофемашину, турку и воронку. Помол делаем бесплатно перед отправкой, а заказы от 90 BYN доставляем за наш счет.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-cobalt" href="#catalog">Перейти в каталог</a>
+              <button class="btn btn-outline-light" type="button" id="heroQuickPackBtn">Собрать дегустационный сет (-12%)</button>
+            </div>
+            <div class="hero-facts">
+              <div><strong>от 19 BYN</strong><span>пачка 250 г</span></div>
+              <div><strong>4 помола</strong><span>бесплатно под ваш девайс</span></div>
+              <div><strong>1-2 дня</strong><span>доставка по Беларуси</span></div>
+            </div>
+          </div>
+
+          <div class="hero-showcase" aria-label="Популярные лоты недели">
+            <div class="bag-stage">
+              <div class="coffee-bag bag-primary">
+                <div class="bag-top">
+                  <span>LOT #14 · ETHIOPIA</span>
+                  <span>250 Г</span>
+                </div>
+                <div class="bag-body">
+                  <h3>Эфиопия Гуджи</h3>
+                  <p>Жасмин · Бергамот · Белый персик</p>
+                </div>
+                <div class="bag-foot">
+                  <span>ФИЛЬТР / V60</span>
+                  <strong>27 BYN</strong>
+                </div>
+              </div>
+
+              <div class="coffee-bag bag-secondary">
+                <div class="bag-top">
+                  <span>LOT #08 · BRAZIL</span>
+                  <span>1 КГ</span>
+                </div>
+                <div class="bag-body">
+                  <h3>Бразилия Серрадо</h3>
+                  <p>Фундук · Молочный шоколад · Карамель</p>
+                </div>
+                <div class="bag-foot">
+                  <span>ЭСПРЕССО</span>
+                  <strong>68 BYN</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-kicker">01 · Интернет-магазин</span>
+            <h2>Каталог кофе и аксессуаров</h2>
+          </div>
+          <p class="sec-note">Выбирайте фасовку (250 г или 1 кг) и помол прямо в карточке. Цена пересчитывается сразу, а корзина сохраняет ваш выбор.</p>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="cat-tabs" id="shopCatTabs" role="tablist" aria-label="Категории товаров">
+            <button type="button" class="cat-tab active" data-cat="all">Все товары</button>
+            <button type="button" class="cat-tab" data-cat="espresso">Эспрессо</button>
+            <button type="button" class="cat-tab" data-cat="filter">Фильтр</button>
+            <button type="button" class="cat-tab" data-cat="drip">Дрип-пакеты</button>
+            <button type="button" class="cat-tab" data-cat="gear">Оборудование</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-input">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="shopSearch" placeholder="Поиск: Эфиопия, шоколад, воронка...">
+            </label>
+
+            <select class="sort-select" id="shopSort" aria-label="Сортировка товаров">
+              <option value="popular">Сначала популярные</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>По этому запросу ничего не нашлось. Попробуйте «Бразилия», «дрип» или «весы».</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="guides">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-kicker">02 · Быстрый подбор</span>
+            <h2>Не знаете, какое зерно выбрать?</h2>
+          </div>
+          <p class="sec-note">Нажмите на ваш способ приготовления дома или в офисе, и каталог сразу отфильтрует подходящие лоты.</p>
+        </div>
+
+        <div class="brew-grid">
+          <button type="button" class="brew-card" data-jump-cat="espresso">
+            <span class="brew-idx">01</span>
+            <h3>Кофемашина и эспрессо</h3>
+            <p>Плотные сладкие лоты с нотами ореха, какао и карамели. Идеальны для капучино и латте.</p>
+            <span class="brew-link">Показать эспрессо -></span>
+          </button>
+          <button type="button" class="brew-card" data-jump-cat="filter">
+            <span class="brew-idx">02</span>
+            <h3>Воронка V60, френч-пресс</h3>
+            <p>Яркие моносорта светлой обжарки с ягодной, цветочной и цитрусовой кислотностью.</p>
+            <span class="brew-link">Показать фильтр -></span>
+          </button>
+          <button type="button" class="brew-card" data-jump-cat="drip">
+            <span class="brew-idx">03</span>
+            <h3>Дрип-пакеты в офис и дорогу</h3>
+            <p>Завариваются в обычной кружке за 2 минуты без кофеварки. 10 пакетов в коробке.</p>
+            <span class="brew-link">Показать дрипы -></span>
+          </button>
+          <button type="button" class="brew-card" data-jump-cat="gear">
+            <span class="brew-idx">04</span>
+            <h3>Девайсы и аксессуары</h3>
+            <p>Воронки, фильтры, ручные кофемолки и точные весы с таймером для стабильной чашки.</p>
+            <span class="brew-link">Показать технику -></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="delivery">
+      <div class="wrap">
+        <div class="delivery-band">
+          <div>
+            <span class="sec-kicker">03 · Доставка и оплата по РБ</span>
+            <h2>Привезем курьером или в ближайшее отделение Европочты</h2>
+          </div>
+          <div class="delivery-cards">
+            <article>
+              <strong>Курьером по Гомелю и Минску</strong>
+              <p>На следующий рабочий день. Бесплатно от 90 BYN, до 90 BYN стоимость 8 BYN.</p>
+            </article>
+            <article>
+              <strong>Европочта и Белпочта по РБ</strong>
+              <p>Отправка в день обжарки. Доставка в любой город Беларуси за 1-2 дня, от 6 BYN.</p>
+            </article>
+            <article>
+              <strong>Оплата и безнал для офисов</strong>
+              <p>Картой при получении, ЕРИП или по счету с документами для компаний и кофеен.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sec-kicker">04 · Частые вопросы</span>
+            <h2>Все, что обычно спрашивают перед заказом</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Какой свежести приходит кофе?</summary>
+            <p>Мы обжариваем зерно дважды в неделю (вторник и пятница). В посылке всегда свежая партия с датой обжарки не старше 3-5 дней.</p>
+          </details>
+          <details>
+            <summary>Можно ли заказать молотый кофе, если дома нет кофемолки?</summary>
+            <p>Да, выберите нужный помол (турка, эспрессо, фильтр/френч-пресс) в карточке товара. Помол делаем бесплатно перед самой упаковкой.</p>
+          </details>
+          <details>
+            <summary>Как получить скидку на первый заказ?</summary>
+            <p>Добавьте товары в корзину, откройте ее и введите промокод FIRST10. Сумма автоматически уменьшится на 10%.</p>
+          </details>
+          <details>
+            <summary>Работаете ли вы с кофейнями и офисами по безналу?</summary>
+            <p>Да, для заказов от 5 кг действует оптовый прайс, поставка по договору и настройка помола под вашу офисную кофемашину.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <strong>ЗЕРНО · Интернет-магазин (демо-проект)</strong>
+        <p>Пример полнофункционального интернет-магазина с фильтрами, вариантами товаров, промокодом и корзиной.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../">Назад в портфолио</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#delivery">Доставка</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <dialog class="product-modal" id="productModal" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" id="closeModalBtn" aria-label="Закрыть">✕</button>
+      <div class="modal-grid">
+        <div class="modal-pack" id="modalPack"></div>
+        <div class="modal-info">
+          <span class="mono-tag" id="modalMeta"></span>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-notes" id="modalNotes"></p>
+          <div class="profile-bars" id="modalBars"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-buy-row">
+            <strong class="modal-price" id="modalPrice"></strong>
+            <button class="btn btn-cobalt" type="button" id="modalAddBtn">Добавить в корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина покупок" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <h2>Корзина</h2>
+        <span id="cartCountLabel">0 товаров</span>
+      </div>
+      <button class="icon-close" id="closeCartBtn" type="button" aria-label="Закрыть корзину">✕</button>
+    </div>
+
+    <div class="free-ship-box">
+      <p id="freeShipText">Добавьте товаров на 90 BYN для бесплатной доставки по РБ</p>
+      <div class="progress-track"><span id="freeShipBar"></span></div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Промокод (например, FIRST10)">
+        <button type="button" id="applyPromoBtn">Применить</button>
+      </div>
+      <p class="promo-msg" id="promoMsg" hidden></p>
+
+      <div class="delivery-choice">
+        <label>
+          <input type="radio" name="deliveryType" value="courier" checked>
+          <span>Курьер (Гомель / Минск)</span>
+          <strong id="courierFeeLabel">8 BYN</strong>
+        </label>
+        <label>
+          <input type="radio" name="deliveryType" value="europost">
+          <span>Европочта по РБ</span>
+          <strong id="europostFeeLabel">6 BYN</strong>
+        </label>
+        <label>
+          <input type="radio" name="deliveryType" value="pickup">
+          <span>Самовывоз</span>
+          <strong>0 BYN</strong>
+        </label>
+      </div>
+
+      <dl class="cart-totals">
+        <div><dt>Товары</dt><dd id="subTotalVal">0 BYN</dd></div>
+        <div id="discountRow" hidden><dt>Скидка</dt><dd id="discountVal">-0 BYN</dd></div>
+        <div><dt>Доставка</dt><dd id="shipVal">0 BYN</dd></div>
+        <div class="grand"><dt>Итого к оплате</dt><dd id="grandTotalVal">0 BYN</dd></div>
+      </dl>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <input type="text" id="buyerName" placeholder="Ваше имя" required>
+        <input type="tel" id="buyerPhone" placeholder="+375 (29) 000-00-00" required>
+        <button class="btn btn-cobalt full" type="submit">Оформить заказ</button>
+        <p class="checkout-msg" id="checkoutMsg" hidden></p>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
