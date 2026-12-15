@@ -12,6 +12,7 @@
 </head>
 <body>
   <header class="site-header" id="siteHeader">
+    <div class="scroll-cmyk" id="scrollCmyk" aria-hidden="true"></div>
     <div class="wrap header-grid">
       <a class="brand" href="#top" aria-label="Профиль Полиграф - на главную">
         <span class="reg-mark" aria-hidden="true">
@@ -88,11 +89,11 @@
               <dl class="hero-metrics">
                 <div>
                   <dt>Рейтинг в Гомеле</dt>
-                  <dd>4.9 / 5</dd>
+                  <dd data-count="4.9" data-decimals="1" data-suffix=" / 5">4.9 / 5</dd>
                 </div>
                 <div>
                   <dt>Видов продукции</dt>
-                  <dd>45+</dd>
+                  <dd data-count="45" data-decimals="0" data-suffix="+">45+</dd>
                 </div>
                 <div>
                   <dt>Режим работы</dt>
@@ -102,7 +103,8 @@
             </div>
 
             <div class="hero-interactive">
-              <div class="sheet-tabs" role="tablist" aria-label="Направления производства">
+              <div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="Направления производства">
+                <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
                 <button class="sheet-tab active" type="button" role="tab" aria-selected="true" data-mode="polygraphy">Полиграфия</button>
                 <button class="sheet-tab" type="button" role="tab" aria-selected="false" data-mode="wide">Широкоформат</button>
                 <button class="sheet-tab" type="button" role="tab" aria-selected="false" data-mode="souvenirs">Сувениры</button>
@@ -111,12 +113,16 @@
 
               <div class="press-deck" id="pressDeck">
                 <div class="press-card" id="pressCard">
+                  <span class="press-glare" aria-hidden="true"></span>
                   <div class="press-card-top">
                     <span class="mono-code" id="deckCode">JOB // 01-POLY · CMYK 4+4</span>
                     <span class="deck-badge" id="deckBadge">Вылет 2 мм · 300 DPI</span>
                   </div>
 
-                  <div class="press-visual" id="deckVisual" aria-hidden="true"></div>
+                  <div class="press-visual" id="deckVisual" aria-hidden="true">
+                    <span class="scan-beam" aria-hidden="true"></span>
+                    <div class="press-svg-slot" id="deckSvgSlot"></div>
+                  </div>
 
                   <div class="press-card-bottom">
                     <h2 id="deckTitle">Визитки, календари, буклеты, УФ ДТФ</h2>
@@ -145,6 +151,28 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="spec-marquee" aria-label="Технологии печати">
+          <div class="spec-marquee-track">
+            <span>CMYK 4+4</span><i></i>
+            <span>УФ ДТФ НАКЛЕЙКИ</span><i></i>
+            <span>СТЕНДЫ ПО ГОСТ</span><i></i>
+            <span>ТАБЛИЧКИ БРАЙЛЯ</span><i></i>
+            <span>300 DPI · ВЫЛЕТ 2 ММ</span><i></i>
+            <span>ЦИФРА И ОФСЕТ</span><i></i>
+            <span>ШИРОКОФОРМАТ А1 / А0</span><i></i>
+            <span>ПЕЧАТЬ НА ОДЕЖДЕ</span><i></i>
+            <span>ПРОМО-СУВЕНИРЫ</span><i></i>
+            <span>CMYK 4+4</span><i></i>
+            <span>УФ ДТФ НАКЛЕЙКИ</span><i></i>
+            <span>СТЕНДЫ ПО ГОСТ</span><i></i>
+            <span>ТАБЛИЧКИ БРАЙЛЯ</span><i></i>
+            <span>300 DPI · ВЫЛЕТ 2 ММ</span><i></i>
+            <span>ЦИФРА И ОФСЕТ</span><i></i>
+            <span>ШИРОКОФОРМАТ А1 / А0</span><i></i>
+            <span>ПЕЧАТЬ НА ОДЕЖДЕ</span><i></i>
+            <span>ПРОМО-СУВЕНИРЫ</span><i></i>
           </div>
         </div>
       </div>
@@ -349,7 +377,7 @@
 
         <div class="reviews-strip reveal">
           <div class="rating-summary">
-            <span class="rating-big">4.9</span>
+            <span class="rating-big" data-count="4.9" data-decimals="1">4.9</span>
             <div>
               <strong>Высокий рейтинг в Гомеле</strong>
               <span>По отзывам клиентов на картах и в каталогах</span>

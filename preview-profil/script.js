@@ -117,27 +117,51 @@
     mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
   }
 
-  /* Hero Interactive Deck + subtle cursor 3D tilt */
+  /* Hero Interactive Deck + sliding tab glider + scan sweep + cursor 3D tilt & glare */
   const deckCode = document.getElementById("deckCode");
   const deckBadge = document.getElementById("deckBadge");
   const deckVisual = document.getElementById("deckVisual");
+  const deckSvgSlot = document.getElementById("deckSvgSlot");
   const deckTitle = document.getElementById("deckTitle");
   const deckDesc = document.getElementById("deckDesc");
   const deckTags = document.getElementById("deckTags");
   const pressCard = document.getElementById("pressCard");
+  const sheetTabs = document.getElementById("sheetTabs");
+  const tabGlider = document.getElementById("tabGlider");
 
-  function renderDeck(mode) {
+  function moveGlider(activeBtn) {
+    if (!tabGlider || !sheetTabs || !activeBtn || window.innerWidth <= 760) return;
+    tabGlider.style.width = `${activeBtn.offsetWidth}px`;
+    tabGlider.style.transform = `translateX(${activeBtn.offsetLeft - 5}px)`;
+  }
+
+  function renderDeck(mode, animate) {
     const item = DECK_DATA[mode] || DECK_DATA.polygraphy;
     if (deckCode) deckCode.textContent = item.code;
     if (deckBadge) deckBadge.textContent = item.badge;
-    if (deckVisual) deckVisual.innerHTML = item.svg;
+    if (deckSvgSlot) deckSvgSlot.innerHTML = item.svg;
     if (deckTitle) deckTitle.textContent = item.title;
     if (deckDesc) deckDesc.textContent = item.desc;
     if (deckTags) {
       deckTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
     }
+    if (animate) {
+      if (pressCard) {
+        pressCard.classList.remove("switching");
+        void pressCard.offsetWidth;
+        pressCard.classList.add("switching");
+      }
+      if (deckVisual) {
+        deckVisual.classList.remove("scanning");
+        void deckVisual.offsetWidth;
+        deckVisual.classList.add("scanning");
+      }
+    }
   }
-  renderDeck("polygraphy");
+  renderDeck("polygraphy", false);
+  const initActiveTab = document.querySelector(".sheet-tab.active");
+  requestAnimationFrame(() => moveGlider(initActiveTab));
+  window.addEventListener("resize", () => moveGlider(document.querySelector(".sheet-tab.active")));
 
   document.querySelectorAll(".sheet-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -147,7 +171,8 @@
       });
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
-      renderDeck(btn.dataset.mode);
+      moveGlider(btn);
+      renderDeck(btn.dataset.mode, true);
     });
   });
 
@@ -155,9 +180,13 @@
     pressCard.addEventListener("mousemove", (e) => {
       if (window.innerWidth <= 760) return;
       const r = pressCard.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 100;
+      const py = ((e.clientY - r.top) / r.height) * 100;
+      pressCard.style.setProperty("--mx", `${px.toFixed(1)}%`);
+      pressCard.style.setProperty("--my", `${py.toFixed(1)}%`);
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      pressCard.style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg)`;
+      pressCard.style.transform = `rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
     });
     pressCard.addEventListener("mouseleave", () => {
       pressCard.style.transform = "rotateY(0deg) rotateX(0deg)";
@@ -179,8 +208,8 @@
       return catOk && qOk;
     });
 
-    catalogGrid.innerHTML = list.map((item) => `
-      <article class="cat-card">
+    catalogGrid.innerHTML = list.map((item, idx) => `
+      <article class="cat-card" style="--i:${Math.min(idx, 10)}">
         <div>
           <div class="cat-meta">
             <span class="cat-tag">${item.catLabel}</span>
@@ -238,8 +267,21 @@
   const tChannel = document.getElementById("tChannel");
   const tLead = document.getElementById("tLead");
   const tDiscount = document.getElementById("tDiscount");
+  const jobTicket = document.querySelector(".job-ticket");
 
-  function syncTicket() {
+  function pingTicket(changedEl) {
+    if (jobTicket) {
+      jobTicket.classList.remove("ticket-ping");
+      void jobTicket.offsetWidth;
+      jobTicket.classList.add("ticket-ping");
+    }
+    if (changedEl) {
+      changedEl.classList.add("flash");
+      setTimeout(() => changedEl.classList.remove("flash"), 420);
+    }
+  }
+
+  function syncTicket(changedEl) {
     if (tCat) tCat.textContent = state.cat;
     if (tProduct) tProduct.textContent = state.product || "Не указано";
     if (tQty) tQty.textContent = state.qty;
@@ -259,9 +301,11 @@
         ? "Для тиража 1000+ шт. действует оптовая скидка, менеджер учтет ее в расчете."
         : "Для корпоративных и крупных тиражей рассчитываем индивидуальную скидку.";
     }
+    if (changedEl) pingTicket(changedEl);
   }
   syncTicket();
 
+  const fieldElMap = { cat: tCat, design: tDesign, channel: tChannel };
   function bindChipGroup(containerId, attr, key) {
     const box = document.getElementById(containerId);
     if (!box) return;
@@ -271,7 +315,7 @@
       box.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state[key] = btn.getAttribute(attr);
-      syncTicket();
+      syncTicket(fieldElMap[key]);
     });
   }
   bindChipGroup("calcCategoryRow", "data-calc-cat", "cat");
@@ -281,13 +325,13 @@
   if (calcProduct) {
     calcProduct.addEventListener("input", () => {
       state.product = calcProduct.value.trim();
-      syncTicket();
+      syncTicket(tProduct);
     });
   }
   if (calcQty) {
     calcQty.addEventListener("change", () => {
       state.qty = calcQty.value;
-      syncTicket();
+      syncTicket(tQty);
     });
   }
 
@@ -309,7 +353,7 @@
           b.classList.toggle("active", b.getAttribute("data-calc-cat") === mappedCat);
         });
       }
-      syncTicket();
+      syncTicket(tProduct);
       document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth", block: "start" });
       if (calcProduct) setTimeout(() => calcProduct.focus({ preventScroll: true }), 450);
     });
@@ -333,6 +377,56 @@
       formStatus.className = "form-status";
       formStatus.textContent = `Черновик заявки сформирован для «${name}»: ${state.product} (${state.qty}), ответ в ${state.channel} на ${contact}. После запуска сайта заявка сразу уйдет менеджеру.`;
     });
+  }
+
+  /* CMYK scroll progress bar */
+  const scrollCmyk = document.getElementById("scrollCmyk");
+  if (scrollCmyk) {
+    let ticking = false;
+    const updateBar = () => {
+      ticking = false;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      scrollCmyk.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    updateBar();
+  }
+
+  /* Count-up numbers on enter */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const countEls = document.querySelectorAll("[data-count]");
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const suffix = el.dataset.suffix || "";
+    if (reduceMotion || isNaN(target)) return;
+    const dur = 900;
+    let start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      const p = Math.min(1, (ts - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (eased * target).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window && countEls.length) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          animateCount(en.target);
+          cio.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    countEls.forEach((el) => cio.observe(el));
   }
 
   /* Scroll reveal with failsafe */
