@@ -458,16 +458,25 @@ p {
 }
 
 .glass-stage {
+  --frame-color: #191C1F;
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: var(--r-md);
   overflow: hidden;
-  background: linear-gradient(155deg, #F6F4F0 0%, #E1DDD6 100%);
+  background: linear-gradient(155deg, #F7F5F1 0%, #E5DFD5 100%);
   border: 1px solid var(--line-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px;
+  padding: 32px;
+}
+
+.glass-stage[data-frame="silver"] {
+  --frame-color: #AEB7C0;
+}
+
+.glass-stage[data-frame="brass"] {
+  --frame-color: #A9895B;
 }
 
 .stage-wall {
@@ -478,77 +487,75 @@ p {
 
 .stage-shelf {
   position: absolute;
-  left: 14%;
-  right: 14%;
+  left: 10%;
+  right: 10%;
   top: 64%;
-  height: 14px;
-  background-color: #A88362;
+  height: 16px;
+  background: linear-gradient(180deg, #9C714B 0%, #7B5636 100%);
   border-radius: 2px;
+  box-shadow: 0 8px 16px rgba(22, 29, 36, 0.14);
 }
 
 .stage-vase {
   position: absolute;
-  left: 28%;
-  top: 38%;
-  width: 48px;
-  height: 72px;
-  border-radius: 24px 24px 6px 6px;
-  background-color: #C9B9A7;
+  left: 24%;
+  top: 34%;
+  width: 62px;
+  height: 92px;
+  border-radius: 30px 30px 8px 8px;
+  background: linear-gradient(135deg, #E3D6C7 0%, #BBA793 100%);
+  box-shadow: 6px 10px 18px rgba(22, 29, 36, 0.12);
 }
 
 .stage-book {
   position: absolute;
-  right: 26%;
-  top: 46%;
-  width: 68px;
-  height: 50px;
-  background-color: #2B3945;
-  border-radius: 2px;
+  right: 22%;
+  top: 42%;
+  width: 84px;
+  height: 68px;
+  background: linear-gradient(135deg, #394B5C 0%, #1E2933 100%);
+  border-radius: 3px;
+  box-shadow: 6px 10px 18px rgba(22, 29, 36, 0.16);
 }
 
 .glass-panel {
   position: relative;
   z-index: 2;
-  width: 82%;
+  width: 84%;
   height: 76%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 8px;
+  border: 7px solid var(--frame-color);
   border-radius: 4px;
-  background-color: #191C1F;
-  box-shadow: 0 18px 36px rgba(22, 29, 36, 0.16);
-  transition: background-color 220ms ease;
-}
-
-.glass-stage[data-frame="silver"] .glass-panel {
-  background-color: #B4BCC4;
-}
-
-.glass-stage[data-frame="brass"] .glass-panel {
-  background-color: #A7895C;
+  background-color: transparent;
+  box-shadow: 0 18px 36px rgba(22, 29, 36, 0.18);
+  transition: border-color 220ms ease;
 }
 
 .glass-pane {
   position: relative;
-  border-radius: 2px;
-  transition: background-color 220ms ease, backdrop-filter 220ms ease;
-  background: linear-gradient(135deg, rgba(35, 45, 56, 0.56) 0%, rgba(22, 29, 36, 0.42) 100%);
-  backdrop-filter: blur(2px);
+  border-right: 6px solid var(--frame-color);
+  transition: background-color 220ms ease, backdrop-filter 220ms ease, border-color 220ms ease;
+  background: linear-gradient(135deg, rgba(32, 43, 54, 0.46) 0%, rgba(255, 255, 255, 0.14) 48%, rgba(22, 29, 36, 0.36) 100%);
+  backdrop-filter: blur(1.5px);
+}
+
+.glass-pane:last-child {
+  border-right: none;
 }
 
 .glass-stage[data-tint="clear"] .glass-pane {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(215, 232, 240, 0.18) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(215, 232, 240, 0.08) 52%, rgba(255, 255, 255, 0.24) 100%);
   backdrop-filter: blur(0px);
 }
 
 .glass-stage[data-tint="bronze"] .glass-pane {
-  background: linear-gradient(135deg, rgba(118, 78, 48, 0.5) 0%, rgba(78, 52, 34, 0.36) 100%);
-  backdrop-filter: blur(2px);
+  background: linear-gradient(135deg, rgba(126, 82, 48, 0.44) 0%, rgba(255, 236, 214, 0.16) 50%, rgba(84, 54, 34, 0.34) 100%);
+  backdrop-filter: blur(1.5px);
 }
 
 .glass-stage[data-tint="fluted"] .glass-pane {
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.48) 0 5px, rgba(210, 218, 224, 0.28) 5px 10px);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.44) 0 5px, rgba(196, 206, 214, 0.22) 5px 10px);
   backdrop-filter: blur(7px);
 }
 
