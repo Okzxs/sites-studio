@@ -132,6 +132,7 @@
   function moveGlider(activeBtn) {
     if (!tabGlider || !sheetTabs || !activeBtn || window.innerWidth <= 760) return;
     tabGlider.style.width = `${activeBtn.offsetWidth}px`;
+    tabGlider.style.height = `${activeBtn.offsetHeight}px`;
     tabGlider.style.transform = `translateX(${activeBtn.offsetLeft - 5}px)`;
   }
 
