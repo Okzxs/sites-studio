@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль Полиграф · Типография полного цикла в Гомеле</title>
+  <meta name="description" content="Полиграфия, широкоформатная печать, стенды по ГОСТ, УФ ДТФ наклейки, сувениры и печать на одежде в Гомеле. ул. Плеханова, 36.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-grid">
+      <a class="brand" href="#top" aria-label="Профиль Полиграф - на главную">
+        <span class="reg-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="14" y1="2" x2="14" y2="26" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="2" y1="14" x2="26" y2="14" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="14" cy="14" r="3" fill="#E11D48"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Профиль Полиграф</strong>
+          <span>Типография · Гомель</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#calculator">Расчет заказа</a>
+        <a href="#prepress">Дизайн и макеты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+375293701313">+375 (29) 370-13-13</a>
+        <a class="btn btn-primary btn-sm" href="#calculator">Рассчитать</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#catalog">Каталог продукции</a>
+      <a href="#calculator">Расчет стоимости</a>
+      <a href="#prepress">Отдел дизайна и макеты</a>
+      <a href="#contacts">Адреса и телефоны</a>
+      <div class="drawer-meta">
+        <a href="tel:+375293701313">+375 (29) 370-13-13</a>
+        <span>Пн-Пт: 8:30-17:00 · ул. Плеханова, 36</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-stage">
+      <div class="wrap">
+        <div class="hero-sheet">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow">
+                <span class="cmyk-dots" aria-hidden="true">
+                  <i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i>
+                </span>
+                Гомель · ул. Плеханова, 36 · ост. «ЗИП»
+              </div>
+
+              <h1>Типография полного цикла для бизнеса и частных заказов</h1>
+
+              <p class="hero-sub">
+                Печатаем полиграфию, широкоформатные стенды и знаки по ГОСТ, УФ ДТФ наклейки, сувениры и мерч. Свой отдел дизайна, точные сроки и скидки на тиражи.
+              </p>
+
+              <div class="hero-cta">
+                <a class="btn btn-primary" href="#calculator">Рассчитать тираж</a>
+                <a class="btn btn-ghost-dark" href="#catalog">Открыть каталог (45+)</a>
+              </div>
+
+              <dl class="hero-metrics">
+                <div>
+                  <dt>Рейтинг в Гомеле</dt>
+                  <dd>4.9 / 5</dd>
+                </div>
+                <div>
+                  <dt>Видов продукции</dt>
+                  <dd>45+</dd>
+                </div>
+                <div>
+                  <dt>Режим работы</dt>
+                  <dd>Пн-Пт 8:30-17:00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-interactive">
+              <div class="sheet-tabs" role="tablist" aria-label="Направления производства">
+                <button class="sheet-tab active" type="button" role="tab" aria-selected="true" data-mode="polygraphy">Полиграфия</button>
+                <button class="sheet-tab" type="button" role="tab" aria-selected="false" data-mode="wide">Широкоформат</button>
+                <button class="sheet-tab" type="button" role="tab" aria-selected="false" data-mode="souvenirs">Сувениры</button>
+                <button class="sheet-tab" type="button" role="tab" aria-selected="false" data-mode="clothes">Одежда</button>
+              </div>
+
+              <div class="press-deck" id="pressDeck">
+                <div class="press-card" id="pressCard">
+                  <div class="press-card-top">
+                    <span class="mono-code" id="deckCode">JOB // 01-POLY · CMYK 4+4</span>
+                    <span class="deck-badge" id="deckBadge">Вылет 2 мм · 300 DPI</span>
+                  </div>
+
+                  <div class="press-visual" id="deckVisual" aria-hidden="true"></div>
+
+                  <div class="press-card-bottom">
+                    <h2 id="deckTitle">Визитки, календари, буклеты, УФ ДТФ</h2>
+                    <p id="deckDesc">Цифровая и офсетная печать от 1 экземпляра до корпоративных тиражей с постпечатной обработкой.</p>
+                    <div class="deck-tags" id="deckTags"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-trust-panel">
+                <div class="trust-item">
+                  <strong>Свой отдел дизайна</strong>
+                  <span>Доработка и верстка макетов</span>
+                </div>
+                <div class="trust-item">
+                  <strong>Работа с организациями</strong>
+                  <span>Школы, предприятия, безнал</span>
+                </div>
+                <div class="trust-item">
+                  <strong>Скидки на объемы</strong>
+                  <span>Выгодный расчет крупных тиражей</span>
+                </div>
+                <div class="trust-item">
+                  <strong>Связь за 15 минут</strong>
+                  <span>Viber, Telegram, почта, звонок</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">01 · Каталог производства</span>
+            <h2>Все 4 направления в одной мастерской</h2>
+          </div>
+          <p class="sec-lead">
+            Выберите категорию или найдите нужное изделие по названию. Нажмите на любую позицию, чтобы сразу подставить ее в форму расчета.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="cat-pills" role="tablist" aria-label="Категории каталога">
+            <button class="cat-pill active" type="button" data-cat="all">Все направления</button>
+            <button class="cat-pill" type="button" data-cat="polygraphy">Полиграфия</button>
+            <button class="cat-pill" type="button" data-cat="wide">Широкоформатная печать</button>
+            <button class="cat-pill" type="button" data-cat="souvenirs">Промо-сувениры</button>
+            <button class="cat-pill" type="button" data-cat="clothes">Печать на одежде</button>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="catalogSearch" placeholder="Поиск: стенды, УФ ДТФ, визитки, кружки...">
+          </label>
+        </div>
+
+        <div class="catalog-grid reveal" id="catalogGrid"></div>
+        <p class="catalog-empty" id="catalogEmpty" hidden>По вашему запросу ничего не найдено. Попробуйте «визитки», «стенды» или «наклейки».</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="calculator">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">02 · Заявка и расчет</span>
+            <h2>Рассчитать стоимость заказа</h2>
+          </div>
+          <p class="sec-lead">
+            Соберите параметры заказа за 30 секунд. Технолог проверит макет, посчитает точную стоимость с учетом тиража и пришлет ответ в удобный мессенджер.
+          </p>
+        </div>
+
+        <div class="calc-layout reveal">
+          <form class="calc-form" id="orderForm" novalidate>
+            <div class="field-group">
+              <span class="field-label">1. Направление</span>
+              <div class="choice-row" id="calcCategoryRow">
+                <button type="button" class="choice-chip active" data-calc-cat="Полиграфия">Полиграфия</button>
+                <button type="button" class="choice-chip" data-calc-cat="Широкоформатная печать">Широкоформат</button>
+                <button type="button" class="choice-chip" data-calc-cat="Промо-сувениры">Промо-сувениры</button>
+                <button type="button" class="choice-chip" data-calc-cat="Печать на одежде">Одежда и мерч</button>
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <label class="field">
+                <span class="field-label">2. Наименование продукции</span>
+                <input type="text" id="calcProduct" value="Визитки двухсторонние" placeholder="Например: стенд, календари, стикеры" required>
+              </label>
+
+              <label class="field">
+                <span class="field-label">3. Тираж / количество</span>
+                <select id="calcQty">
+                  <option value="1-10 шт. (единичный заказ)">1-10 шт. (единичный заказ)</option>
+                  <option value="50-100 шт.">50-100 шт.</option>
+                  <option value="200-500 шт." selected>200-500 шт.</option>
+                  <option value="1000+ шт. (оптовая скидка)">1000+ шт. (оптовая скидка)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid-2">
+              <label class="field">
+                <span class="field-label">4. Формат, материал или детали</span>
+                <input type="text" id="calcSpec" placeholder="Например: 90x50 мм, плотность 300 г, ламинация">
+              </label>
+
+              <div class="field">
+                <span class="field-label">5. Статус макета</span>
+                <div class="choice-row compact" id="calcDesignRow">
+                  <button type="button" class="choice-chip active" data-design="Есть готовый макет">Есть макет</button>
+                  <button type="button" class="choice-chip" data-design="Нужна доработка дизайна">Доработать</button>
+                  <button type="button" class="choice-chip" data-design="Нужен дизайн с нуля">С нуля</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <label class="field">
+                <span class="field-label">6. Имя или компания</span>
+                <input type="text" id="calcName" placeholder="Ваше имя или организация" required>
+              </label>
+
+              <label class="field">
+                <span class="field-label">7. Телефон или Email</span>
+                <input type="text" id="calcContact" placeholder="+375 (29) ... или mail@..." required>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">8. Куда прислать расчет</span>
+              <div class="choice-row compact" id="calcChannelRow">
+                <button type="button" class="choice-chip active" data-channel="Viber">Viber</button>
+                <button type="button" class="choice-chip" data-channel="Telegram">Telegram</button>
+                <button type="button" class="choice-chip" data-channel="Email">Email</button>
+                <button type="button" class="choice-chip" data-channel="Звонок">Звонок</button>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn-primary" type="submit">Отправить на расчет</button>
+              <span class="form-hint">Демо-режим: после запуска заявки будут приходить в ваш Telegram, Viber или на profil_poligraf@mail.ru.</span>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="job-ticket" aria-label="Спецификация заявки">
+            <div class="ticket-head">
+              <span class="mono-code">ТЕХКАРТА ЗАКАЗА</span>
+              <span class="ticket-status">Черновик</span>
+            </div>
+            <dl class="ticket-list">
+              <div>
+                <dt>Направление</dt>
+                <dd id="tCat">Полиграфия</dd>
+              </div>
+              <div>
+                <dt>Изделие</dt>
+                <dd id="tProduct">Визитки двухсторонние</dd>
+              </div>
+              <div>
+                <dt>Тираж</dt>
+                <dd id="tQty">200-500 шт.</dd>
+              </div>
+              <div>
+                <dt>Макет</dt>
+                <dd id="tDesign">Есть готовый макет</dd>
+              </div>
+              <div>
+                <dt>Способ ответа</dt>
+                <dd id="tChannel">Viber</dd>
+              </div>
+              <div>
+                <dt>Ориентир сроков</dt>
+                <dd id="tLead">1-2 рабочих дня</dd>
+              </div>
+            </dl>
+            <div class="ticket-note" id="tDiscount">
+              Для корпоративных и крупных тиражей рассчитываем индивидуальную скидку.
+            </div>
+            <div class="cmyk-bar" aria-hidden="true">
+              <span class="b-c"></span><span class="b-m"></span><span class="b-y"></span><span class="b-k"></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prepress">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">03 · Допечатная подготовка и B2B</span>
+            <h2>Собственный отдел дизайна и работа с организациями</h2>
+          </div>
+          <p class="sec-lead">
+            Не обязательно разбираться в вылетах и цветовых профилях: приносите идею или черновик, дизайнеры подготовят файл строго под печатную машину.
+          </p>
+        </div>
+
+        <div class="specs-grid reveal">
+          <article class="spec-cell">
+            <span class="spec-idx">01 / ЦВЕТ</span>
+            <h3>CMYK и Pantone</h3>
+            <p>Переводим RGB-файлы в корректный печатный профиль, чтобы на бумаге и баннере оттенки совпадали с ожиданиями.</p>
+          </article>
+          <article class="spec-cell">
+            <span class="spec-idx">02 / ФОРМАТ</span>
+            <h3>300 DPI и вылеты 2 мм</h3>
+            <p>Проверяем разрешение растровых картинок, отступы текста от реза и перевод шрифтов в кривые перед запуском в тираж.</p>
+          </article>
+          <article class="spec-cell">
+            <span class="spec-idx">03 / ГОСТ И ШКОЛЫ</span>
+            <h3>Стенды, ГОСТ и Брайль</h3>
+            <p>Изготавливаем информационные стенды для школ и детсадов, знаки безопасности по ГОСТ, таблички Брайля и мнемосхемы.</p>
+          </article>
+          <article class="spec-cell">
+            <span class="spec-idx">04 / СРОКИ</span>
+            <h3>Стабильный график</h3>
+            <p>Клиенты в отзывах отмечают точность сроков, аккуратную резку и помощь менеджеров при подборе материалов.</p>
+          </article>
+        </div>
+
+        <div class="reviews-strip reveal">
+          <div class="rating-summary">
+            <span class="rating-big">4.9</span>
+            <div>
+              <strong>Высокий рейтинг в Гомеле</strong>
+              <span>По отзывам клиентов на картах и в каталогах</span>
+            </div>
+          </div>
+          <div class="review-quotes">
+            <blockquote>
+              «Заказывали визитки и таблички для офиса. Дизайнер быстро поправила макет, напечатали точно в оговоренный день, цвета четкие.»
+            </blockquote>
+            <blockquote>
+              «Регулярно берем стенды и бланочную продукцию для организации: всегда вежливо, аккуратно и без срывов сроков.»
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="contacts">
+      <div class="wrap">
+        <div class="contacts-grid reveal">
+          <div class="contacts-info">
+            <span class="sec-kicker light">04 · Контакты в Гомеле</span>
+            <h2>Приходите в офис или пишите напрямую в отдел</h2>
+            <p class="contacts-address">
+              г. Гомель, ул. Плеханова, 36 (1 этаж, каб. 102-111)<br>
+              <span>Остановка «ЗИП», ориентир - перекресток с ул. Моисеенко и муз.-пед. колледж</span>
+            </p>
+
+            <div class="dept-list">
+              <a class="dept-row" href="tel:+375293701313">
+                <span>Мобильный / Viber / Telegram</span>
+                <strong>+375 (29) 370-13-13</strong>
+              </a>
+              <a class="dept-row" href="tel:+375232301313">
+                <span>Полиграфический отдел</span>
+                <strong>+375 (232) 30-13-13</strong>
+              </a>
+              <a class="dept-row" href="tel:+375232731314">
+                <span>Отдел дизайна</span>
+                <strong>+375 (232) 73-13-14</strong>
+              </a>
+              <a class="dept-row" href="tel:+375232252601">
+                <span>Сувениры и таблички</span>
+                <strong>+375 (232) 25-26-01</strong>
+              </a>
+              <a class="dept-row" href="mailto:profil_poligraf@mail.ru">
+                <span>Почта для макетов</span>
+                <strong>profil_poligraf@mail.ru</strong>
+              </a>
+            </div>
+
+            <div class="hours-pill">
+              Пн-Пт: 08:30-17:00 · Сб, Вс: выходной
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="Профиль Полиграф на Яндекс Картах, Гомель, ул. Плеханова, 36"
+              src="https://yandex.by/map-widget/v1/?ll=31.005981%2C52.417202&z=16&pt=31.005981%2C52.417202%2Cpm2rdm"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand">Профиль Полиграф</div>
+        <p class="footer-sub">Полиграфия, широкоформатная печать, промо-сувениры и печать на одежде в Гомеле.</p>
+      </div>
+      <div class="footer-colophon" aria-label="Техническая справка">
+        <span>SHEET: GOMEL / PLEKHANOVA 36</span>
+        <span>COLOR: CMYK + PANTONE</span>
+        <span>STATUS: PREVIEW REDESIGN 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#calculator">Расчет</a>
+        <a href="#prepress">Макеты</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
