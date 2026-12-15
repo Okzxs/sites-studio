@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-seed="sage" data-scheme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,233 +11,202 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="progress-rail" id="progressRail" aria-hidden="true"></div>
-    <div class="wrap topbar-inner">
-      <a class="wordmark" href="#top">
-        <span class="status-dot" aria-hidden="true"></span>
-        <strong>Никита</strong>
-        <span class="wordmark-sub">Веб-разработка · Беларусь</span>
+  <header class="m3-header">
+    <div class="scroll-indicator" id="scrollIndicator" aria-hidden="true"></div>
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <span class="brand-badge" aria-hidden="true">Н</span>
+        <span class="brand-text">
+          <strong>Никита</strong>
+          <span>Сайты · Беларусь</span>
+        </span>
       </a>
 
-      <nav class="topnav" aria-label="Навигация">
-        <a href="#cases">Работы <sup>04</sup></a>
-        <a href="#rates">Форматы и цены</a>
-        <a href="#workflow">Этапы</a>
+      <nav class="nav-pill" aria-label="Навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#formats">Форматы и цены</a>
+        <a href="#process">Этапы</a>
         <a href="#contact">Связаться</a>
       </nav>
 
-      <div class="top-right">
-        <a class="top-cta" href="#contact">Обсудить проект ↗</a>
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false">
-          <span></span>
+      <div class="header-controls">
+        <div class="seed-switcher" role="group" aria-label="Цветовая тема портфолио">
+          <button type="button" class="seed-dot active" data-seed="sage" title="Шалфей" aria-label="Тема Шалфей" aria-pressed="true"></button>
+          <button type="button" class="seed-dot" data-seed="cobalt" title="Кобальт" aria-label="Тема Кобальт" aria-pressed="false"></button>
+          <button type="button" class="seed-dot" data-seed="terracotta" title="Терракота" aria-label="Тема Терракота" aria-pressed="false"></button>
+          <button type="button" class="seed-dot" data-seed="slate" title="Графит" aria-label="Тема Графит" aria-pressed="false"></button>
+        </div>
+
+        <button type="button" class="icon-btn" id="schemeToggle" aria-label="Переключить светлую и темную тему" title="Светлая / темная тема">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <a class="m3-btn m3-btn-filled btn-sm" href="#contact">Обсудить</a>
+
+        <button type="button" class="icon-btn menu-trigger" id="menuTrigger" aria-label="Открыть меню" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
         </button>
       </div>
     </div>
 
-    <div class="mob-menu" id="mobMenu" aria-hidden="true">
-      <a href="#cases">Работы (4 демо)</a>
-      <a href="#rates">Форматы и цены</a>
-      <a href="#workflow">Этапы работы</a>
+    <div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
+      <a href="#projects">Проекты (4 демо)</a>
+      <a href="#formats">Форматы и цены</a>
+      <a href="#process">Этапы работы</a>
       <a href="#contact">Связаться</a>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero-sec">
       <div class="wrap">
-        <div class="hero-meta-bar">
-          <span>ПОРТФОЛИО · БЕЛАРУСЬ</span>
-          <span>ЛЕНДИНГИ · МНОГОСТРАНИЧНИКИ · МАГАЗИНЫ · РЕДИЗАЙН</span>
-          <span class="avail"><i aria-hidden="true"></i>СВОБОДЕН ДЛЯ НОВЫХ ПРОЕКТОВ</span>
-        </div>
-
-        <h1 class="hero-title">
-          Разрабатываю сайты для бизнеса в Беларуси
-        </h1>
-
-        <div class="hero-split">
-          <div class="hero-intro">
-            <p>
-              Делаю быстрые и понятные сайты под ключ: от аккуратных одностраничников до многостраничных каталогов и интернет-магазинов. Под каждую нишу собираю свой дизайн, удобную мобильную версию и прямую отправку заявок в Telegram, Viber или на почту.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-ink" href="#cases">Смотреть 4 живых кейса ↓</a>
-              <a class="btn btn-line" href="#contact">Рассчитать задачу</a>
+        <div class="hero-bento">
+          <div class="hero-surface">
+            <div class="status-chip">
+              <span class="dot" aria-hidden="true"></span>
+              Свободен для заказов · Беларусь
             </div>
-            <div class="hero-facts">
-              <div><strong>от 3 дней</strong><span>срок запуска</span></div>
-              <div><strong>50% / 50%</strong><span>оплата по этапам</span></div>
-              <div><strong>100% адаптив</strong><span>удобно с телефона</span></div>
+
+            <h1>Разрабатываю сайты для бизнеса, с которых удобно писать с телефона</h1>
+
+            <p class="hero-desc">
+              Собираю под ключ лендинги, многостраничные сайты, интернет-магазины и обновляю устаревшие сайты. Под каждую нишу свой аккуратный дизайн, живой интерактив и заявки в Telegram, Viber или на почту.
+            </p>
+
+            <div class="hero-actions">
+              <a class="m3-btn m3-btn-filled" href="#projects">Смотреть 4 проекта</a>
+              <a class="m3-btn m3-btn-tonal" href="#contact">Рассчитать задачу</a>
+            </div>
+
+            <div class="hero-pills">
+              <div class="stat-tile"><strong>от 3 дней</strong><span>срок запуска</span></div>
+              <div class="stat-tile"><strong>50% / 50%</strong><span>безопасная оплата</span></div>
+              <div class="stat-tile"><strong>4 формата</strong><span>от лендинга до магазина</span></div>
             </div>
           </div>
 
-          <aside class="hero-index" aria-label="Быстрый список проектов">
-            <div class="index-head">
-              <span>ОГЛАВЛЕНИЕ РАБОТ</span>
-              <span>НАЖМИТЕ ДЛЯ ПЕРЕХОДА</span>
+          <div class="preview-surface">
+            <div class="preview-head">
+              <div>
+                <span class="mono-kicker" id="stageKind">Интернет-магазин</span>
+                <strong id="stageTitle">ЗЕРНО · Свежая обжарка</strong>
+              </div>
+              <a class="open-chip" id="stageHref" href="./shop-demo/">Открыть ↗</a>
             </div>
-            <a class="index-row" href="#case-shop">
-              <span class="idx-num">01</span>
-              <span class="idx-name">ЗЕРНО · Интернет-магазин</span>
-              <span class="idx-tag">E-commerce</span>
-              <span class="idx-arr">↓</span>
-            </a>
-            <a class="index-row" href="#case-mebel">
-              <span class="idx-num">02</span>
-              <span class="idx-name">Мастерская Форма</span>
-              <span class="idx-tag">4 страницы</span>
-              <span class="idx-arr">↓</span>
-            </a>
-            <a class="index-row" href="#case-detailing">
-              <span class="idx-num">03</span>
-              <span class="idx-name">Контур Детейлинг</span>
-              <span class="idx-tag">Конфигуратор</span>
-              <span class="idx-arr">↓</span>
-            </a>
-            <a class="index-row" href="#case-beauty">
-              <span class="idx-num">04</span>
-              <span class="idx-name">Линия Ухода</span>
-              <span class="idx-tag">Онлайн-запись</span>
-              <span class="idx-arr">↓</span>
-            </a>
-          </aside>
+
+            <div class="preview-canvas" id="previewCanvas">
+              <a class="shot-main" id="stageDeskLink" href="./shop-demo/">
+                <img id="stageDeskImg" src="./assets/previews/shop-demo-desktop.jpg" alt="Превью проекта на компьютере">
+              </a>
+              <div class="shot-phone" aria-hidden="true">
+                <img id="stageMobImg" src="./assets/previews/shop-demo-mobile.jpg" alt="">
+              </div>
+            </div>
+
+            <div class="segmented-bar" id="stageSwitcher" role="tablist" aria-label="Выбор превью">
+              <button type="button" class="seg-item active" data-proj="shop" role="tab" aria-selected="true">Магазин</button>
+              <button type="button" class="seg-item" data-proj="mebel" role="tab" aria-selected="false">Мебель</button>
+              <button type="button" class="seg-item" data-proj="detailing" role="tab" aria-selected="false">Детейлинг</button>
+              <button type="button" class="seg-item" data-proj="beauty" role="tab" aria-selected="false">Бьюти</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="cases-section" id="cases">
+    <section class="sec" id="projects">
       <div class="wrap">
-        <div class="sec-top reveal">
+        <div class="sec-head reveal">
           <div>
-            <span class="mono-kicker">01 / ИЗБРАННЫЕ ДЕМО-ПРОЕКТЫ</span>
-            <h2>Четыре разных формата и стиля</h2>
+            <span class="mono-kicker">01 · Портфолио</span>
+            <h2>Четыре живых проекта в разных стилях</h2>
           </div>
-          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Фильтр по формату">
-            <button type="button" class="f-tab active" data-filter="all">Все (4)</button>
-            <button type="button" class="f-tab" data-filter="shop">Магазин</button>
-            <button type="button" class="f-tab" data-filter="multipage">Многостраничник</button>
-            <button type="button" class="f-tab" data-filter="landing">Лендинги</button>
+          <div class="chip-row" id="filterRow" role="tablist" aria-label="Фильтр проектов">
+            <button type="button" class="m3-chip active" data-filter="all">Все (4)</button>
+            <button type="button" class="m3-chip" data-filter="shop">Магазин</button>
+            <button type="button" class="m3-chip" data-filter="multipage">Многостраничник</button>
+            <button type="button" class="m3-chip" data-filter="landing">Лендинги</button>
           </div>
         </div>
 
-        <div class="cases-list" id="casesList">
-          <article class="case-row reveal" id="case-shop" data-type="shop">
-            <div class="case-media">
-              <a class="shot-desk" href="./shop-demo/">
-                <img src="./assets/previews/shop-demo-desktop.jpg" alt="Интернет-магазин ЗЕРНО, десктопная версия" loading="lazy">
-              </a>
-              <a class="shot-mob" href="./shop-demo/" aria-label="Мобильная версия ЗЕРНО">
-                <img src="./assets/previews/shop-demo-mobile.jpg" alt="" loading="lazy">
-              </a>
-            </div>
-            <div class="case-info">
-              <div class="case-meta">
-                <span>01 · ИНТЕРНЕТ-МАГАЗИН</span>
-                <span>E-COMMERCE</span>
+        <div class="cases-grid reveal" id="casesGrid">
+          <article class="case-card" data-type="shop">
+            <a class="case-shot" href="./shop-demo/">
+              <img src="./assets/previews/shop-demo-desktop.jpg" alt="Интернет-магазин ЗЕРНО" loading="lazy">
+              <span class="shot-tag">Интернет-магазин</span>
+            </a>
+            <div class="case-body">
+              <div class="case-top">
+                <span>01 · E-commerce</span>
+                <span>Корзина + промокод</span>
               </div>
               <h3>ЗЕРНО · Магазин свежей обжарки</h3>
-              <p>
-                Полноценный интернет-магазин для продаж по Беларуси. Покупатель сам фильтрует каталог, выбирает фасовку (250 г / 1 кг) и помол прямо в карточке, применяет промокод FIRST10 и оформляет доставку в выдвижной корзине.
-              </p>
-              <ul class="case-specs">
-                <li>Категории, сортировка по цене и живой поиск</li>
-                <li>Быстрый просмотр товара со вкусовым профилем</li>
-                <li>Корзина со шкалой бесплатной доставки от 90 BYN</li>
-              </ul>
-              <div class="case-actions">
-                <a class="btn btn-ink" href="./shop-demo/">Открыть сайт ↗</a>
-                <button type="button" class="btn-text" data-pick-format="Интернет-магазин">Хочу такой формат</button>
+              <p>Каталог с категориями, сортировкой и поиском, выбор веса и помола прямо в карточке, быстрый просмотр, промокод FIRST10 и выдвижная корзина с доставкой по РБ.</p>
+              <div class="case-foot">
+                <a class="m3-btn m3-btn-tonal btn-sm" href="./shop-demo/">Открыть демо ↗</a>
+                <button type="button" class="text-action" data-pick-format="Интернет-магазин">Хочу такой формат</button>
               </div>
             </div>
           </article>
 
-          <article class="case-row reverse reveal" id="case-mebel" data-type="multipage">
-            <div class="case-media">
-              <a class="shot-desk" href="./mebel-demo/">
-                <img src="./assets/previews/mebel-demo-desktop.jpg" alt="Многостраничный сайт Мастерская Форма" loading="lazy">
-              </a>
-              <a class="shot-mob" href="./mebel-demo/" aria-label="Мобильная версия Мастерская Форма">
-                <img src="./assets/previews/mebel-demo-mobile.jpg" alt="" loading="lazy">
-              </a>
-            </div>
-            <div class="case-info">
-              <div class="case-meta">
-                <span>02 · МНОГОСТРАНИЧНЫЙ САЙТ</span>
-                <span>4 СТРАНИЦЫ + 404</span>
+          <article class="case-card" data-type="multipage">
+            <a class="case-shot" href="./mebel-demo/">
+              <img src="./assets/previews/mebel-demo-desktop.jpg" alt="Многостраничный сайт Мастерская Форма" loading="lazy">
+              <span class="shot-tag">4 страницы</span>
+            </a>
+            <div class="case-body">
+              <div class="case-top">
+                <span>02 · Многостраничник</span>
+                <span>Каталог + карта</span>
               </div>
               <h3>Мастерская Форма · Мебель на заказ</h3>
-              <p>
-                Спокойный архитектурный многостраничник для производства корпусной мебели. Отдельные страницы под каталог, реальные кейсы и контакты помогают продвигаться в поиске и закрывать крупные заказы.
-              </p>
-              <ul class="case-specs">
-                <li>Главная, Каталог с фильтрами, Кейсы, Контакты</li>
-                <li>Интерактивный калькулятор кухни и шкафа в BYN</li>
-                <li>Живая Яндекс Карта и форма вызова замерщика</li>
-              </ul>
-              <div class="case-actions">
-                <a class="btn btn-ink" href="./mebel-demo/">Открыть сайт ↗</a>
-                <button type="button" class="btn-text" data-pick-format="Многостраничный сайт">Хочу такой формат</button>
+              <p>Отдельные страницы Главная, Каталог с фильтрами, Кейсы и Контакты с живой Яндекс Картой, страница 404 и калькулятор ориентировочной цены кухни и шкафа.</p>
+              <div class="case-foot">
+                <a class="m3-btn m3-btn-tonal btn-sm" href="./mebel-demo/">Открыть демо ↗</a>
+                <button type="button" class="text-action" data-pick-format="Многостраничный сайт">Хочу такой формат</button>
               </div>
             </div>
           </article>
 
-          <article class="case-row reveal" id="case-detailing" data-type="landing">
-            <div class="case-media">
-              <a class="shot-desk" href="./detailing-demo/">
-                <img src="./assets/previews/detailing-demo-desktop.jpg" alt="Темный лендинг Контур Детейлинг" loading="lazy">
-              </a>
-              <a class="shot-mob" href="./detailing-demo/" aria-label="Мобильная версия Контур Детейлинг">
-                <img src="./assets/previews/detailing-demo-mobile.jpg" alt="" loading="lazy">
-              </a>
-            </div>
-            <div class="case-info">
-              <div class="case-meta">
-                <span>03 · ЛЕНДИНГ-КОНФИГУРАТОР</span>
-                <span>АВТО И СЕРВИС</span>
+          <article class="case-card" data-type="landing">
+            <a class="case-shot" href="./detailing-demo/">
+              <img src="./assets/previews/detailing-demo-desktop.jpg" alt="Лендинг Контур Детейлинг" loading="lazy">
+              <span class="shot-tag">Лендинг + смета</span>
+            </a>
+            <div class="case-body">
+              <div class="case-top">
+                <span>03 · Авто и сервис</span>
+                <span>Конфигуратор</span>
               </div>
               <h3>Контур Детейлинг · PPF и полировка</h3>
-              <p>
-                Контрастный темный лендинг для автобизнеса. Сайт берет на себя первичную консультацию: клиент выбирает класс кузова, докидывает нужные услуги и отправляет мастеру уже готовую смету.
-              </p>
-              <ul class="case-specs">
-                <li>Пересчет 3 пакетов под седан, кроссовер или внедорожник</li>
-                <li>Горизонтальный конструктор допуслуг с итоговой панелью</li>
-                <li>Bento-галерея работ и быстрый переход в Telegram</li>
-              </ul>
-              <div class="case-actions">
-                <a class="btn btn-ink" href="./detailing-demo/">Открыть сайт ↗</a>
-                <button type="button" class="btn-text" data-pick-format="Одностраничник (лендинг)">Хочу такой формат</button>
+              <p>Темный авто-стиль с пересчетом пакетов под класс кузова, bento-галереей работ и интерактивным конструктором допуслуг, собирающим готовую смету.</p>
+              <div class="case-foot">
+                <a class="m3-btn m3-btn-tonal btn-sm" href="./detailing-demo/">Открыть демо ↗</a>
+                <button type="button" class="text-action" data-pick-format="Одностраничник (лендинг)">Хочу такой формат</button>
               </div>
             </div>
           </article>
 
-          <article class="case-row reverse reveal" id="case-beauty" data-type="landing">
-            <div class="case-media">
-              <a class="shot-desk" href="./beauty-demo/">
-                <img src="./assets/previews/beauty-demo-desktop.jpg" alt="Лендинг студии Линия Ухода" loading="lazy">
-              </a>
-              <a class="shot-mob" href="./beauty-demo/" aria-label="Мобильная версия Линия Ухода">
-                <img src="./assets/previews/beauty-demo-mobile.jpg" alt="" loading="lazy">
-              </a>
-            </div>
-            <div class="case-info">
-              <div class="case-meta">
-                <span>04 · ЛЕНДИНГ С ОНЛАЙН-ЗАПИСЬЮ</span>
-                <span>БЬЮТИ И УСЛУГИ</span>
+          <article class="case-card" data-type="landing">
+            <a class="case-shot" href="./beauty-demo/">
+              <img src="./assets/previews/beauty-demo-desktop.jpg" alt="Лендинг Линия Ухода" loading="lazy">
+              <span class="shot-tag">Лендинг + запись</span>
+            </a>
+            <div class="case-body">
+              <div class="case-top">
+                <span>04 · Бьюти</span>
+                <span>Онлайн-запись</span>
               </div>
               <h3>Линия Ухода · Студия маникюра</h3>
-              <p>
-                Светлая журнальная эстетика с переключением на темную тему. Посетитель собирает свой визит из списка процедур, сразу видит сумму в BYN и длительность, а заявка уходит мастеру в мессенджер.
-              </p>
-              <ul class="case-specs">
-                <li>Живой конструктор записи с подсчетом стоимости и времени</li>
-                <li>Переключатель светлой и темной темы оформления</li>
-                <li>Фото-галерея работ с просмотром в лайтбоксе</li>
-              </ul>
-              <div class="case-actions">
-                <a class="btn btn-ink" href="./beauty-demo/">Открыть сайт ↗</a>
-                <button type="button" class="btn-text" data-pick-format="Одностраничник (лендинг)">Хочу такой формат</button>
+              <p>Светлая и темная тема, конструктор визита с подсчетом стоимости в BYN и длительности процедур, галерея работ с лайтбоксом и быстрой записью.</p>
+              <div class="case-foot">
+                <a class="m3-btn m3-btn-tonal btn-sm" href="./beauty-demo/">Открыть демо ↗</a>
+                <button type="button" class="text-action" data-pick-format="Одностраничник (лендинг)">Хочу такой формат</button>
               </div>
             </div>
           </article>
@@ -245,170 +214,191 @@
       </div>
     </section>
 
-    <section class="rates-section" id="rates">
+    <section class="sec" id="formats">
       <div class="wrap">
-        <div class="sec-top reveal">
+        <div class="sec-head reveal">
           <div>
-            <span class="mono-kicker">02 / ФОРМАТЫ И ОРИЕНТИРЫ ЦЕН</span>
-            <h2>Прозрачная стоимость без скрытых доплат</h2>
+            <span class="mono-kicker">02 · Форматы и цены</span>
+            <h2>Понятные ориентиры под масштаб задачи</h2>
           </div>
-          <p class="sec-note">
-            Итоговая цена фиксируется до старта работ и не меняется в процессе. Предоплата 50% после согласования структуры, оставшиеся 50% после вашей проверки.
-          </p>
+          <p class="sec-sub">Итоговая стоимость фиксируется до старта. Предоплата 50% после согласования структуры, оставшиеся 50% после вашей проверки готового сайта.</p>
         </div>
 
-        <div class="rates-table reveal">
-          <div class="rate-row" data-pick-format="Одностраничник (лендинг)" tabindex="0" role="button">
-            <span class="r-no">01</span>
-            <div class="r-title">
-              <strong>Одностраничник (лендинг)</strong>
-              <span>Для салонов, мастеров, кафе, локальных услуг и быстрого запуска рекламы</span>
+        <div class="rates-grid reveal">
+          <article class="rate-card">
+            <div class="rate-top">
+              <span class="mono-kicker">01 · Лендинг</span>
+              <span class="duration-pill">3-5 дней</span>
             </div>
-            <span class="r-time">3-5 дней</span>
-            <strong class="r-price">от 180 BYN</strong>
-            <span class="r-act">Выбрать →</span>
-          </div>
+            <h3>Одностраничник</h3>
+            <div class="rate-price">от 180 BYN</div>
+            <p>Для мастеров, салонов, кафе, локальных услуг и быстрого запуска рекламы.</p>
+            <ul>
+              <li>Свой дизайн под вашу нишу</li>
+              <li>Удобная мобильная версия</li>
+              <li>Прайс, работы, карта и контакты</li>
+              <li>Заявки в Telegram, Viber или почту</li>
+            </ul>
+            <button type="button" class="m3-btn m3-btn-outlined full" data-pick-format="Одностраничник (лендинг)">Выбрать формат</button>
+          </article>
 
-          <div class="rate-row" data-pick-format="Редизайн старого сайта" tabindex="0" role="button">
-            <span class="r-no">02</span>
-            <div class="r-title">
-              <strong>Редизайн текущего сайта</strong>
-              <span>Обновление дизайна и мобильной версии с сохранением домена и SEO-страниц</span>
+          <article class="rate-card">
+            <div class="rate-top">
+              <span class="mono-kicker">02 · Обновление</span>
+              <span class="duration-pill">3-7 дней</span>
             </div>
-            <span class="r-time">3-7 дней</span>
-            <strong class="r-price">от 250 BYN</strong>
-            <span class="r-act">Выбрать →</span>
-          </div>
+            <h3>Редизайн старого сайта</h3>
+            <div class="rate-price">от 250 BYN</div>
+            <p>Когда сайт уже есть, но устарел и плохо открывается на смартфонах.</p>
+            <ul>
+              <li>Свежий вид главной и блоков</li>
+              <li>Сохранение домена и SEO-страниц</li>
+              <li>Ускорение и адаптив под телефон</li>
+              <li>Обновление форм и калькуляторов</li>
+            </ul>
+            <button type="button" class="m3-btn m3-btn-outlined full" data-pick-format="Редизайн старого сайта">Выбрать формат</button>
+          </article>
 
-          <div class="rate-row" data-pick-format="Многостраничный сайт" tabindex="0" role="button">
-            <span class="r-no">03</span>
-            <div class="r-title">
-              <strong>Многостраничный сайт</strong>
-              <span>4-8 страниц: Главная, Каталог с фильтрами, Кейсы, Контакты и калькулятор</span>
+          <article class="rate-card featured">
+            <div class="rate-top">
+              <span class="mono-kicker">03 · Частый выбор</span>
+              <span class="duration-pill">5-9 дней</span>
             </div>
-            <span class="r-time">5-9 дней</span>
-            <strong class="r-price">от 380 BYN</strong>
-            <span class="r-act">Выбрать →</span>
-          </div>
+            <h3>Многостраничный сайт</h3>
+            <div class="rate-price">от 380 BYN</div>
+            <p>Для компаний, производств, студий и сервисов с несколькими направлениями.</p>
+            <ul>
+              <li>4-8 страниц (Главная, Каталог, Кейсы, Контакты)</li>
+              <li>Фильтры, поиск и калькулятор</li>
+              <li>Структура под поиск Google и Яндекса</li>
+              <li>Подключение карты и мессенджеров</li>
+            </ul>
+            <button type="button" class="m3-btn m3-btn-filled full" data-pick-format="Многостраничный сайт">Выбрать формат</button>
+          </article>
 
-          <div class="rate-row" data-pick-format="Интернет-магазин" tabindex="0" role="button">
-            <span class="r-no">04</span>
-            <div class="r-title">
-              <strong>Интернет-магазин</strong>
-              <span>Каталог, поиск, варианты товаров в карточке, корзина, промокоды и доставка</span>
+          <article class="rate-card">
+            <div class="rate-top">
+              <span class="mono-kicker">04 · Продажи</span>
+              <span class="duration-pill">7-14 дней</span>
             </div>
-            <span class="r-time">7-14 дней</span>
-            <strong class="r-price">от 550 BYN</strong>
-            <span class="r-act">Выбрать →</span>
-          </div>
+            <h3>Интернет-магазин</h3>
+            <div class="rate-price">от 550 BYN</div>
+            <p>Для продажи товаров с каталогом, фильтрами, вариантами и корзиной.</p>
+            <ul>
+              <li>Категории, сортировка и живой поиск</li>
+              <li>Выбор вариантов и цен в карточке</li>
+              <li>Корзина, промокоды и расчет доставки</li>
+              <li>Отправка заказов в Telegram / Viber</li>
+            </ul>
+            <button type="button" class="m3-btn m3-btn-outlined full" data-pick-format="Интернет-магазин">Выбрать формат</button>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="workflow-section" id="workflow">
+    <section class="sec" id="process">
       <div class="wrap">
-        <div class="sec-top reveal">
+        <div class="sec-head reveal">
           <div>
-            <span class="mono-kicker">03 / КАК ИДЕТ РАБОТА</span>
-            <h2>Четыре понятных этапа до запуска</h2>
+            <span class="mono-kicker">03 · Этапы</span>
+            <h2>Четыре простых шага до запуска</h2>
           </div>
-          <p class="sec-note">
-            Вы проверяете живой сайт прямо со своего телефона еще до финальной оплаты. При необходимости подскажу, как привязать белорусский хостинг и домен `.by`.
-          </p>
+          <p class="sec-sub">Проверяете живую ссылку прямо со своего телефона еще до финальной оплаты. При необходимости помогу с доменом и белорусским хостингом.</p>
         </div>
 
-        <div class="wf-grid reveal">
-          <div class="wf-cell">
-            <span class="wf-step">ЭТАП 01</span>
-            <h3>Структура и черновик</h3>
-            <p>Собираем ваши тексты, прайс и фото. Договариваемся о стиле, количестве блоков, сроках и точной цене.</p>
+        <div class="steps-row reveal">
+          <div class="step-card">
+            <span class="step-badge">01</span>
+            <h3>Структура и детали</h3>
+            <p>Собираем ваши фото, прайс и пожелания. Фиксируем формат, сроки и точную стоимость.</p>
           </div>
-          <div class="wf-cell">
-            <span class="wf-step">ЭТАП 02</span>
-            <h3>Предоплата 50% и сборка</h3>
-            <p>После согласования деталей вносите первую половину, и я собираю полноценную версию с адаптивом и интерактивом.</p>
+          <div class="step-card">
+            <span class="step-badge">02</span>
+            <h3>50% и сборка</h3>
+            <p>После согласования вносите половину, и я собираю живую версию с адаптивом и интерактивом.</p>
           </div>
-          <div class="wf-cell">
-            <span class="wf-step">ЭТАП 03</span>
-            <h3>Проверка на живой ссылке</h3>
-            <p>Открываете сайт со смартфона и компьютера, тестируете все кнопки, формы и калькуляторы, вносим правки.</p>
+          <div class="step-card">
+            <span class="step-badge">03</span>
+            <h3>Проверка и правки</h3>
+            <p>Тестируете сайт со смартфона и ПК, проверяете тексты, кнопки и формы, докручиваем мелочи.</p>
           </div>
-          <div class="wf-cell">
-            <span class="wf-step">ЭТАП 04</span>
+          <div class="step-card">
+            <span class="step-badge">04</span>
             <h3>Запуск и доплата 50%</h3>
-            <p>Подключаем отправку заявок в Telegram, Viber или на почту, публикуем сайт на вашем домене и закрываем расчет.</p>
+            <p>Настраиваем прием заявок, выкладываем сайт на ваш домен и закрываем оставшиеся 50%.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
+    <section class="sec" id="contact">
       <div class="wrap">
-        <div class="contact-grid reveal">
-          <div class="contact-left">
-            <span class="mono-kicker light">04 / ОБСУДИТЬ ПРОЕКТ</span>
-            <h2>Нужен новый сайт или обновление старого?</h2>
-            <p>
-              Напишите напрямую в удобную соцсеть. Расскажите пару слов о вашем бизнесе, и я подскажу подходящий формат, сроки и ориентир по бюджету.
-            </p>
+        <div class="contact-surface reveal">
+          <div class="contact-copy">
+            <span class="mono-kicker">04 · Связаться</span>
+            <h2>Обсудим ваш сайт за 10 минут</h2>
+            <p>Напишите напрямую в удобную соцсеть. Расскажите пару слов о нише, и я подскажу подходящий формат, сроки и ориентир цены.</p>
 
-            <div class="social-rows">
-              <a class="social-row" href="https://www.instagram.com/cryo7020/" target="_blank" rel="noopener noreferrer">
+            <div class="social-stack">
+              <a class="social-tile" href="https://www.instagram.com/cryo7020/" target="_blank" rel="noopener noreferrer">
                 <span>Instagram Direct</span>
                 <strong>@cryo7020 ↗</strong>
               </a>
-              <a class="social-row" href="https://vk.com/kukuruzovv" target="_blank" rel="noopener noreferrer">
+              <a class="social-tile" href="https://vk.com/kukuruzovv" target="_blank" rel="noopener noreferrer">
                 <span>ВКонтакте</span>
                 <strong>vk.com/kukuruzovv ↗</strong>
               </a>
             </div>
           </div>
 
-          <div class="brief-panel">
+          <div class="brief-card">
             <div class="brief-top">
-              <span>БЫСТРЫЙ БРИФ</span>
-              <span>СФОРМИРУЕТ ТЕКСТ ДЛЯ СООБЩЕНИЯ</span>
+              <span class="mono-kicker">Быстрый бриф</span>
+              <span>Готовый текст для сообщения</span>
             </div>
 
-            <div class="b-field">
-              <label for="briefFormat">Формат сайта</label>
+            <label class="m3-field">
+              <span>Формат сайта</span>
               <select id="briefFormat">
                 <option value="Одностраничник (лендинг)">Одностраничник (лендинг)</option>
                 <option value="Редизайн старого сайта">Редизайн старого сайта</option>
                 <option value="Многостраничный сайт">Многостраничный сайт</option>
                 <option value="Интернет-магазин">Интернет-магазин</option>
               </select>
-            </div>
+            </label>
 
-            <div class="b-field">
-              <label for="briefNiche">Сфера бизнеса и город (по желанию)</label>
-              <input type="text" id="briefNiche" placeholder="Например: салон красоты, мебель на заказ, автосервис">
-            </div>
+            <label class="m3-field">
+              <span>Сфера бизнеса (по желанию)</span>
+              <input type="text" id="briefNiche" placeholder="Например: автосервис, мебель на заказ, кофейня">
+            </label>
 
             <div class="brief-out" id="briefOut"></div>
 
-            <div class="brief-btns">
-              <button type="button" class="btn btn-white" id="copyBriefBtn">Скопировать текст</button>
-              <a class="btn btn-outline-w" href="https://www.instagram.com/cryo7020/" target="_blank" rel="noopener noreferrer">Написать в Instagram ↗</a>
+            <div class="brief-actions">
+              <button type="button" class="m3-btn m3-btn-filled" id="copyBriefBtn">Скопировать текст</button>
+              <a class="m3-btn m3-btn-tonal" href="https://www.instagram.com/cryo7020/" target="_blank" rel="noopener noreferrer">Открыть Instagram ↗</a>
             </div>
-            <p class="copy-ok" id="copyOk" hidden>Скопировано! Вставьте текст в Instagram Direct или ВК.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
+  <footer class="m3-footer">
+    <div class="wrap footer-row">
       <span>Никита · Разработка сайтов для бизнеса · Беларусь · 2026</span>
       <div class="footer-links">
-        <a href="#cases">Работы</a>
-        <a href="#rates">Цены</a>
-        <a href="#workflow">Этапы</a>
+        <a href="#projects">Проекты</a>
+        <a href="#formats">Цены</a>
+        <a href="#process">Этапы</a>
         <a href="#contact">Контакты</a>
       </div>
     </div>
   </footer>
+
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden>
+    Текст скопирован! Вставьте его в Instagram Direct или ВК.
+  </div>
 
   <script src="script.js"></script>
 </body>
