@@ -3,330 +3,329 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AStudio — студия красоты и обучения в Гомеле</title>
-  <meta name="description" content="AStudio в Гомеле (ул. Гагарина, 63): сложное окрашивание, стрижки, макияж, брови, перманент и школа мастеров. Онлайн-запись через YCLIENTS.">
-  <meta property="og:title" content="AStudio — салон красоты и академия в Гомеле">
-  <meta property="og:description" content="Сложное окрашивание, вечерние образы, брови и обучающие курсы на ул. Гагарина, 63.">
+  <title>AStudio · студия красоты в Гомеле</title>
+  <meta name="description" content="AStudio в Гомеле (ул. Гагарина, 63): сложное окрашивание, стрижки, уход за волосами, макияж, брови и перманент. Онлайн-запись через YCLIENTS.">
+  <meta property="og:title" content="AStudio · студия красоты в Гомеле">
+  <meta property="og:description" content="Сложное окрашивание, макияж, вечерние образы и уход на ул. Гагарина, 63. Онлайн-запись.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="mobile-bar">
-    <a href="#top" class="m-logo">AStudio</a>
-    <button type="button" class="btn-black btn-xs" data-open-modal="yclients">Запись · YCLIENTS</button>
-  </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-monogram">A</span>
+        <span class="brand-word">Studio</span>
+      </a>
 
-  <div class="studio-shell" id="top">
-    <aside class="left-rail" aria-label="Навигация и контакты AStudio">
-      <div class="rail-top">
-        <a href="#top" class="wordmark">
-          <span class="wordmark-a">A</span>Studio
-        </a>
-        <p class="rail-sub">Студия красоты и академия<br>Гомель · ул. Гагарина, 63</p>
-      </div>
-
-      <nav class="rail-nav" aria-label="Разделы сайта">
-        <a href="#services"><span>01</span>Направления салона</a>
-        <a href="#looks"><span>02</span>Образ в 4 руки</a>
-        <a href="#academy"><span>03</span>Обучение мастеров</a>
-        <a href="#contacts"><span>04</span>Адрес и запись</a>
+      <nav class="nav" id="main-nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#four-hands">Образ в 4 руки</a>
+        <a href="#atmosphere">О студии</a>
+        <a href="#contacts">Контакты</a>
       </nav>
 
-      <div class="rail-bottom">
-        <button type="button" class="btn-black btn-full" data-open-modal="yclients">
-          Онлайн-запись · YCLIENTS ↗
+      <div class="topbar-right">
+        <a href="tel:+375255004050" class="topbar-tel">+375 (25) 500-40-50</a>
+        <button type="button" class="btn btn-champagne btn-sm" data-open-modal="yclients">Записаться</button>
+        <button type="button" class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
         </button>
+      </div>
+    </div>
+  </header>
 
-        <div class="rail-meta">
-          <a href="tel:+375255004050" class="rail-link">+375 (25) 500-40-50</a>
-          <span class="rail-hours">Ежедневно 10:00 — 20:00</span>
-          <div class="rail-socials">
-            <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer">@astudio.gomel</a>
-            <a href="https://yandex.by/maps/org/astudio/231660365763/" target="_blank" rel="noopener noreferrer">Яндекс.Карты</a>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-salon.jpg" alt="" width="1440" height="810">
+        <div class="hero-veil"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Гомель · ул. Гагарина, 63 · 10:00 - 20:00</span>
+          <h1>Эстетика волос, макияжа и <em>ухоженного образа</em></h1>
+          <p class="hero-sub">
+            Сложные техники окрашивания, стрижки, SPA-уход, макияж, брови и перманент в центре Гомеля. Выбирайте направление и записывайтесь в одно касание через YCLIENTS.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-champagne" data-open-modal="yclients">Онлайн-запись · YCLIENTS</button>
+            <a href="#services" class="btn btn-glass">Смотреть направления</a>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <div class="hero-pill">
+            <strong>Ежедневно</strong>
+            <span>10:00 - 20:00 без выходных</span>
+          </div>
+          <div class="hero-pill">
+            <strong>4 направления</strong>
+            <span>Волосы, макияж, брови, перманент</span>
+          </div>
+          <div class="hero-pill">
+            <strong>@astudio.gomel</strong>
+            <span>Актуальные работы в Instagram</span>
           </div>
         </div>
       </div>
-    </aside>
+    </section>
 
-    <main class="feed">
-      <section class="lookbook-hero">
-        <div class="hero-top-row">
-          <span class="pill-tag">Гомель · ул. Гагарина, 63</span>
-          <div class="mode-pills" role="group" aria-label="Быстрый переход">
-            <a href="#services" class="m-pill is-active">Салон</a>
-            <a href="#academy" class="m-pill">Академия</a>
-          </div>
-        </div>
+    <section id="services" class="section">
+      <div class="container lookbook-grid">
+        <div class="lookbook-left">
+          <span class="kicker">01 · Направления студии</span>
+          <h2>Всё для цельного образа в одном месте</h2>
+          <p class="section-lead">
+            Нажмите на раздел, чтобы посмотреть список процедур, ориентир по времени и перейти к выбору мастера в YCLIENTS.
+          </p>
 
-        <h1>Сложное окрашивание, образы и школа красоты в одном пространстве</h1>
-
-        <p class="hero-lead">
-          Вместо сухого списка в YCLIENTS — полноценная витрина студии: понятные направления, пакеты для невест и программы курсов с переходом в вашу действующую онлайн-запись в один клик.
-        </p>
-
-        <div class="lookbook-frame" role="img" aria-label="Место под главное editorial-фото студии AStudio">
-          <div class="frame-inner">
-            <span class="frame-num">LOOKBOOK · 01</span>
-            <strong>Здесь будет ваше главное фото окрашивания, макияжа или интерьера AStudio</strong>
-            <span>Подберём 4–6 лучших снимков прямо из @astudio.gomel</span>
-          </div>
-        </div>
-
-        <div class="hero-metrics">
-          <div>
-            <strong>10:00 — 20:00</strong>
-            <span>Работаем без выходных</span>
-          </div>
-          <div>
-            <strong>YCLIENTS</strong>
-            <span>Интеграция с вашей текущей записью</span>
-          </div>
-          <div>
-            <strong>Салон + Курсы</strong>
-            <span>Обслуживание гостей и обучение</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" class="feed-block">
-        <div class="block-head">
-          <span class="idx">01 / Услуги салона</span>
-          <h2>Направления и ориентир по времени</h2>
-          <p>Нажмите на направление, чтобы раскрыть состав и перейти к записи через YCLIENTS.</p>
-        </div>
-
-        <div class="accordion" id="services-accordion">
-          <div class="acc-item is-open">
-            <button type="button" class="acc-trigger" aria-expanded="true">
-              <span class="acc-left">
-                <span class="acc-num">01</span>
-                <span class="acc-title">Волосы: сложные окрашивания, стрижки и уход</span>
-              </span>
-              <span class="acc-plus" aria-hidden="true"></span>
-            </button>
-            <div class="acc-body">
-              <div class="acc-list">
-                <div class="acc-row">
+          <div class="accordion" id="services-accordion">
+            <div class="acc-item is-open">
+              <button type="button" class="acc-trigger" aria-expanded="true">
+                <span class="acc-head">
+                  <span class="acc-num">01</span>
+                  <span class="acc-title">Волосы: сложное окрашивание и стрижки</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body">
+                <div class="srv-row">
                   <div>
                     <strong>Сложные техники окрашивания</strong>
-                    <span>Airtouch, балаяж, шатуш, выход из тёмного, тонирование</span>
+                    <span>Airtouch, балаяж, шатуш, тонирование и мягкий выход из цвета</span>
                   </div>
-                  <em>3–5 ч</em>
+                  <em>3 - 5 ч</em>
                 </div>
-                <div class="acc-row">
+                <div class="srv-row">
                   <div>
                     <strong>Женские и мужские стрижки, укладки</strong>
-                    <span>Подбор формы с учётом структуры волос и домашнего ухода</span>
+                    <span>Форма с учётом текстуры волос и простоты домашней укладки</span>
                   </div>
                   <em>1 ч</em>
                 </div>
-                <div class="acc-row">
+                <div class="srv-row">
                   <div>
                     <strong>SPA-уход, восстановление и кератин</strong>
-                    <span>Питание, блеск и дисциплина волос после окрашиваний</span>
+                    <span>Глубокое питание, гладкость и живой блеск после окрашивания</span>
                   </div>
-                  <em>1.5–3 ч</em>
+                  <em>1.5 - 3 ч</em>
                 </div>
+                <button type="button" class="link-btn" data-open-modal="yclients" data-service="Парикмахерский зал">
+                  Выбрать мастера в YCLIENTS →
+                </button>
               </div>
-              <button type="button" class="acc-cta" data-open-modal="yclients" data-service="Парикмахерский зал">
-                Выбрать мастера и время в YCLIENTS →
-              </button>
             </div>
-          </div>
 
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-num">02</span>
-                <span class="acc-title">Макияж и вечерние / свадебные образы</span>
-              </span>
-              <span class="acc-plus" aria-hidden="true"></span>
-            </button>
-            <div class="acc-body" hidden>
-              <div class="acc-list">
-                <div class="acc-row">
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span class="acc-head">
+                  <span class="acc-num">02</span>
+                  <span class="acc-title">Макияж и свадебные образы</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body" hidden>
+                <div class="srv-row">
                   <div>
                     <strong>Дневной, вечерний и фото-макияж</strong>
-                    <span>Стойкая косметика, подбор оттенков под образ и свет</span>
+                    <span>Чистая кожа, стойкие текстуры и подбор акцентов под ваш стиль</span>
                   </div>
-                  <em>1–1.5 ч</em>
+                  <em>1 - 1.5 ч</em>
                 </div>
-                <div class="acc-row">
+                <div class="srv-row">
                   <div>
-                    <strong>Свадебный образ + репетиция</strong>
-                    <span>Причёска и макияж с фиксацией на весь день</span>
+                    <strong>Свадебный образ и репетиция</strong>
+                    <span>Причёска + макияж со стойкой фиксацией на весь день</span>
                   </div>
-                  <em>2–2.5 ч</em>
+                  <em>2 - 2.5 ч</em>
                 </div>
+                <button type="button" class="link-btn" data-open-modal="yclients" data-service="Макияж и причёски">
+                  Записаться на макияж в YCLIENTS →
+                </button>
               </div>
-              <button type="button" class="acc-cta" data-open-modal="yclients" data-service="Макияж и причёски">
-                Записаться на макияж в YCLIENTS →
-              </button>
             </div>
-          </div>
 
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-num">03</span>
-                <span class="acc-title">Брови и ресницы (Brow & Lash)</span>
-              </span>
-              <span class="acc-plus" aria-hidden="true"></span>
-            </button>
-            <div class="acc-body" hidden>
-              <div class="acc-list">
-                <div class="acc-row">
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span class="acc-head">
+                  <span class="acc-num">03</span>
+                  <span class="acc-title">Брови и ламинирование ресниц</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body" hidden>
+                <div class="srv-row">
                   <div>
-                    <strong>Архитектура, коррекция и окрашивание бровей</strong>
-                    <span>Естественная форма и чистый оттенок без затемнения</span>
+                    <strong>Архитектура, коррекция и окрашивание</strong>
+                    <span>Естественная геометрия и мягкий оттенок краской или хной</span>
                   </div>
                   <em>45 мин</em>
                 </div>
-                <div class="acc-row">
+                <div class="srv-row">
                   <div>
-                    <strong>Долговременная укладка бровей и ламинирование ресниц</strong>
-                    <span>Уходовый состав, мягкий изгиб и стойкий эффект на 4–6 недель</span>
+                    <strong>Долговременная укладка и ламинирование ресниц</strong>
+                    <span>Бережный уход, выразительный изгиб и стойкость 4 - 6 недель</span>
                   </div>
                   <em>1 ч</em>
                 </div>
+                <button type="button" class="link-btn" data-open-modal="yclients" data-service="Брови и ресницы">
+                  Записаться к мастеру в YCLIENTS →
+                </button>
               </div>
-              <button type="button" class="acc-cta" data-open-modal="yclients" data-service="Брови и ресницы">
-                Записаться к бровисту в YCLIENTS →
-              </button>
             </div>
-          </div>
 
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-num">04</span>
-                <span class="acc-title">Перманентный макияж</span>
-              </span>
-              <span class="acc-plus" aria-hidden="true"></span>
-            </button>
-            <div class="acc-body" hidden>
-              <div class="acc-list">
-                <div class="acc-row">
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span class="acc-head">
+                  <span class="acc-num">04</span>
+                  <span class="acc-title">Перманентный макияж</span>
+                </span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </button>
+              <div class="acc-body" hidden>
+                <div class="srv-row">
                   <div>
                     <strong>Пудровые брови, акварельные губы, межресничка</strong>
-                    <span>Предварительный эскиз, стерильные одноразовые картриджи</span>
+                    <span>Индивидуальный эскиз до процедуры и стерильные одноразовые модули</span>
                   </div>
                   <em>2 ч</em>
                 </div>
+                <button type="button" class="link-btn" data-open-modal="yclients" data-service="Перманентный макияж">
+                  Записаться на консультацию в YCLIENTS →
+                </button>
               </div>
-              <button type="button" class="acc-cta" data-open-modal="yclients" data-service="Перманентный макияж">
-                Записаться на консультацию в YCLIENTS →
-              </button>
             </div>
           </div>
         </div>
-      </section>
 
-      <section id="looks" class="feed-block">
-        <div class="editorial-dark">
-          <span class="dark-kicker">02 / Для событий и фотосессий</span>
-          <h2>Полный образ в 4 руки за 1.5–2 часа</h2>
-          <p>
-            Визажист и стилист по волосам работают одновременно — удобно перед свадьбой, корпоративом или съёмкой, когда важна каждая минута.
+        <aside class="lookbook-right">
+          <figure class="editorial-portrait">
+            <img src="assets/hair-editorial.jpg" alt="Сложное окрашивание волос и укладка в студии AStudio" width="800" height="1000" loading="lazy">
+            <figcaption>
+              <span>Пример слота под ваши работы</span>
+              <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer">@astudio.gomel ↗</a>
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </section>
+
+    <section id="four-hands" class="section section-obsidian">
+      <div class="container feature-split">
+        <div>
+          <span class="kicker kicker-light">02 · Особый повод</span>
+          <h2>Полный образ в 4 руки за 2 часа</h2>
+          <p class="obsidian-lead">
+            Визажист и стилист по волосам работают одновременно. Удобный формат для невесты, фотосессии или вечернего выхода, когда важно успеть всё без спешки.
           </p>
-          <div class="dark-actions">
-            <button type="button" class="btn-white" data-open-modal="course" data-topic="Образ в 4 руки (дата и время)">
-              Уточнить свободную дату
-            </button>
-            <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer" class="btn-dark-line">
-              Смотреть образы в @astudio.gomel ↗
-            </a>
+        </div>
+
+        <div class="obsidian-card">
+          <ul class="obsidian-list">
+            <li>Подбор причёски и макияжа под платье и свет</li>
+            <li>Экономия до 1.5 часов перед мероприятием</li>
+            <li>Возможен ранний выезд или бронь на утренние часы</li>
+          </ul>
+          <div class="obsidian-actions">
+            <button type="button" class="btn btn-champagne" data-open-modal="consult" data-topic="Образ в 4 руки (подбор даты)">Уточнить свободную дату</button>
+            <a href="tel:+375255004050" class="btn btn-glass">Позвонить</a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="academy" class="feed-block">
-        <div class="block-head">
-          <span class="idx">03 / Школа AStudio</span>
-          <h2>Обучение мастеров в Гомеле</h2>
-          <p>Через YCLIENTS сложно продавать курсы — отдельный блок на сайте собирает заявки от будущих учеников напрямую.</p>
+    <section id="atmosphere" class="section section-silk">
+      <div class="container">
+        <div class="atmo-head">
+          <span class="kicker">03 · Подход AStudio</span>
+          <h2>Почему клиенты выбирают студию на Гагарина, 63</h2>
         </div>
 
-        <div class="courses-grid">
-          <article class="course-card">
-            <span class="course-tag">Старт с нуля</span>
-            <h3>Базовый визаж</h3>
-            <p>Постановка руки, разбор кейса косметики, коммерческие техники и отработка на моделях в студии.</p>
-            <button type="button" class="btn-line-black" data-open-modal="course" data-topic="Курс: Базовый визаж">
-              Узнать программу и даты
-            </button>
+        <div class="atmo-grid">
+          <article class="atmo-card">
+            <span class="atmo-num">01</span>
+            <h3>Консультация до начала работы</h3>
+            <p>Мастер оценивает состояние волос и кожи, обсуждает желаемый оттенок и заранее озвучивает точное время и стоимость.</p>
           </article>
 
-          <article class="course-card">
-            <span class="course-tag">Профессия</span>
-            <h3>Brow-master</h3>
-            <p>Колористика, архитектура, работа со сложными бровями, долговременная укладка и портфолио.</p>
-            <button type="button" class="btn-line-black" data-open-modal="course" data-topic="Курс: Brow-master">
-              Узнать программу и даты
-            </button>
+          <article class="atmo-card">
+            <span class="atmo-num">02</span>
+            <h3>Продуманный свет и интерьер</h3>
+            <p>Правильный студийный свет у зеркал позволяет видеть чистый оттенок окрашивания и макияжа без искажений.</p>
           </article>
 
-          <article class="course-card">
-            <span class="course-tag">Для мастеров</span>
-            <h3>Повышение квалификации</h3>
-            <p>Индивидуальная отработка современных техник, разбор ошибок и ускорение работы с клиентом.</p>
-            <button type="button" class="btn-line-black" data-open-modal="course" data-topic="Повышение квалификации">
-              Запросить индивидуальный формат
-            </button>
+          <article class="atmo-card">
+            <span class="atmo-num">03</span>
+            <h3>Быстрая запись без звонков</h3>
+            <p>Кнопки на сайте ведут прямо в вашу систему YCLIENTS, где гость сам выбирает мастера и удобное окно за 30 секунд.</p>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="contacts" class="feed-block feed-footer-block">
-        <div class="block-head">
-          <span class="idx">04 / Контакты</span>
-          <h2>ул. Гагарина, 63 · Гомель</h2>
+    <section id="contacts" class="section">
+      <div class="container contacts-box">
+        <div class="contacts-left">
+          <span class="kicker">04 · Контакты и запись</span>
+          <h2>Ждём вас в AStudio</h2>
+          <p class="section-lead">Центр Гомеля, ул. Гагарина, 63. Работаем каждый день с 10:00 до 20:00.</p>
+          <div class="contacts-cta">
+            <button type="button" class="btn btn-obsidian" data-open-modal="yclients">Открыть запись YCLIENTS</button>
+            <a href="https://yandex.by/maps/org/astudio/231660365763/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Маршрут на Яндекс.Картах ↗</a>
+          </div>
         </div>
 
-        <div class="contact-rows">
-          <div class="c-row">
+        <div class="contacts-right">
+          <div class="c-line">
             <span>Адрес</span>
-            <div class="c-right">
+            <div class="c-val">
               <strong>г. Гомель, ул. Гагарина, 63</strong>
-              <button type="button" class="copy-chip" data-copy="г. Гомель, ул. Гагарина, 63">Копировать</button>
+              <button type="button" class="copy-btn" data-copy="г. Гомель, ул. Гагарина, 63">Копировать</button>
             </div>
           </div>
-          <div class="c-row">
+          <div class="c-line">
             <span>Телефон</span>
-            <div class="c-right">
+            <div class="c-val">
               <a href="tel:+375255004050"><strong>+375 (25) 500-40-50</strong></a>
-              <button type="button" class="copy-chip" data-copy="+375255004050">Копировать</button>
+              <button type="button" class="copy-btn" data-copy="+375255004050">Копировать</button>
             </div>
           </div>
-          <div class="c-row">
-            <span>График</span>
-            <div class="c-right"><strong>Ежедневно с 10:00 до 20:00</strong></div>
-          </div>
-          <div class="c-row">
-            <span>Ссылки</span>
-            <div class="c-right">
-              <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer" class="copy-chip">Instagram ↗</a>
-              <a href="https://yandex.by/maps/org/astudio/231660365763/" target="_blank" rel="noopener noreferrer" class="copy-chip">Яндекс.Карты ↗</a>
+          <div class="c-line">
+            <span>Instagram</span>
+            <div class="c-val">
+              <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer"><strong>@astudio.gomel ↗</strong></a>
             </div>
+          </div>
+          <div class="c-line">
+            <span>Время работы</span>
+            <div class="c-val"><strong>Ежедневно 10:00 - 20:00</strong></div>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <footer class="mini-foot">
-          <span>AStudio · Гомель, ул. Гагарина, 63</span>
-          <span>Концепт-витрина под подключение вашего YCLIENTS</span>
-        </footer>
-      </section>
-    </main>
-  </div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AStudio · г. Гомель, ул. Гагарина, 63</span>
+      <span>Концепт-витрина · заменим фото на снимки из @astudio.gomel и привяжем ваш YCLIENTS</span>
+    </div>
+  </footer>
 
-  <dialog id="studio-modal" class="modal" aria-label="Запись или запрос программы">
+  <dialog id="studio-modal" class="modal" aria-label="Запись в AStudio">
     <div class="modal-inner">
       <div class="modal-head">
         <div>
-          <span class="idx" id="modal-kicker">Онлайн-запись</span>
+          <span class="kicker" id="modal-kicker" style="margin-bottom:4px">Онлайн-запись</span>
           <h3 id="modal-title">Запись через YCLIENTS</h3>
         </div>
         <button type="button" id="modal-close" class="close-x" aria-label="Закрыть">×</button>
@@ -334,33 +333,33 @@
 
       <div id="modal-yclients-view" class="modal-pane">
         <p class="modal-desc">
-          При запуске сюда напрямую привязывается ваша ссылка или всплывающий виджет <strong>YCLIENTS</strong> из профиля <strong>@astudio.gomel</strong> — клиент попадает сразу на выбор мастера и свободного окна.
+          При запуске сюда подключается прямая ссылка или всплывающий виджет <strong>YCLIENTS</strong> из профиля <strong>@astudio.gomel</strong>: клиент сразу выбирает услугу, мастера и свободное время.
         </p>
         <div class="modal-actions">
-          <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer" class="btn-black btn-full">
+          <a href="https://www.instagram.com/astudio.gomel/" target="_blank" rel="noopener noreferrer" class="btn btn-obsidian btn-full">
             Открыть @astudio.gomel ↗
           </a>
-          <a href="tel:+375255004050" class="btn-line-black btn-full">
+          <a href="tel:+375255004050" class="btn btn-outline btn-full">
             Позвонить: +375 (25) 500-40-50
           </a>
         </div>
       </div>
 
-      <form id="modal-course-form" class="modal-pane" hidden novalidate>
-        <p class="modal-desc">Оставьте контакт — администратор пришлёт программу, ближайшие даты и стоимость.</p>
+      <form id="modal-consult-form" class="modal-pane" hidden novalidate>
+        <p class="modal-desc">Оставьте контакт, и администратор уточнит свободное время мастеров на вашу дату.</p>
         <div class="field">
           <label for="m-topic">Запрос</label>
-          <input id="m-topic" name="topic" type="text" value="Курс: Базовый визаж">
+          <input id="m-topic" name="topic" type="text" value="Образ в 4 руки">
         </div>
         <div class="field">
           <label for="m-name">Ваше имя</label>
           <input id="m-name" name="name" type="text" placeholder="Например, Анастасия" required>
         </div>
         <div class="field">
-          <label for="m-contact">Телефон или Instagram / Telegram</label>
+          <label for="m-contact">Телефон или Instagram</label>
           <input id="m-contact" name="contact" type="text" placeholder="+375 25 ... или @username" required>
         </div>
-        <button type="submit" class="btn-black btn-full">Отправить запрос</button>
+        <button type="submit" class="btn btn-obsidian btn-full">Отправить запрос</button>
         <p id="modal-status" class="modal-status" role="status" aria-live="polite"></p>
       </form>
     </div>

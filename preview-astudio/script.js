@@ -1,5 +1,22 @@
-// shortcut: демо-режим для показа; при запуске подключить реальную ссылку YCLIENTS и отправку заявок на курсы в Telegram
-const COURSE_ENDPOINT = "";
+// shortcut: демо-режим; при запуске подключить реальную ссылку YCLIENTS и отправку запросов в Telegram
+const CONSULT_ENDPOINT = "";
+
+const burger = document.querySelector(".burger");
+const nav = document.querySelector("#main-nav");
+
+if (burger && nav) {
+  burger.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 const accItems = Array.from(document.querySelectorAll(".acc-item"));
 
@@ -29,7 +46,7 @@ const modal = document.querySelector("#studio-modal");
 const modalKicker = document.querySelector("#modal-kicker");
 const modalTitle = document.querySelector("#modal-title");
 const yclientsView = document.querySelector("#modal-yclients-view");
-const courseForm = document.querySelector("#modal-course-form");
+const consultForm = document.querySelector("#modal-consult-form");
 const topicInput = document.querySelector("#m-topic");
 const modalStatus = document.querySelector("#modal-status");
 
@@ -41,18 +58,18 @@ document.querySelectorAll("[data-open-modal]").forEach((btn) => {
       modalStatus.classList.remove("is-error");
     }
 
-    if (kind === "course") {
-      if (modalKicker) modalKicker.textContent = "AStudio · Запрос";
-      if (modalTitle) modalTitle.textContent = "Уточнить программу и даты";
+    if (kind === "consult") {
+      if (modalKicker) modalKicker.textContent = "AStudio · Подбор даты";
+      if (modalTitle) modalTitle.textContent = "Уточнить свободное время";
       if (yclientsView) yclientsView.hidden = true;
-      if (courseForm) courseForm.hidden = false;
-      if (topicInput) topicInput.value = btn.dataset.topic || "Обучение в AStudio";
+      if (consultForm) consultForm.hidden = false;
+      if (topicInput) topicInput.value = btn.dataset.topic || "Образ в 4 руки";
     } else {
       const svc = btn.dataset.service;
       if (modalKicker) modalKicker.textContent = svc ? `YCLIENTS · ${svc}` : "Онлайн-запись";
       if (modalTitle) modalTitle.textContent = "Запись через YCLIENTS";
       if (yclientsView) yclientsView.hidden = false;
-      if (courseForm) courseForm.hidden = true;
+      if (consultForm) consultForm.hidden = true;
     }
 
     modal?.showModal();
@@ -64,12 +81,12 @@ modal?.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 
-courseForm?.addEventListener("submit", async (event) => {
+consultForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!modalStatus) return;
   modalStatus.classList.remove("is-error");
 
-  const data = new FormData(courseForm);
+  const data = new FormData(consultForm);
   const name = String(data.get("name") || "").trim();
   const contact = String(data.get("contact") || "").trim();
   const topic = String(data.get("topic") || "").trim();
@@ -80,24 +97,24 @@ courseForm?.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (!COURSE_ENDPOINT) {
+  if (!CONSULT_ENDPOINT) {
     modalStatus.textContent = `Запрос принят (демо): ${name}, «${topic}». Ответим на ${contact}.`;
-    courseForm.reset();
+    consultForm.reset();
     return;
   }
 
   try {
-    const res = await fetch(COURSE_ENDPOINT, {
+    const res = await fetch(CONSULT_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.fromEntries(data.entries())),
     });
     if (!res.ok) throw new Error("Failed");
     modalStatus.textContent = "Запрос отправлен. Администратор свяжется с вами.";
-    courseForm.reset();
+    consultForm.reset();
   } catch {
     modalStatus.classList.add("is-error");
-    modalStatus.textContent = "Ошибка отправки. Напишите нам в @astudio.gomel.";
+    modalStatus.textContent = "Ошибка отправки. Напишите в @astudio.gomel.";
   }
 });
 
