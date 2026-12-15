@@ -74,6 +74,9 @@ if (!prefersReduced && "IntersectionObserver" in window) {
       observer.observe(el);
     }
   });
+  setTimeout(() => {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }, 2200);
 }
 
 const serviceChecks = Array.from(document.querySelectorAll(".service-check"));
@@ -117,6 +120,16 @@ function renderTimeSlots(slotsRaw) {
     });
     timePillsContainer.appendChild(btn);
   });
+}
+
+const ticketCardEl = document.querySelector(".ticket-card");
+let bookingReady = false;
+
+function triggerPop(el) {
+  if (!el || prefersReduced) return;
+  el.classList.remove("is-popping");
+  void el.offsetWidth;
+  el.classList.add("is-popping");
 }
 
 function updateBookingSummary() {
@@ -169,6 +182,10 @@ function updateBookingSummary() {
   summarySlotEl.textContent = `${activeDay} · ${activeTime}`;
   summaryDurationEl.textContent = formatDuration(totalMinutes);
   summaryPriceEl.textContent = `${totalPrice} BYN`;
+  if (bookingReady) {
+    triggerPop(summaryPriceEl);
+    triggerPop(ticketCardEl);
+  }
 }
 
 serviceChecks.forEach((cb) => cb.addEventListener("change", updateBookingSummary));
@@ -187,6 +204,7 @@ if (dayButtons[0]) {
   renderTimeSlots(dayButtons[0].dataset.slots || "11:00,13:30,16:00,18:30");
 }
 updateBookingSummary();
+bookingReady = true;
 
 const serviceFilterTabs = Array.from(document.querySelectorAll("[data-cat]"));
 const serviceItems = Array.from(document.querySelectorAll(".service-item"));
@@ -199,9 +217,17 @@ serviceFilterTabs.forEach((tab) => {
       t.classList.toggle("is-active", active);
       t.setAttribute("aria-selected", String(active));
     });
+    let idx = 0;
     serviceItems.forEach((item) => {
       const itemCat = item.dataset.cat || "manicure";
-      item.classList.toggle("is-hidden", cat !== "all" && itemCat !== cat);
+      const hide = cat !== "all" && itemCat !== cat;
+      item.classList.toggle("is-hidden", hide);
+      if (!hide && !prefersReduced) {
+        item.classList.remove("motion-in");
+        item.style.animationDelay = `${Math.min(idx++, 8) * 28}ms`;
+        void item.offsetWidth;
+        item.classList.add("motion-in");
+      }
     });
   });
 });
@@ -273,8 +299,16 @@ galleryTabs.forEach((tab) => {
       t.classList.toggle("is-active", active);
       t.setAttribute("aria-selected", String(active));
     });
+    let gIdx = 0;
     galleryCards.forEach((card) => {
-      card.classList.toggle("is-hidden", cat !== "all" && card.dataset.category !== cat);
+      const hide = cat !== "all" && card.dataset.category !== cat;
+      card.classList.toggle("is-hidden", hide);
+      if (!hide && !prefersReduced) {
+        card.classList.remove("motion-in");
+        card.style.animationDelay = `${Math.min(gIdx++, 6) * 40}ms`;
+        void card.offsetWidth;
+        card.classList.add("motion-in");
+      }
     });
   });
 });

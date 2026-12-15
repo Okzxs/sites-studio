@@ -1025,11 +1025,99 @@ textarea:focus-visible {
   }
 }
 
+/* M3 Expressive Airy Spring Motion Layer */
+:root {
+  --spring-snappy: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --spring-soft: cubic-bezier(0.175, 0.885, 0.32, 1.2);
+  --emph-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+.m-anim.m-pending {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 540ms var(--emph-decel), transform 640ms var(--spring-soft);
+}
+.m-anim.m-pending.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.btn,
+.chip,
+.filter-btn {
+  transition:
+    transform 300ms var(--spring-snappy),
+    background-color 220ms var(--emph-decel),
+    border-color 220ms var(--emph-decel),
+    border-radius 280ms var(--spring-snappy),
+    box-shadow 260ms var(--emph-decel),
+    color 180ms ease;
+}
+.btn:hover,
+.chip:hover,
+.filter-btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active,
+.chip:active,
+.filter-btn:active {
+  transform: scale(0.96);
+}
+
+.product-card,
+.case-card,
+.cat-card,
+.blueprint-card {
+  transition:
+    transform 420ms var(--spring-soft),
+    box-shadow 320ms var(--emph-decel),
+    border-color 240ms ease;
+}
+.product-card:hover,
+.case-card:hover,
+.cat-card:hover {
+  transform: translateY(-5px);
+}
+.blueprint-card:hover {
+  transform: translateY(-3px);
+}
+
+.product-card.motion-in {
+  animation: airyPopIn 380ms var(--spring-soft) both;
+}
+@keyframes airyPopIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+#calc-price.is-popping {
+  display: inline-block;
+  animation: calcPop 360ms var(--spring-snappy);
+}
+@keyframes calcPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+dialog[open] {
+  animation: modalFloat 360ms var(--spring-soft) both;
+}
+@keyframes modalFloat {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .m-anim.m-pending {
+    opacity: 1;
+    transform: none;
+  }
   * {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }

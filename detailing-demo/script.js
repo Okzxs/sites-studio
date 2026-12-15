@@ -55,13 +55,24 @@ function scaledPrice(base) {
 function formatDays(days) {
   if (days <= 0) return "Выберите услуги";
   if (days <= 1) return "до 1 дня в боксе";
-  if (days <= 2) return "1–2 дня в боксе";
+  if (days <= 2) return "1-2 дня в боксе";
   return `${Math.ceil(days)} дн. в боксе`;
 }
 
-function syncPricing() {
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pricingReady = false;
+
+function springPop(el) {
+  if (!el || prefersReduced) return;
+  el.classList.remove("price-spring");
+  void el.offsetWidth;
+  el.classList.add("price-spring");
+}
+
+function syncPricing(animateAll) {
   pkgPrices.forEach((el) => {
     el.textContent = formatBYN(scaledPrice(el.dataset.pkgBase || 0));
+    if (pricingReady && animateAll) springPop(el);
   });
 
   let total = 0;
@@ -80,7 +91,10 @@ function syncPricing() {
   });
 
   if (dockClassEl) dockClassEl.textContent = activeClass;
-  if (dockPriceEl) dockPriceEl.textContent = formatBYN(total);
+  if (dockPriceEl) {
+    dockPriceEl.textContent = formatBYN(total);
+    if (pricingReady) springPop(dockPriceEl);
+  }
   if (dockDaysEl) dockDaysEl.textContent = formatDays(days);
   if (dockPickedEl) {
     dockPickedEl.textContent = names.length > 0 ? `Выбрано: ${names.join(" + ")}` : "Отметьте нужные плитки выше";
@@ -96,11 +110,11 @@ switches.forEach((btn) => {
       b.classList.toggle("is-active", same);
       b.setAttribute("aria-checked", String(same));
     });
-    syncPricing();
+    syncPricing(true);
   });
 });
 
-tileInputs.forEach((input) => input.addEventListener("change", syncPricing));
+tileInputs.forEach((input) => input.addEventListener("change", () => syncPricing(false)));
 
 document.querySelectorAll("[data-preset]").forEach((link) => {
   link.addEventListener("click", () => {
@@ -108,11 +122,38 @@ document.querySelectorAll("[data-preset]").forEach((link) => {
     tileInputs.forEach((input) => {
       input.checked = ids.includes(input.dataset.id);
     });
-    syncPricing();
+    syncPricing(false);
   });
 });
 
-syncPricing();
+syncPricing(false);
+pricingReady = true;
+
+const animBlocks = document.querySelectorAll(".pkg-card, .bento-card, .tile, .band-head, .dock");
+if (!prefersReduced && "IntersectionObserver" in window && animBlocks.length) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  animBlocks.forEach((el, idx) => {
+    el.classList.add("anim-block");
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.94) {
+      el.classList.add("anim-pending");
+      el.style.transitionDelay = `${(idx % 4) * 45}ms`;
+      io.observe(el);
+    }
+  });
+  setTimeout(() => {
+    animBlocks.forEach((el) => el.classList.add("is-in"));
+  }, 2200);
+}
 
 const form = document.querySelector("#booking-form");
 const statusEl = document.querySelector("#form-status");
