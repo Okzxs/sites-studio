@@ -1021,19 +1021,20 @@ input:focus-visible {
   }
 }
 
-/* M3 Expressive Airy Spring Motion Layer */
+/* Calm Motion & Focus Layer */
 :root {
-  --spring-snappy: cubic-bezier(0.34, 1.48, 0.64, 1);
-  --spring-soft: cubic-bezier(0.175, 0.885, 0.32, 1.2);
-  --emph-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent, #F26419);
+  outline-offset: 2px;
 }
 
 .anim-block.anim-pending {
-  opacity: 0;
-  transform: translateY(22px) scale(0.985);
-  transition: opacity 520ms var(--emph-decel), transform 620ms var(--spring-soft);
-}
-.anim-block.anim-pending.is-in {
   opacity: 1;
   transform: none;
 }
@@ -1043,61 +1044,45 @@ input:focus-visible {
 .mini-copy,
 .theme-toggle {
   transition:
-    transform 300ms var(--spring-snappy),
-    background-color 220ms var(--emph-decel),
-    border-color 220ms var(--emph-decel),
-    box-shadow 260ms var(--emph-decel),
-    color 180ms ease;
-}
-.btn:hover,
-.seg-btn:hover {
-  transform: translateY(-2px);
+    transform 160ms var(--motion-ease),
+    background-color 180ms var(--motion-ease),
+    border-color 180ms var(--motion-ease),
+    color 160ms var(--motion-ease);
 }
 .btn:active,
 .seg-btn:active,
 .theme-toggle:active {
-  transform: scale(0.95);
+  transform: scale(0.98);
 }
 
 .pkg-card,
 .tile,
 .bento-card {
   transition:
-    transform 400ms var(--spring-soft),
-    border-color 240ms ease,
-    box-shadow 300ms var(--emph-decel);
-}
-.pkg-card:hover {
-  transform: translateY(-5px);
-}
-.tile:hover {
-  transform: translateY(-3px);
-}
-.bento-card:hover {
-  transform: translateY(-4px);
+    border-color 200ms var(--motion-ease),
+    background-color 200ms var(--motion-ease);
 }
 .bento-card img {
-  transition: transform 640ms var(--emph-decel);
+  transition: opacity 220ms var(--motion-ease);
 }
 .bento-card:hover img {
-  transform: scale(1.045);
+  opacity: 0.94;
 }
 
 .price-spring {
   display: inline-block;
-  animation: springValPop 380ms var(--spring-snappy);
+  animation: priceCalm 220ms var(--motion-ease);
 }
-@keyframes springValPop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.09); color: var(--accent, #F26419); }
-  100% { transform: scale(1); }
+@keyframes priceCalm {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
 }
 
 dialog[open] {
-  animation: modalRise 360ms var(--spring-soft) both;
+  animation: modalCalm 200ms var(--motion-ease) both;
 }
-@keyframes modalRise {
-  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+@keyframes modalCalm {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 

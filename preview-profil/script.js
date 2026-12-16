@@ -3,7 +3,7 @@
 
   const DECK_DATA = {
     polygraphy: {
-      code: "JOB // 01-POLY · CMYK 4+4",
+      code: "Полиграфия · CMYK 4+4",
       badge: "Вылет 2 мм · 300 DPI",
       title: "Визитки, календари, буклеты, УФ ДТФ",
       desc: "Цифровая и офсетная печать от 1 экземпляра до корпоративных тиражей с ламинацией и биговкой.",
@@ -27,7 +27,7 @@
         </svg>`
     },
     wide: {
-      code: "JOB // 02-WIDE · ПВХ / БАННЕР",
+      code: "Широкоформат · ПВХ и баннер",
       badge: "ГОСТ · Интерьерная печать",
       title: "Стенды, вывески, баннеры и знаки ГОСТ",
       desc: "Информационные стенды для школ и организаций, таблички Брайля, ролл-апы, плакаты А1/А0 и картины на холсте.",
@@ -47,7 +47,7 @@
         </svg>`
     },
     souvenirs: {
-      code: "JOB // 03-PROMO · УФ / ТЕРМО",
+      code: "Сувениры · УФ и термоперенос",
       badge: "Корпоративный мерч",
       title: "Кружки, ежедневники, ручки и награды",
       desc: "Брендирование промо-сувениров для компаний и мероприятий: термокружки, блокноты, кубки, медали и статуэтки.",
@@ -69,7 +69,7 @@
         </svg>`
     },
     clothes: {
-      code: "JOB // 04-TEXTILE · DTF / ТЕРМО",
+      code: "Одежда · DTF и термотрансфер",
       badge: "Стойкость к стиркам",
       title: "Футболки, толстовки, жилетки и шопперы",
       desc: "Нанесение логотипов, надписей и полноцветных принтов на униформу, спортивную форму и повседневную одежду.",
@@ -146,17 +146,10 @@
     if (deckTags) {
       deckTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
     }
-    if (animate) {
-      if (pressCard) {
-        pressCard.classList.remove("switching");
-        void pressCard.offsetWidth;
-        pressCard.classList.add("switching");
-      }
-      if (deckVisual) {
-        deckVisual.classList.remove("scanning");
-        void deckVisual.offsetWidth;
-        deckVisual.classList.add("scanning");
-      }
+    if (animate && pressCard) {
+      pressCard.classList.remove("switching");
+      void pressCard.offsetWidth;
+      pressCard.classList.add("switching");
     }
   }
   renderDeck("polygraphy", false);
@@ -176,23 +169,6 @@
       renderDeck(btn.dataset.mode, true);
     });
   });
-
-  if (pressCard && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    pressCard.addEventListener("mousemove", (e) => {
-      if (window.innerWidth <= 760) return;
-      const r = pressCard.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width) * 100;
-      const py = ((e.clientY - r.top) / r.height) * 100;
-      pressCard.style.setProperty("--mx", `${px.toFixed(1)}%`);
-      pressCard.style.setProperty("--my", `${py.toFixed(1)}%`);
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      pressCard.style.transform = `rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
-    });
-    pressCard.addEventListener("mouseleave", () => {
-      pressCard.style.transform = "rotateY(0deg) rotateX(0deg)";
-    });
-  }
 
   /* Catalog filter + search + jump to calculator */
   const catalogGrid = document.getElementById("catalogGrid");
@@ -221,7 +197,7 @@
         </div>
         <div class="cat-card-foot">
           <span class="cat-lead">Срок: ${item.lead}</span>
-          <button type="button" class="cat-select-btn" data-pick-title="${item.title}" data-pick-cat="${item.cat}">Рассчитать -></button>
+          <button type="button" class="cat-select-btn" data-pick-title="${item.title}" data-pick-cat="${item.cat}">Рассчитать</button>
         </div>
       </article>
     `).join("");

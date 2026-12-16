@@ -3,28 +3,28 @@
 
   const WORKS = {
     rough: [
-      { idx: "01.1", title: "Демонтажные работы", desc: "Снятие старых покрытий, разбор перегородок и подготовка основания." },
-      { idx: "01.2", title: "Кладка и перегородки", desc: "Возведение стен из блоков, кирпича или гипсокартона со звукоизоляцией." },
-      { idx: "01.3", title: "Штукатурка по маякам", desc: "Выравнивание стен и углов под 90 градусов для точной установки мебели." },
-      { idx: "01.4", title: "Стяжка и выравнивание пола", desc: "Подготовка ровного основания под ламинат, плитку или кварцвинил." }
+      { title: "Демонтажные работы", desc: "Снятие старых покрытий, разбор перегородок и подготовка основания." },
+      { title: "Кладка и перегородки", desc: "Возведение стен из блоков, кирпича или гипсокартона со звукоизоляцией." },
+      { title: "Штукатурка по маякам", desc: "Выравнивание стен и углов под 90 градусов для точной установки мебели." },
+      { title: "Стяжка и выравнивание пола", desc: "Подготовка ровного основания под ламинат, плитку или кварцвинил." }
     ],
     eng: [
-      { idx: "02.1", title: "Электромонтажные работы", desc: "Разводка кабеля, сборка щита, перенос розеток, проходные выключатели." },
-      { idx: "02.2", title: "Сантехнические работы", desc: "Разводка труб, установка инсталляции, коллекторов, ванны и душевой." },
-      { idx: "02.3", title: "Кондиционирование", desc: "Штробление трасс на черновом этапе и аккуратный монтаж сплит-систем." },
-      { idx: "02.4", title: "Окна и откосы", desc: "Установка окон ПВХ, утепление и отделка откосов, остекление балконов." }
+      { title: "Электромонтажные работы", desc: "Разводка кабеля, сборка щита, перенос розеток, проходные выключатели." },
+      { title: "Сантехнические работы", desc: "Разводка труб, установка инсталляции, коллекторов, ванны и душевой." },
+      { title: "Кондиционирование", desc: "Штробление трасс на черновом этапе и аккуратный монтаж сплит-систем." },
+      { title: "Окна и откосы", desc: "Установка окон ПВХ, утепление и отделка откосов, остекление балконов." }
     ],
     finish: [
-      { idx: "03.1", title: "Малярные работы", desc: "Шпатлевка, покраска стен, декоративная штукатурка и поклейка обоев." },
-      { idx: "03.2", title: "Плиточные работы", desc: "Укладка керамики и керамогранита в санузле, на фартуке и в прихожей." },
-      { idx: "03.3", title: "Напольные покрытия", desc: "Укладка ламината, паркетной доски, кварцвинила и монтаж плинтусов." },
-      { idx: "03.4", title: "Потолки и двери", desc: "Устройство гипсокартонных и натяжных потолков, установка межкомнатных дверей." }
+      { title: "Малярные работы", desc: "Шпатлевка, покраска стен, декоративная штукатурка и поклейка обоев." },
+      { title: "Плиточные работы", desc: "Укладка керамики и керамогранита в санузле, на фартуке и в прихожей." },
+      { title: "Напольные покрытия", desc: "Укладка ламината, паркетной доски, кварцвинила и монтаж плинтусов." },
+      { title: "Потолки и двери", desc: "Устройство гипсокартонных и натяжных потолков, установка межкомнатных дверей." }
     ],
     supply: [
-      { idx: "04.1", title: "Заказ и доставка материалов", desc: "Помогаем с подбором, доставкой и подъемом черновых и чистовых материалов." },
-      { idx: "04.2", title: "Изготовление мебели", desc: "Замер, изготовление и установка корпусной мебели точно под готовые стены." },
-      { idx: "04.3", title: "Уборка и вывоз мусора", desc: "Вывозим строительный мусор и оставляем объект чистым к заезду." },
-      { idx: "04.4", title: "Фото- и видеоотчеты", desc: "Регулярно показываем прогресс в Viber или Telegram на каждом этапе." }
+      { title: "Заказ и доставка материалов", desc: "Помогаем с подбором, доставкой и подъемом черновых и чистовых материалов." },
+      { title: "Изготовление мебели", desc: "Замер, изготовление и установка корпусной мебели точно под готовые стены." },
+      { title: "Уборка и вывоз мусора", desc: "Вывозим строительный мусор и оставляем объект чистым к заезду." },
+      { title: "Фото- и видеоотчеты", desc: "Регулярно показываем прогресс в Viber или Telegram на каждом этапе." }
     ]
   };
 
@@ -56,7 +56,7 @@
     sync();
   }
 
-  /* Live Calculator & Blueprint Sync */
+  /* Live Calculator */
   const state = {
     tier: "capital",
     rate: 450,
@@ -68,8 +68,6 @@
 
   const areaRange = document.getElementById("areaRange");
   const areaVal = document.getElementById("areaVal");
-  const bpAreaLabel = document.getElementById("bpAreaLabel");
-  const bpRoomsTxt = document.getElementById("bpRoomsTxt");
   const calcPrice = document.getElementById("calcPrice");
   const calcTerm = document.getElementById("calcTerm");
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,8 +82,6 @@
     const rounded = Math.round(raw / 100) * 100;
 
     if (areaVal) areaVal.textContent = `${state.area} м²`;
-    if (bpAreaLabel) bpAreaLabel.textContent = `${state.area} м² · ${state.rooms}`;
-    if (bpRoomsTxt) bpRoomsTxt.textContent = state.rooms;
 
     if (calcPrice) {
       calcPrice.textContent = `от ${fmtBYN(rounded)}`;
@@ -178,9 +174,8 @@
   function renderWorks(stageKey) {
     if (!worksGrid) return;
     const list = WORKS[stageKey] || WORKS.rough;
-    worksGrid.innerHTML = list.map((item, idx) => `
-      <article class="work-item" style="--i:${idx}">
-        <span>${item.idx}</span>
+    worksGrid.innerHTML = list.map((item) => `
+      <article class="work-item">
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
       </article>
@@ -195,26 +190,4 @@
       renderWorks(tab.dataset.stage);
     });
   });
-
-  /* Failsafe Scroll Reveal */
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !prefersReduced) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add("in");
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach((el) => io.observe(el));
-    requestAnimationFrame(() => {
-      reveals.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add("in");
-      });
-    });
-    setTimeout(() => reveals.forEach((el) => el.classList.add("in")), 2100);
-  } else {
-    reveals.forEach((el) => el.classList.add("in"));
-  }
 })();

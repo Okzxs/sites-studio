@@ -89,17 +89,17 @@ button, input, select { font-family: inherit; }
   justify-self: start;
 }
 .brand-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #3B82F6 0%, var(--cobalt) 65%, #172554 100%);
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--cobalt);
   display: block;
 }
 .brand strong {
   display: block;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.05;
 }
 .brand small {
@@ -193,10 +193,10 @@ button, input, select { font-family: inherit; }
 /* Hero */
 .hero { padding: 26px 0 38px; }
 .hero-card {
-  background: radial-gradient(85% 95% at 85% 20%, #243263 0%, #1E1815 52%, #14100E 100%);
+  background: var(--espresso);
   color: #FAF6F0;
-  border-radius: 18px;
-  padding: clamp(28px, 4.4vw, 56px);
+  border-radius: 16px;
+  padding: clamp(28px, 4.4vw, 52px);
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 36px;
@@ -205,16 +205,15 @@ button, input, select { font-family: inherit; }
 }
 .eyebrow {
   display: inline-block;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: #93C5FD;
-  margin-bottom: 16px;
+  font-size: 13px;
+  color: #B4A89D;
+  margin-bottom: 14px;
 }
 .hero-copy h1 {
-  font-size: clamp(32px, 4.4vw, 54px);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(32px, 4.2vw, 50px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .hero-lead {
@@ -254,25 +253,21 @@ button, input, select { font-family: inherit; }
   align-items: end;
 }
 .coffee-bag {
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 20px;
-  min-height: 270px;
+  min-height: 268px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.25s var(--ease);
 }
-.coffee-bag:hover { transform: translateY(-5px); }
 .bag-primary {
-  background: linear-gradient(165deg, #FBF8F3 0%, #EFE8DC 100%);
+  background: #FBF8F3;
   color: var(--espresso);
-  border: 2px solid #FFFFFF;
 }
 .bag-secondary {
-  background: linear-gradient(165deg, #1D4ED8 0%, #1E3A8A 100%);
+  background: var(--cobalt);
   color: #FFFFFF;
-  min-height: 245px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  min-height: 244px;
 }
 .bag-top, .bag-foot {
   display: flex;
@@ -311,18 +306,16 @@ button, input, select { font-family: inherit; }
 }
 .sec-kicker {
   display: inline-block;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--cobalt);
   margin-bottom: 8px;
 }
 .section-head h2, .delivery-band h2 {
-  font-size: clamp(26px, 3.2vw, 38px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 .sec-note { font-size: 15px; color: var(--ink-soft); }
 
@@ -392,16 +385,14 @@ button, input, select { font-family: inherit; }
 .product-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.18s, transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: border-color 180ms var(--ease);
 }
 .product-card:hover {
   border-color: var(--espresso);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 26px rgba(29, 23, 20, 0.08);
 }
 
 .pack-art {
@@ -570,15 +561,15 @@ button, input, select { font-family: inherit; }
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   cursor: pointer;
-  transition: border-color 0.18s, transform 0.18s var(--ease);
+  transition: border-color 180ms var(--ease);
 }
-.brew-card:hover { border-color: var(--cobalt); transform: translateY(-3px); }
+.brew-card:hover { border-color: var(--cobalt); }
 .brew-idx { font-family: var(--mono); font-size: 12px; color: var(--cobalt); font-weight: 600; }
 .brew-card h3 { font-size: 17px; font-weight: 700; }
 .brew-card p { font-size: 13.5px; color: var(--ink-soft); flex: 1; }
