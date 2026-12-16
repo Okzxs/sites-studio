@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вся в цветах · Цветочная мастерская в Гомеле</title>
+  <meta name="description" content="Авторские букеты, монобукеты и цветочные композиции в коробочках с доставкой по Гомелю. пр-т Ленина, 34А, корп. 1. Фото букета до отправки, подкормка и утепление в холодную погоду.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <nav class="nav-left" aria-label="Основная навигация">
+        <a href="#catalog">Витрина</a>
+        <a href="#builder">Собрать букет</a>
+      </nav>
+
+      <a class="brand" href="#top">
+        <strong>Вся в цветах</strong>
+        <span>мастерская · Гомель</span>
+      </a>
+
+      <div class="header-right">
+        <a class="nav-link-desk" href="#care">Уход и доставка</a>
+        <a class="nav-link-desk" href="#contacts">Контакты</a>
+        <a class="btn btn-moss btn-sm" href="#builder">Заказать</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#catalog">Витрина букетов</a>
+      <a href="#builder">Собрать на свой бюджет</a>
+      <a href="#care">Доставка и уход</a>
+      <a href="#contacts">Адрес и контакты</a>
+      <div class="mob-drawer-foot">
+        <a href="tel:+375291771017">+375 (29) 177-10-17</a>
+        <span>пр-т Ленина, 34А, корп. 1 · Вт-Вс 10:00-19:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-editorial">
+      <div class="wrap hero-inner">
+        <p class="hero-loc">Цветочная мастерская в Гомеле · пр-т Ленина, 34А, корп. 1</p>
+        <h1>Авторские букеты и <em>сезонные композиции</em> с доставкой по Гомелю</h1>
+        <p class="hero-lead">
+          Собираем живые букеты, монокомпозиции и цветы в коробочках. Отправляем фото готового букета до выезда курьера, вкладываем подкормку и памятку по уходу, а в холодную погоду бережно утепляем.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-moss" href="#catalog">Выбрать из витрины</a>
+          <a class="btn btn-outline" href="#builder">Собрать под ваш бюджет</a>
+        </div>
+
+        <dl class="studio-strip">
+          <div>
+            <dt>График работы</dt>
+            <dd>Вт-Вс: 10:00-19:00 (Пн выходной)</dd>
+          </div>
+          <div>
+            <dt>Заказ напрямую</dt>
+            <dd>Без комиссий площадок</dd>
+          </div>
+          <div>
+            <dt>Доставка из любой точки</dt>
+            <dd>Фото букета перед отправкой</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-petal" id="catalog">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Витрина мастерской</p>
+            <h2>Готовые форматы для ориентира по стилю и цене</h2>
+          </div>
+          <div class="filter-row" id="catFilters" role="tablist" aria-label="Категории букетов">
+            <button type="button" class="f-pill active" data-cat="all">Все</button>
+            <button type="button" class="f-pill" data-cat="author">Авторские</button>
+            <button type="button" class="f-pill" data-cat="mono">Монобукеты</button>
+            <button type="button" class="f-pill" data-cat="box">В коробочках</button>
+            <button type="button" class="f-pill" data-cat="mini">Комплименты</button>
+          </div>
+        </div>
+
+        <div class="bouquet-grid" id="bouquetGrid"></div>
+        <p class="catalog-note">Цены и названия в черновике примерные: при запуске загрузим ваши реальные букеты, сезонные составы и фото с витрины.</p>
+      </div>
+    </section>
+
+    <section class="section" id="builder">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Индивидуальная сборка</p>
+            <h2>Соберите букет под повод и комфортный бюджет</h2>
+          </div>
+          <p class="sec-sub">Флорист подберет самые свежие сезонные цветы из утренней поставки, согласует палитру и пришлет фото в Viber или Telegram до отправки.</p>
+        </div>
+
+        <div class="builder-layout">
+          <div class="builder-panel">
+            <div class="b-group">
+              <span class="b-label">Повод</span>
+              <div class="chip-grid" data-group="occasion">
+                <button type="button" class="b-chip active" data-val="День рождения">День рождения</button>
+                <button type="button" class="b-chip" data-val="Свидание">Свидание</button>
+                <button type="button" class="b-chip" data-val="Благодарность">Благодарность</button>
+                <button type="button" class="b-chip" data-val="Без повода">Без повода</button>
+              </div>
+            </div>
+
+            <div class="b-group">
+              <span class="b-label">Оттенки и настроение</span>
+              <div class="chip-grid" data-group="palette">
+                <button type="button" class="b-chip active" data-val="Нежная пастель">Нежная пастель</button>
+                <button type="button" class="b-chip" data-val="Светлая кремовая">Светлая кремовая</button>
+                <button type="button" class="b-chip" data-val="Яркий сезонный">Яркий сезонный</button>
+                <button type="button" class="b-chip" data-val="Моно-классика">Моно-классика</button>
+              </div>
+            </div>
+
+            <div class="b-group">
+              <span class="b-label">Формат</span>
+              <div class="chip-grid" data-group="format">
+                <button type="button" class="b-chip active" data-val="Букет в упаковке">Букет</button>
+                <button type="button" class="b-chip" data-val="Композиция в коробочке">В коробочке</button>
+                <button type="button" class="b-chip" data-val="Стаканчик-комплимент">В стаканчике</button>
+              </div>
+            </div>
+
+            <div class="b-group">
+              <div class="budget-top">
+                <label class="b-label" for="budgetRange">Комфортный бюджет</label>
+                <strong class="mono-price" id="budgetVal">95 BYN</strong>
+              </div>
+              <input class="range-input" type="range" id="budgetRange" min="45" max="260" step="5" value="95">
+              <div class="range-scale"><span>45 BYN</span><span>100 BYN</span><span>180 BYN</span><span>260 BYN</span></div>
+            </div>
+
+            <div class="b-group">
+              <label class="b-label" for="cardNote">Текст для открытки (по желанию)</label>
+              <input class="text-input" type="text" id="cardNote" placeholder="Например: С днем рождения, пусть день будет теплым">
+            </div>
+          </div>
+
+          <aside class="order-card" aria-label="Карточка заказа">
+            <div class="order-head">
+              <span>Ваш заказ флористу</span>
+              <strong id="orderBudget">95 BYN</strong>
+            </div>
+
+            <dl class="order-summary">
+              <div>
+                <dt>Позиция</dt>
+                <dd id="sumTitle">Индивидуальный букет</dd>
+              </div>
+              <div>
+                <dt>Повод</dt>
+                <dd id="sumOccasion">День рождения</dd>
+              </div>
+              <div>
+                <dt>Палитра</dt>
+                <dd id="sumPalette">Нежная пастель</dd>
+              </div>
+              <div>
+                <dt>Формат</dt>
+                <dd id="sumFormat">Букет в упаковке</dd>
+              </div>
+              <div>
+                <dt>В комплекте</dt>
+                <dd>Подкормка, памятка, утепление</dd>
+              </div>
+            </dl>
+
+            <form class="order-form" id="flowerForm" novalidate>
+              <label class="sr-only" for="clientName">Ваше имя</label>
+              <input type="text" id="clientName" placeholder="Ваше имя" required>
+              <label class="sr-only" for="clientPhone">Телефон, Viber или Telegram</label>
+              <input type="tel" id="clientPhone" placeholder="+375 (29) 000-00-00" required>
+              <button type="submit" class="btn btn-rose full">Отправить флористу</button>
+              <p class="form-msg" id="flowerMsg">Согласуем состав из свежих цветов и пришлем фото букета перед доставкой.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-petal" id="care">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Забота в деталях</p>
+            <h2>Почему к нам возвращаются и заказывают издалека</h2>
+          </div>
+        </div>
+
+        <div class="care-grid">
+          <article class="care-card">
+            <h3>1 в 1 как на фото</h3>
+            <p>Перед отправкой курьера обязательно показываем собранный букет. Получатель видит именно ту свежесть и палитру, которую вы выбрали.</p>
+          </article>
+          <article class="care-card">
+            <h3>Подкормка и памятка</h3>
+            <p>К каждому букету прилагаем пакетик подкормки и простую инструкцию, чтобы цветы радовали дома максимально долго.</p>
+          </article>
+          <article class="care-card">
+            <h3>Бережное утепление</h3>
+            <p>В прохладную и морозную погоду упаковываем букет в защитное утепление при самовывозе и доставке по городу.</p>
+          </article>
+          <article class="care-card">
+            <h3>Заказы из других городов</h3>
+            <p>Удобно поздравлять близких в Гомеле, даже если вы находитесь в другом городе или стране: быстро согласуем букет в мессенджере.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-moss" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="sec-label light">Контакты в Гомеле</p>
+          <h2>Самовывоз из мастерской или доставка по городу</h2>
+          <p class="contacts-sub">Напишите нам в Viber или Telegram по номеру телефона: покажем, какие свежие цветы есть на витрине прямо сейчас.</p>
+
+          <div class="contacts-list">
+            <a class="c-line" href="tel:+375291771017">
+              <span>Телефон / Viber / Telegram</span>
+              <strong>+375 (29) 177-10-17</strong>
+            </a>
+            <div class="c-line">
+              <span>Адрес мастерской</span>
+              <strong>г. Гомель, пр-т Ленина, 34А, корп. 1</strong>
+            </div>
+            <div class="c-line">
+              <span>Режим работы</span>
+              <strong>Вт-Вс 10:00-19:00 · Пн выходной</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Вся в цветах на Яндекс Картах, г. Гомель, пр-т Ленина, 34А, корп. 1"
+            src="https://yandex.by/map-widget/v1/?ll=30.995381%2C52.429344&z=16&pt=30.995381%2C52.429344%2Cpm2gnm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Вся в цветах · Цветочная мастерская, Гомель · Концепт сайта 2026</span>
+      <div class="footer-links">
+        <a href="#catalog">Витрина</a>
+        <a href="#builder">Собрать букет</a>
+        <a href="#care">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
