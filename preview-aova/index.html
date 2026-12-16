@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АОВА-Купе · Кухни и шкафы на заказ в Бресте</title>
+  <meta name="description" content="Изготовление кухонь, шкафов-купе, гостиных и прихожих по индивидуальным размерам в Бресте. Свое производство ООО АОВА Купе, рассрочка 0% до 6 месяцев, мойка в подарок при заказе кухни.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <strong>АОВА-Купе</strong>
+          <span>Свое производство · Брест</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#projects">Наши работы</a>
+        <a href="#discounts">Скидки и этапы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="phone-link" href="tel:+375298259483">+375 (29) 825-94-83</a>
+        <a class="btn btn-slate btn-sm" href="#calculator">Замер и 3D</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#calculator">Расчет и рассрочка 0%</a>
+      <a href="#projects">Примеры работ</a>
+      <a href="#discounts">Скидки и этапы</a>
+      <a href="#contacts">Адрес и контакты</a>
+      <div class="mob-drawer-foot">
+        <a href="tel:+375298259483">+375 (29) 825-94-83</a>
+        <a href="tel:+375297738001">+375 (29) 773-80-01</a>
+        <span>г. Брест, ул. Шоссейная, 2Я · Пн-Пт 8:30-17:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-sec">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">ООО «АОВА Купе» · Брест, ул. Шоссейная, 2Я</p>
+          <h1>Кухни и шкафы-купе по вашим размерам с рассрочкой 0%</h1>
+          <p class="hero-lead">
+            Проектируем и изготавливаем корпусную мебель на собственном производстве в Бресте: 3D-макет до договора, рассрочка до 6 месяцев без переплат и первого взноса, а при заказе кухни дарим мойку.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-slate" href="#calculator">Рассчитать мебель</a>
+            <a class="btn btn-outline" href="#projects">Смотреть работы</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Рассрочка 0%</dt>
+              <dd>До 6 мес. без взноса</dd>
+            </div>
+            <div>
+              <dt>Акция на кухни</dt>
+              <dd>Мойка в подарок</dd>
+            </div>
+            <div>
+              <dt>Проект до старта</dt>
+              <dd>Точный 3D-макет</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-frame">
+            <img id="heroPhoto" src="img/kitchen-1.jpg" alt="Современная кухня на заказ от АОВА-Купе в Бресте">
+          </div>
+          <div class="showcase-bar" id="heroTabs" role="tablist" aria-label="Направления мебели">
+            <button type="button" class="sh-tab active" data-img="img/kitchen-1.jpg" data-alt="Современная кухня на заказ от АОВА-Купе в Бресте" data-cap="Кухня по индивидуальным размерам · Мойка в подарок">Кухни</button>
+            <button type="button" class="sh-tab" data-img="img/wardrobe.jpg" data-alt="Встроенный шкаф-купе на заказ в Бресте" data-cap="Встроенный шкаф-купе · Рациональное хранение">Шкафы-купе</button>
+            <button type="button" class="sh-tab" data-img="img/hallway.jpg" data-alt="Прихожая на заказ от АОВА-Купе" data-cap="Прихожая под габариты коридора">Прихожие</button>
+            <button type="button" class="sh-tab" data-img="img/kitchen-2.jpg" data-alt="Угловая кухня от производства АОВА-Купе" data-cap="Угловая кухня с интегрированными ручками">Гостиные и кухни</button>
+          </div>
+          <p class="showcase-cap" id="heroCap">Кухня по индивидуальным размерам · Мойка в подарок</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="calculator">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Онлайн-ориентир</p>
+            <h2>Рассчитайте мебель с учетом скидки и рассрочки 0%</h2>
+          </div>
+          <p class="sec-sub">Итоговую цену фиксируем в договоре после бесплатного замера и согласования 3D-макета.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="c-group">
+              <span class="c-label">Что нужно изготовить</span>
+              <div class="opt-row" id="kindRow">
+                <button type="button" class="opt-btn active" data-kind="kitchen" data-rate="980" data-name="Кухня на заказ">Кухня</button>
+                <button type="button" class="opt-btn" data-kind="wardrobe" data-rate="680" data-name="Шкаф-купе">Шкаф-купе</button>
+                <button type="button" class="opt-btn" data-kind="hallway" data-rate="590" data-name="Прихожая">Прихожая</button>
+                <button type="button" class="opt-btn" data-kind="living" data-rate="640" data-name="Гостиная">Гостиная</button>
+              </div>
+            </div>
+
+            <div class="c-group">
+              <div class="slider-top">
+                <label class="c-label" for="lenRange">Ориентировочная длина по стене</label>
+                <strong class="mono-val" id="lenVal">3.2 м</strong>
+              </div>
+              <input class="range-input" type="range" id="lenRange" min="1.4" max="6.0" step="0.2" value="3.2">
+              <div class="range-marks"><span>1.4 м</span><span>3.0 м</span><span>4.5 м</span><span>6.0 м</span></div>
+            </div>
+
+            <div class="c-group">
+              <span class="c-label">Материал фасадов</span>
+              <div class="opt-row" id="matRow">
+                <button type="button" class="opt-btn" data-mult="1" data-mat="ЛДСП Egger">ЛДСП Egger</button>
+                <button type="button" class="opt-btn active" data-mult="1.22" data-mat="МДФ крашеный / пленочный">МДФ</button>
+                <button type="button" class="opt-btn" data-mult="1.35" data-mat="Пластик / Акрил">Пластик / Акрил</button>
+              </div>
+            </div>
+
+            <div class="c-group">
+              <span class="c-label">Специальная скидка АОВА-Купе</span>
+              <div class="opt-row" id="discRow">
+                <button type="button" class="opt-btn active" data-disc="0" data-dlabel="Стандарт">Без скидки</button>
+                <button type="button" class="opt-btn" data-disc="0.03" data-dlabel="Новоселам (-3%)">Новоселам -3%</button>
+                <button type="button" class="opt-btn" data-disc="0.03" data-dlabel="Многодетным (-3%)">Многодетным -3%</button>
+                <button type="button" class="opt-btn" data-disc="0.05" data-dlabel="Пенсионерам (-5%)">Пенсионерам -5%</button>
+                <button type="button" class="opt-btn" data-disc="0.05" data-dlabel="Медикам (-5%)">Медикам -5%</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-card">
+            <div class="cc-top">
+              <span>Ориентировочная стоимость</span>
+              <strong class="cc-price" id="totalOut">от 3 830 BYN</strong>
+              <span class="cc-inst" id="instOut">Рассрочка 0% на 6 мес.: 638 BYN / мес.</span>
+            </div>
+
+            <dl class="cc-list">
+              <div><dt>Проект</dt><dd id="sumKind">Кухня на заказ · 3.2 м</dd></div>
+              <div><dt>Фасады</dt><dd id="sumMat">МДФ крашеный / пленочный</dd></div>
+              <div><dt>Скидка</dt><dd id="sumDisc">Стандарт</dd></div>
+              <div id="giftRow"><dt>Акция</dt><dd class="gift-val">Мойка в подарок</dd></div>
+            </dl>
+
+            <form class="lead-form" id="aovaForm" novalidate>
+              <label class="sr-only" for="clientPhone">Ваш телефон</label>
+              <input type="tel" id="clientPhone" placeholder="+375 (29) 000-00-00" required>
+              <button type="submit" class="btn btn-oak full">Заказать замер и 3D-макет</button>
+              <p class="form-msg" id="aovaMsg">Специалист приедет с образцами материалов и снимет точные замеры.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Реализованные проекты</p>
+            <h2>Мебель, которую мы уже установили в Бресте</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://www.instagram.com/aova_kupe/" target="_blank" rel="noopener noreferrer">Больше в @aova_kupe</a>
+        </div>
+
+        <div class="projects-grid">
+          <figure class="proj-card">
+            <img src="img/kitchen-1.jpg" alt="Современная кухня АОВА-Купе" loading="lazy">
+            <figcaption><strong>Современная кухня</strong><span>Индивидуальная планировка под технику</span></figcaption>
+          </figure>
+          <figure class="proj-card">
+            <img src="img/wardrobe.jpg" alt="Встроенный шкаф-купе АОВА-Купе" loading="lazy">
+            <figcaption><strong>Встроенный шкаф-купе</strong><span>Точная подгонка в нишу до потолка</span></figcaption>
+          </figure>
+          <figure class="proj-card">
+            <img src="img/hallway.jpg" alt="Прихожая на заказ АОВА-Купе" loading="lazy">
+            <figcaption><strong>Прихожая по размерам</strong><span>Закрытые секции и мягкая зона</span></figcaption>
+          </figure>
+          <figure class="proj-card">
+            <img src="img/kitchen-2.jpg" alt="Угловая кухня на заказ АОВА-Купе" loading="lazy">
+            <figcaption><strong>Графитовая кухня с дубом</strong><span>Контрастная отделка и верхние ниши</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="discounts">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Порядок работы</p>
+            <h2>От замера и 3D-проекта до установки в срок</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="st-item">
+            <span class="st-no">1</span>
+            <h3>Замер на адресе</h3>
+            <p>Выезжаем с образцами материалов, учитываем розетки, трубы и неровности стен.</p>
+          </article>
+          <article class="st-item">
+            <span class="st-no">2</span>
+            <h3>Дизайн и 3D-макет</h3>
+            <p>Готовим 3D-визуализацию, чтобы до производства проверить эргономику и цвета.</p>
+          </article>
+          <article class="st-item">
+            <span class="st-no">3</span>
+            <h3>Договор и рассрочка 0%</h3>
+            <p>Фиксируем итоговую стоимость, оформляем рассрочку до 6 месяцев без переплат.</p>
+          </article>
+          <article class="st-item">
+            <span class="st-no">4</span>
+            <h3>Цех и сборка</h3>
+            <p>Изготавливаем мебель на своем производстве в Бресте, привозим и собираем.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-slate" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="sec-label light">Контакты в Бресте</p>
+          <h2>Свяжитесь с производством напрямую</h2>
+          <p class="contacts-sub">ООО «АОВА Купе» · УНП 291915864 · Работаем по Бресту и области.</p>
+
+          <div class="contacts-list">
+            <a class="c-line" href="tel:+375298259483">
+              <span>Телефон / Viber / WhatsApp</span>
+              <strong>+375 (29) 825-94-83</strong>
+            </a>
+            <a class="c-line" href="tel:+375297738001">
+              <span>Дополнительный телефон</span>
+              <strong>+375 (29) 773-80-01</strong>
+            </a>
+            <a class="c-line" href="https://www.instagram.com/aova_kupe/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <strong>@aova_kupe</strong>
+            </a>
+            <a class="c-line" href="mailto:aova-kupe@mail.ru">
+              <span>Почта для проектов</span>
+              <strong>aova-kupe@mail.ru</strong>
+            </a>
+            <div class="c-line">
+              <span>Адрес производства</span>
+              <strong>г. Брест, ул. Шоссейная, 2Я</strong>
+            </div>
+            <div class="c-line">
+              <span>График работы</span>
+              <strong>Пн-Пт 08:30 - 17:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="АОВА-Купе на Яндекс Картах, г. Брест, ул. Шоссейная, 2Я"
+            src="https://yandex.by/map-widget/v1/?ll=23.702820%2C52.118970&z=15&pt=23.702820%2C52.118970%2Cpm2blm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>ООО «АОВА Купе» (aova.by) · Мебель на заказ в Бресте · Концепт редизайна 2026</span>
+      <div class="footer-links">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#projects">Работы</a>
+        <a href="#discounts">Этапы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
