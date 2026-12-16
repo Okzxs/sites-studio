@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D.FLEUR · Цветочная студия в Гомеле</title>
+  <meta name="description" content="Составные и моно-букеты, пионовидные розы David Austin, свадебная флористика и доставка по Гомелю с 10:00 до 20:00. ул. Крестьянская, 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <strong>D.FLEUR</strong>
+        <span>Гомель · ул. Крестьянская, 5</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#loyalty">Лояльность</a>
+        <a href="#delivery">Доставка и оплата</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="phone-link" href="tel:+375291750577">+375 (29) 175-05-77</a>
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Открыть корзину">
+          Корзина <span class="cart-count" id="cartCount">1</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#catalog">Каталог букетов</a>
+      <a href="#loyalty">Программа лояльности</a>
+      <a href="#delivery">Оплата и доставка</a>
+      <a href="#contacts">Контакты и карта</a>
+      <div class="mob-drawer-foot">
+        <a href="tel:+375291750577">+375 (29) 175-05-77</a>
+        <span>Ежедневно 10:00-20:00 · ул. Крестьянская, 5</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-gallery">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Цветочная студия в центре Гомеля · Ежедневно 10:00-20:00</p>
+          <h1>Авторская флористика, пионы и розы <em>David Austin</em></h1>
+          <p class="hero-lead">
+            Моно-букеты, составные композиции, коробки с цветами и свадебная флористика. Доставка по Гомелю с интервалом в один час, оплата картой и через ЕРИП.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="#catalog">Смотреть букеты</a>
+            <a class="btn btn-outline" href="https://t.me/dfleur_original" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Доставка по городу</dt>
+              <dd>10:00 - 20:00 (интервал 1 час)</dd>
+            </div>
+            <div>
+              <dt>Оплата</dt>
+              <dd>Картой (Альфабанк) и ЕРИП</dd>
+            </div>
+            <div>
+              <dt>Лояльность</dt>
+              <dd>Несгораемые бонусы с заказа</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-diptych">
+          <figure class="diptych-card">
+            <img src="img/peonies.jpg" alt="Букет белоснежных пионов D.FLEUR" width="600" height="750">
+            <figcaption><span>Белоснежные пионы</span><strong>370 BYN</strong></figcaption>
+          </figure>
+          <figure class="diptych-card">
+            <img src="img/austin.jpg" alt="Пионовидные розы David Austin D.FLEUR" width="600" height="750">
+            <figcaption><span>Розы David Austin®</span><strong>280 BYN</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-linen" id="catalog">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Популярные букеты</p>
+            <h2>Актуальные позиции каталога</h2>
+          </div>
+          <div class="filter-bar" id="catFilters" role="tablist" aria-label="Категории каталога">
+            <button type="button" class="f-btn active" data-cat="all">Все</button>
+            <button type="button" class="f-btn" data-cat="mix">Составные</button>
+            <button type="button" class="f-btn" data-cat="mono">Моно-букеты</button>
+            <button type="button" class="f-btn" data-cat="bag">В пакете</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="loyalty">
+      <div class="wrap">
+        <div class="info-band">
+          <div class="loyalty-card">
+            <p class="sec-label">Программа лояльности</p>
+            <h2>Кешбэк бонусами с каждой покупки</h2>
+            <p>
+              От каждого заказа вам начисляются бонусы. Они не сгорают, а только копятся: списывать при следующей покупке или собирать на крупный букет решаете вы.
+            </p>
+            <div class="loyalty-calc">
+              <span>Накопление бонусов работает автоматически в корзине</span>
+              <button type="button" class="btn btn-ink btn-sm" id="openCartFromLoyalty">Открыть корзину</button>
+            </div>
+          </div>
+
+          <div class="delivery-card" id="delivery">
+            <p class="sec-label">Оплата и доставка</p>
+            <h2>Удобный расчет и доставка за час</h2>
+            <ul class="clean-list">
+              <li><strong>Картой онлайн:</strong> выставляем счет через платежную систему Альфабанка (Visa, MasterCard, Белкарт).</li>
+              <li><strong>Через ЕРИП:</strong> отправляем номер заказа и путь для быстрой оплаты в системе «Расчет».</li>
+              <li><strong>Доставка по Гомелю:</strong> ежедневно с 10:00 до 20:00 с интервалом в 1 час (в праздничные дни до 2 часов).</li>
+              <li><strong>Самовывоз:</strong> самый центр города, ул. Крестьянская, 5, с удобной парковкой для авто.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="sec-label light">Контакты в Гомеле</p>
+          <h2>Заходите в студию или пишите напрямую флористам</h2>
+          <p class="contacts-sub">Поможем подобрать состав под бюджет, поменять количество цветов или размер фирменного пакета.</p>
+
+          <div class="contacts-list">
+            <a class="c-line" href="tel:+375291750577">
+              <span>Телефон / WhatsApp</span>
+              <strong>+375 (29) 175-05-77</strong>
+            </a>
+            <a class="c-line" href="https://t.me/dfleur_original" target="_blank" rel="noopener noreferrer">
+              <span>Telegram</span>
+              <strong>@dfleur_original</strong>
+            </a>
+            <a class="c-line" href="https://www.instagram.com/d.fleur_gomel/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <strong>@d.fleur_gomel</strong>
+            </a>
+            <div class="c-line">
+              <span>Адрес студии</span>
+              <strong>г. Гомель, ул. Крестьянская, 5</strong>
+            </div>
+            <div class="c-line">
+              <span>Режим работы</span>
+              <strong>Ежедневно 10:00 - 20:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="D.FLEUR на Яндекс Картах, г. Гомель, ул. Крестьянская, 5"
+            src="https://yandex.by/map-widget/v1/?ll=31.013940%2C52.428861&z=16&pt=31.013940%2C52.428861%2Cpm2dgm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>D.FLEUR (dfleur.by) · Цветочная студия, Гомель · Концепт обновления 2026</span>
+      <div class="footer-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#loyalty">Лояльность</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина заказа" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Ваш заказ</strong>
+      <button type="button" class="close-btn" id="cartClose" aria-label="Закрыть корзину">Закрыть</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="mode-switch" id="deliverySwitch">
+        <button type="button" class="m-btn active" data-mode="Доставка по Гомелю">Доставка по Гомелю</button>
+        <button type="button" class="m-btn" data-mode="Самовывоз (Крестьянская, 5)">Самовывоз</button>
+      </div>
+
+      <div class="drawer-totals">
+        <div><span>Итого</span><strong id="cartTotal">280 BYN</strong></div>
+        <div class="bonus-line"><span>Кешбэк бонусами (5%)</span><strong id="cartBonus">+14 BYN</strong></div>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <label class="sr-only" for="ordName">Ваше имя</label>
+        <input type="text" id="ordName" placeholder="Ваше имя" required>
+        <label class="sr-only" for="ordPhone">Телефон для связи</label>
+        <input type="tel" id="ordPhone" placeholder="+375 (29) 000-00-00" required>
+        <button type="submit" class="btn btn-ink full">Оформить заказ</button>
+        <p class="form-msg" id="checkoutMsg">Менеджер пришлет ссылку Альфабанка или счет ЕРИП в удобный мессенджер.</p>
+      </form>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
