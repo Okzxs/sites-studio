@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thompson · Барбершоп в центре Гомеля</title>
+  <meta name="description" content="Мужские стрижки, моделирование бороды, комплекс «Отец и сын» в центре Гомеля. ул. Жарковского, 11 (рядом с БелГУТом). Ежедневно 10:00-21:00.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <strong>THOMPSON</strong>
+        <span>Барбершоп · Гомель</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#services">Прайс</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="phone-link" href="tel:+375447344777">+375 (44) 734-47-77</a>
+        <a class="btn btn-brass btn-sm" href="#booking">Записаться</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#services">Услуги и прайс</a>
+      <a href="#booking">Онлайн-запись</a>
+      <a href="#contacts">Адрес и контакты</a>
+      <div class="mob-drawer-foot">
+        <a href="tel:+375447344777">+375 (44) 734-47-77</a>
+        <span>ул. Жарковского, 11 · 10:00-21:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-sec">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-loc">Гомель · ул. Жарковского, 11 (рядом с БелГУТом)</p>
+          <h1>Мужские стрижки и уход за бородой без спешки</h1>
+          <p class="hero-lead">
+            Классические и современные стрижки, оформление бороды, комплекс «Отец и сын». Работаем ежедневно с 10:00 до 21:00 в центре города.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-brass" href="#booking">Выбрать время</a>
+            <a class="btn btn-outline" href="#services">Смотреть прайс</a>
+          </div>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Мужская стрижка</dt>
+              <dd>от 35 BYN</dd>
+            </div>
+            <div>
+              <dt>Стрижка + борода</dt>
+              <dd>55 BYN</dd>
+            </div>
+            <div>
+              <dt>Режим работы</dt>
+              <dd>Ежедневно 10:00-21:00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="slots-card" aria-label="Ближайшие свободные окна">
+          <div class="slots-head">
+            <span>Свободные окна на сегодня</span>
+            <strong id="heroDayLabel">10:00 - 21:00</strong>
+          </div>
+          <p class="slots-hint">Нажмите на удобное время, чтобы сразу перейти к записи.</p>
+          <div class="slots-grid" id="heroSlots">
+            <button type="button" class="slot-btn" data-slot="12:00">12:00</button>
+            <button type="button" class="slot-btn" data-slot="14:00">14:00</button>
+            <button type="button" class="slot-btn active" data-slot="16:30">16:30</button>
+            <button type="button" class="slot-btn" data-slot="18:00">18:00</button>
+            <button type="button" class="slot-btn" data-slot="19:30">19:30</button>
+            <button type="button" class="slot-btn" data-slot="20:15">20:15</button>
+          </div>
+          <div class="slots-foot">
+            <span>Вход со стороны ул. Ирининской, 7</span>
+            <a href="#booking">Перейти к записи</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Услуги и прайс</p>
+            <h2>Четкий прайс без скрытых доплат</h2>
+          </div>
+          <p class="sec-sub">Нажмите на нужную услугу, чтобы добавить ее в запись и сразу увидеть время и итоговую стоимость.</p>
+        </div>
+
+        <div class="price-ledger" id="priceLedger"></div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Онлайн-запись</p>
+            <h2>Выберите день, время и оставьте номер</h2>
+          </div>
+          <p class="sec-sub">В боевой версии подключим вашу текущую онлайн-запись (YCLIENTS / Dikidi) или уведомления в Telegram и Viber.</p>
+        </div>
+
+        <div class="book-layout">
+          <div class="book-panel">
+            <div class="b-group">
+              <span class="b-label">День визита</span>
+              <div class="pill-row" id="daySwitch">
+                <button type="button" class="p-btn active" data-day="Сегодня">Сегодня</button>
+                <button type="button" class="p-btn" data-day="Завтра">Завтра</button>
+                <button type="button" class="p-btn" data-day="Послезавтра">Послезавтра</button>
+              </div>
+            </div>
+
+            <div class="b-group">
+              <span class="b-label">Время</span>
+              <div class="pill-row" id="timeSwitch">
+                <button type="button" class="p-btn" data-time="11:00">11:00</button>
+                <button type="button" class="p-btn" data-time="12:00">12:00</button>
+                <button type="button" class="p-btn" data-time="14:00">14:00</button>
+                <button type="button" class="p-btn active" data-time="16:30">16:30</button>
+                <button type="button" class="p-btn" data-time="18:00">18:00</button>
+                <button type="button" class="p-btn" data-time="19:30">19:30</button>
+              </div>
+            </div>
+
+            <div class="b-group">
+              <span class="b-label">Услуга</span>
+              <div class="pill-row" id="serviceSwitch"></div>
+            </div>
+          </div>
+
+          <aside class="ticket-box" aria-label="Детали записи">
+            <div class="ticket-top">
+              <span>Ваш визит в Thompson</span>
+              <strong id="tPrice">55 BYN</strong>
+            </div>
+
+            <dl class="ticket-rows">
+              <div>
+                <dt>Услуга</dt>
+                <dd id="tService">Стрижка + борода</dd>
+              </div>
+              <div>
+                <dt>Длительность</dt>
+                <dd id="tDur">75 мин</dd>
+              </div>
+              <div>
+                <dt>Дата и время</dt>
+                <dd id="tWhen">Сегодня, 16:30</dd>
+              </div>
+              <div>
+                <dt>Адрес</dt>
+                <dd>ул. Жарковского, 11</dd>
+              </div>
+            </dl>
+
+            <form class="book-form" id="bookForm" novalidate>
+              <label class="sr-only" for="clientName">Ваше имя</label>
+              <input type="text" id="clientName" placeholder="Ваше имя" required>
+              <label class="sr-only" for="clientPhone">Телефон</label>
+              <input type="tel" id="clientPhone" placeholder="+375 (44) 000-00-00" required>
+              <button type="submit" class="btn btn-brass full">Подтвердить запись</button>
+              <p class="form-msg" id="bookMsg">Администратор подтвердит время в течение 10 минут.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="sec-label">Контакты в Гомеле</p>
+          <h2>В центре города, пять минут от БелГУТа</h2>
+          <p class="contacts-sub">Работаем без выходных. Примеры стрижек и новости публикуем в соцсетях, а при запуске добавим их галереей прямо на сайт.</p>
+
+          <div class="contacts-list">
+            <a class="c-line" href="tel:+375447344777">
+              <span>Телефон</span>
+              <strong>+375 (44) 734-47-77</strong>
+            </a>
+            <a class="c-line" href="https://vk.com/club161405021" target="_blank" rel="noopener noreferrer">
+              <span>ВКонтакте</span>
+              <strong>vk.com/thompson_gomel</strong>
+            </a>
+            <a class="c-line" href="https://www.instagram.com/thompson_gomel/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <strong>@thompson_gomel</strong>
+            </a>
+            <div class="c-line">
+              <span>Адрес</span>
+              <strong>ул. Жарковского, 11 (вход с Ирининской, 7)</strong>
+            </div>
+            <div class="c-line">
+              <span>График работы</span>
+              <strong>Ежедневно 10:00 - 21:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Барбершоп Thompson на Яндекс Картах, г. Гомель, ул. Жарковского, 11"
+            src="https://yandex.by/map-widget/v1/?ll=31.005648%2C52.430327&z=16&pt=31.005648%2C52.430327%2Cpm2orgm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Thompson · Барбершоп в Гомеле · Концепт сайта 2026</span>
+      <div class="footer-links">
+        <a href="#services">Прайс</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
