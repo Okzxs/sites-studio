@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Центр Потолков · Натяжные потолки в Бресте и области</title>
+  <meta name="description" content="Монтаж натяжных потолков в Бресте, Жабинке, Кобрине, Малорите и Каменце. Теневые, парящие, световые линии и трековое освещение. Бесплатный замер и рассрочка 0%.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="3" y="4" width="22" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="7" y1="9" x2="21" y2="9" stroke="#B5761E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Центр Потолков</strong>
+          <span>Брест и область · с 2016 года</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#examples">Примеры смет</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#systems">Полотна и свет</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="phone-link" href="tel:+375296990505">+375 (29) 699-05-05</a>
+        <a class="btn btn-dark btn-sm" href="#calculator">Заказать замер</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#examples">Примеры готовых смет</a>
+      <a href="#calculator">Расчет стоимости</a>
+      <a href="#systems">Полотна и технологии</a>
+      <a href="#contacts">Адрес и контакты</a>
+      <div class="mob-drawer-foot">
+        <a href="tel:+375296990505">A1: +375 (29) 699-05-05</a>
+        <a href="tel:+375336990505">МТС: +375 (33) 699-05-05</a>
+        <span>г. Брест, ул. Карьерная, 11, пав. 22</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-sec">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Брест · Жабинка · Кобрин · Малорита · Каменец</p>
+          <h1>Натяжные потолки с чистым монтажом за один день</h1>
+          <p class="hero-lead">
+            Устанавливаем матовые, теневые и парящие потолки, световые линии и трековое освещение. Бесплатный выезд замерщика в удобное время, договор на месте и рассрочка 0%.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#calculator">Рассчитать потолок</a>
+            <a class="btn btn-outline" href="#examples">Смотреть готовые сметы</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Выезд замерщика</dt>
+              <dd>Бесплатно сегодня</dd>
+            </div>
+            <div>
+              <dt>Оплата</dt>
+              <dd>Рассрочка 0%</dd>
+            </div>
+            <div>
+              <dt>Монтаж</dt>
+              <dd>Без пыли и мусора</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="hero-ceiling.jpg" alt="Матовый натяжной потолок с теневым профилем и встроенными светильниками в гостиной" width="600" height="380">
+          </div>
+          <figcaption class="hero-caption">
+            <span>Матовый потолок и теневой профиль</span>
+            <strong>Ориентир от 384 BYN за комнату</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="examples">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Реальные сметы</p>
+            <h2>Примеры стоимости под ключ с расшифровкой</h2>
+          </div>
+          <div class="filter-bar" id="smetaFilters" role="tablist" aria-label="Фильтр примеров">
+            <button type="button" class="f-btn active" data-filter="all">Все примеры</button>
+            <button type="button" class="f-btn" data-filter="floating">Парящие</button>
+            <button type="button" class="f-btn" data-filter="shadow">Теневые</button>
+            <button type="button" class="f-btn" data-filter="lines">Световые линии</button>
+            <button type="button" class="f-btn" data-filter="track">Трековый свет</button>
+          </div>
+        </div>
+
+        <div class="smeta-grid" id="smetaGrid"></div>
+
+        <div class="feature-banner">
+          <div class="feature-photo">
+            <img src="track-ceiling.jpg" alt="Натяжной потолок с теневым примыканием и контурными световыми линиями" width="600" height="380" loading="lazy">
+          </div>
+          <div class="feature-copy">
+            <p class="sec-label">Комбинация технологий</p>
+            <h3>Совмещаем треки, теневой контур и скрытые карнизы в одном потолке</h3>
+            <p>
+              Не нужно выбирать что-то одно: на замере инженер привезет каталоги полотен и образцы профилей, подскажет оптимальное расположение света и сразу зафиксирует точную цену в договоре.
+            </p>
+            <div class="feature-meta">
+              <span>Экологичные полотна без запаха</span>
+              <span>Свои монтажные бригады</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Онлайн-калькулятор</p>
+            <h2>Рассчитайте ориентир стоимости вашего потолка</h2>
+          </div>
+          <p class="sec-sub">Калькулятор считает ориентировочную смету с работой и профилем. Точную сумму фиксируем после замера помещения.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-controls">
+            <div class="c-block">
+              <span class="c-label">Тип полотна или технология</span>
+              <div class="type-grid" id="typeSwitch">
+                <button type="button" class="t-btn" data-type="matte" data-rate="24" data-name="Матовый классический">Матовый</button>
+                <button type="button" class="t-btn" data-type="satin" data-rate="25" data-name="Сатиновый">Сатиновый</button>
+                <button type="button" class="t-btn" data-type="gloss" data-rate="25" data-name="Глянцевый">Глянцевый</button>
+                <button type="button" class="t-btn active" data-type="shadow" data-rate="34" data-name="Теневой профиль">Теневой</button>
+                <button type="button" class="t-btn" data-type="floating" data-rate="39" data-name="Парящий с LED-подсветкой">Парящий</button>
+                <button type="button" class="t-btn" data-type="lines" data-rate="46" data-name="Со световыми линиями">Световые линии</button>
+                <button type="button" class="t-btn" data-type="track" data-rate="32" data-name="С трековым освещением">Трековый свет</button>
+              </div>
+            </div>
+
+            <div class="c-block">
+              <div class="slider-head">
+                <label class="c-label" for="areaSlider">Площадь помещения</label>
+                <strong class="mono-val" id="areaOut">15 м²</strong>
+              </div>
+              <input type="range" class="range-input" id="areaSlider" min="5" max="60" step="1" value="15">
+              <div class="range-marks"><span>5 м²</span><span>20 м²</span><span>40 м²</span><span>60 м²</span></div>
+            </div>
+
+            <div class="steppers-row">
+              <div class="stepper-box">
+                <div>
+                  <span class="c-label">Точки света / люстры</span>
+                  <span class="c-hint">Светильники, люстры или треки</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="st-btn" data-step="lights" data-delta="-1" aria-label="Уменьшить количество светильников">-</button>
+                  <strong class="mono-val" id="lightsOut">4</strong>
+                  <button type="button" class="st-btn" data-step="lights" data-delta="1" aria-label="Увеличить количество светильников">+</button>
+                </div>
+              </div>
+
+              <div class="stepper-box">
+                <div>
+                  <span class="c-label">Обводы труб</span>
+                  <span class="c-hint">Трубы отопления в комнате</span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="st-btn" data-step="pipes" data-delta="-1" aria-label="Уменьшить количество труб">-</button>
+                  <strong class="mono-val" id="pipesOut">1</strong>
+                  <button type="button" class="st-btn" data-step="pipes" data-delta="1" aria-label="Увеличить количество труб">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-summary">
+            <div class="sum-top">
+              <span class="sum-kicker">Ориентировочная смета</span>
+              <strong class="sum-price" id="priceTotal">568 BYN</strong>
+              <span class="sum-installment" id="priceInstallment">В рассрочку 0% на 3 мес.: 189 BYN / мес.</span>
+            </div>
+
+            <dl class="sum-breakdown">
+              <div>
+                <dt>Выбранная система</dt>
+                <dd id="sumType">Теневой профиль</dd>
+              </div>
+              <div>
+                <dt>Полотно и профиль</dt>
+                <dd id="sumArea">15 м²</dd>
+              </div>
+              <div>
+                <dt>Освещение и обводы</dt>
+                <dd id="sumExtras">4 точки · 1 труба</dd>
+              </div>
+              <div>
+                <dt>Выезд на замер (Брест)</dt>
+                <dd>0 BYN</dd>
+              </div>
+            </dl>
+
+            <form class="lead-form" id="measureForm" novalidate>
+              <label class="sr-only" for="leadPhone">Ваш номер телефона</label>
+              <input type="tel" id="leadPhone" placeholder="+375 (29) 000-00-00" required>
+              <button type="submit" class="btn btn-amber full">Вызвать замерщика бесплатно</button>
+              <p class="form-msg" id="measureMsg">Перезвоним в рабочее время, уточним адрес и привезем образцы полотен.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="systems">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="sec-label">Материалы и технологии</p>
+            <h2>Решения под любую планировку и сценарий света</h2>
+          </div>
+        </div>
+
+        <div class="systems-grid">
+          <article class="sys-card">
+            <span class="sys-type">Полотно</span>
+            <h3>Матовые потолки</h3>
+            <p>Выглядят как идеально выровненная штукатурка без бликов. Подходят для спален, гостиных и классических интерьеров.</p>
+          </article>
+          <article class="sys-card">
+            <span class="sys-type">Полотно</span>
+            <h3>Сатиновые и глянцевые</h3>
+            <p>Сатин дает мягкий шелковистый отблеск, а глянец визуально поднимает высоту небольших помещений и санузлов.</p>
+          </article>
+          <article class="sys-card">
+            <span class="sys-type">Профиль</span>
+            <h3>Теневые и парящие</h3>
+            <p>Четкий ровный зазор без маскировочной ленты или мягкая контурная LED-подсветка по всему периметру стен.</p>
+          </article>
+          <article class="sys-card">
+            <span class="sys-type">Свет и формы</span>
+            <h3>Световые линии и треки</h3>
+            <p>Встроенные линейные светильники, магнитные треки, двухуровневые конструкции, перфорация и фотопечать.</p>
+          </article>
+        </div>
+
+        <div class="steps-strip">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h3>Заявка</h3>
+            <p>Оставляете номер или пишете в мессенджер, согласуем удобное время.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h3>Замер с образцами</h3>
+            <p>Технолог снимает размеры, привозит полотна и помогает подобрать свет.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h3>Фиксированный договор</h3>
+            <p>Утверждаем итоговую стоимость и подписываем договор на замере или в офисе.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <h3>Чистый монтаж</h3>
+            <p>Устанавливаем потолок точно в срок, без лишней пыли и строительного мусора.</p>
+          </div>
+        </div>
+
+        <div class="reviews-block">
+          <div class="rev-head">
+            <p class="sec-label">Отзывы клиентов</p>
+            <h3>Что отмечают заказчики из Бреста и области</h3>
+          </div>
+          <div class="reviews-grid">
+            <blockquote class="rev-card">
+              <p>«Заказывали потолки не в первый раз. Все выполнено профессионально и в кратчайшие сроки: от консультации у менеджера Елены и замера Вадима до аккуратного монтажа бригады Виталия и Артема практически без пыли.»</p>
+              <footer><strong>Ирина Дзик</strong> · Брест</footer>
+            </blockquote>
+            <blockquote class="rev-card">
+              <p>«Делали натяжные потолки во всем доме. Все выполнено в срок и качественно, отдельная благодарность монтажникам за ответственный и доброжелательный подход.»</p>
+              <footer><strong>Людмила</strong> · Брестская область</footer>
+            </blockquote>
+            <blockquote class="rev-card">
+              <p>«Очень понравилась работа фирмы, особенно мастеров Артема и Виталия. Все четко, аккуратно и без мусора. Спасибо за профессиональный подход.»</p>
+              <footer><strong>Наталья</strong> · Брест</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="sec-label light">Контакты в Бресте</p>
+          <h2>Выезжаем на замер по Бресту и району</h2>
+          <p class="contacts-cities">Города выезда: Брест, Жабинка, Кобрин, Малорита, Каменец.</p>
+
+          <div class="contacts-list">
+            <a class="c-line" href="tel:+375296990505">
+              <span>Телефон A1 / Viber</span>
+              <strong>+375 (29) 699-05-05</strong>
+            </a>
+            <a class="c-line" href="tel:+375336990505">
+              <span>Телефон МТС</span>
+              <strong>+375 (33) 699-05-05</strong>
+            </a>
+            <a class="c-line" href="mailto:6990505@gmail.com">
+              <span>Почта для планов и смет</span>
+              <strong>6990505@gmail.com</strong>
+            </a>
+            <a class="c-line" href="https://www.instagram.com/centro.by/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram с работами</span>
+              <strong>@centro.by</strong>
+            </a>
+            <a class="c-line" href="https://vk.com/centro_by" target="_blank" rel="noopener noreferrer">
+              <span>ВКонтакте</span>
+              <strong>vk.com/centro_by</strong>
+            </a>
+            <div class="c-line">
+              <span>Офис в Бресте</span>
+              <strong>ул. Карьерная, 11, пав. 22</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            title="Центр Потолков на Яндекс Картах, г. Брест, ул. Карьерная, 11"
+            src="https://yandex.by/map-widget/v1/?ll=23.766780%2C52.060190&z=15&pt=23.766780%2C52.060190%2Cpm2orgm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Центр Потолков (centro.by) · Натяжные потолки в Бресте и области · Концепт редизайна 2026</span>
+      <div class="footer-links">
+        <a href="#examples">Сметы</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#systems">Технологии</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
