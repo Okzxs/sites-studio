@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remont2452 · Ремонт квартир и домов под ключ в Гомеле</title>
+  <meta name="description" content="Комплексный ремонт и отделка квартир, новостроек и домов под ключ в Гомеле от 300 BYN/м2. Гарантия 12 месяцев, фото- и видеоотчеты, расчет стоимости онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M4 13L14 5L24 13V23H4V13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11 23V16H17V23" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <strong>Remont2452</strong>
+          <span>Ремонт под ключ · Гомель</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#formats">Виды ремонта</a>
+        <a href="#works">Все работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="phone-link" href="tel:+375293460817">+375 (29) 346-08-17</a>
+        <a class="btn btn-ochre btn-sm" href="#request">Замер и смета</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#calculator">Расчет стоимости</a>
+      <a href="#formats">Виды ремонта</a>
+      <a href="#works">Этапы и виды работ</a>
+      <a href="#contacts">Адрес и контакты</a>
+      <div class="mob-drawer-foot">
+        <a href="tel:+375293460817">+375 (29) 346-08-17</a>
+        <span>г. Гомель, ул. Осипова, 7/36</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-split" id="calculator">
+      <div class="hero-navy">
+        <div class="navy-inner">
+          <span class="kicker-ochre">Гомель и район · Квартиры, новостройки, коттеджи</span>
+          <h1>Ремонт квартир и домов под ключ в Гомеле</h1>
+          <p class="hero-lead">
+            Берем на себя все этапы: от демонтажа и инженерии до чистовой отделки, доставки материалов и вывоза мусора. Присылаем регулярные фото- и видеоотчеты по объекту.
+          </p>
+
+          <div class="hero-facts">
+            <div class="fact-box">
+              <strong>от 300 BYN / м²</strong>
+              <span>прозрачная смета</span>
+            </div>
+            <div class="fact-box">
+              <strong>12 месяцев</strong>
+              <span>официальная гарантия</span>
+            </div>
+            <div class="fact-box">
+              <strong>7+ лет</strong>
+              <span>опыт мастеров</span>
+            </div>
+          </div>
+
+          <div class="blueprint-box" aria-label="Схема планировки объекта">
+            <div class="bp-head">
+              <span class="mono">ПЛАН ОБЪЕКТА // SKG-2452</span>
+              <span class="mono" id="bpAreaLabel">54 м² · 2 комнаты</span>
+            </div>
+            <svg class="bp-svg" viewBox="0 0 420 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="14" width="396" height="128" stroke="#64748B" stroke-width="1.5"/>
+              <rect id="roomLiving" x="14" y="16" width="172" height="124" fill="rgba(217,138,26,0.14)" stroke="#94A3B8" stroke-width="1"/>
+              <rect id="roomKitchen" x="186" y="16" width="114" height="72" fill="rgba(255,255,255,0.04)" stroke="#94A3B8" stroke-width="1"/>
+              <rect id="roomBath" x="300" y="16" width="106" height="72" fill="rgba(255,255,255,0.06)" stroke="#94A3B8" stroke-width="1"/>
+              <rect id="roomHall" x="186" y="88" width="220" height="52" fill="rgba(255,255,255,0.03)" stroke="#94A3B8" stroke-width="1"/>
+              <text x="28" y="40" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">ЖИЛАЯ ЗОНА</text>
+              <text x="28" y="56" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" id="bpRoomsTxt">2 комнаты</text>
+              <text x="198" y="40" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10">КУХНЯ</text>
+              <text x="312" y="40" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10">САНУЗЕЛ</text>
+              <text x="198" y="118" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">ПРИХОЖАЯ · ЭЛЕКТРИКА · ПОЛЫ</text>
+              <line x1="12" y1="6" x2="408" y2="6" stroke="#475569" stroke-width="1" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-calc-col">
+        <div class="calc-card">
+          <div class="calc-head">
+            <span class="mono-label">Онлайн-расчет ориентира</span>
+            <h2>Узнайте стоимость ремонта вашей квартиры</h2>
+          </div>
+
+          <div class="calc-group">
+            <span class="c-label">Тип ремонта</span>
+            <div class="seg-row" id="tierSwitch">
+              <button type="button" class="seg-btn" data-tier="cosmetic" data-rate="300">Косметический</button>
+              <button type="button" class="seg-btn active" data-tier="capital" data-rate="450">Капитальный</button>
+              <button type="button" class="seg-btn" data-tier="design" data-rate="650">Дизайнерский</button>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <div class="slider-top">
+              <label class="c-label" for="areaRange">Площадь помещения</label>
+              <strong class="slider-val" id="areaVal">54 м²</strong>
+            </div>
+            <input class="range-input" type="range" id="areaRange" min="18" max="140" step="2" value="54">
+            <div class="range-scale"><span>18 м²</span><span>60 м²</span><span>100 м²</span><span>140 м²</span></div>
+          </div>
+
+          <div class="calc-grid-2">
+            <div class="calc-group">
+              <span class="c-label">Формат объекта</span>
+              <div class="seg-row compact" id="roomsSwitch">
+                <button type="button" class="seg-btn" data-rooms="Студия / 1к">1к</button>
+                <button type="button" class="seg-btn active" data-rooms="2 комнаты">2к</button>
+                <button type="button" class="seg-btn" data-rooms="3 комнаты">3к</button>
+                <button type="button" class="seg-btn" data-rooms="Дом / коттедж">Дом</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="c-label">Состояние</span>
+              <div class="seg-row compact" id="fundSwitch">
+                <button type="button" class="seg-btn active" data-mult="1" data-fund="Новостройка">Новостройка</button>
+                <button type="button" class="seg-btn" data-mult="1.12" data-fund="Вторичка (с демонтажом)">Вторичка</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <span class="res-label">Ориентир по работам</span>
+              <strong class="res-price" id="calcPrice">от 24 300 BYN</strong>
+            </div>
+            <div class="res-right">
+              <span class="res-label">Ориентир срока</span>
+              <strong id="calcTerm">5-7 недель</strong>
+            </div>
+          </div>
+
+          <form class="quick-lead" id="heroLeadForm" novalidate>
+            <input type="tel" id="heroPhone" placeholder="+375 (29) 000-00-00" required>
+            <button type="submit" class="btn btn-ochre">Получить точную смету</button>
+          </form>
+          <p class="form-note" id="heroLeadMsg">Бесплатный выезд на замер в Гомеле и расчет без скрытых доплат.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formats">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono-label">01 · Пакеты и форматы</span>
+            <h2>Три уровня ремонта под ваш бюджет и задачу</h2>
+          </div>
+          <p class="sec-sub">Работаем с одно-, двух-, трехкомнатными квартирами, студиями, малосемейками, частными домами и отдельными помещениями (ванная, кухня, балкон).</p>
+        </div>
+
+        <div class="tiers-grid reveal">
+          <article class="tier-card">
+            <div class="tier-top">
+              <span class="mono-label">01 · Обновление</span>
+              <span class="tier-rate">от 300 BYN/м²</span>
+            </div>
+            <h3>Косметический ремонт</h3>
+            <p>Освежить интерьер без переноса стен и замены базовых коммуникаций.</p>
+            <ul>
+              <li>Снятие старых покрытий и подготовка стен</li>
+              <li>Поклейка обоев или покраска стен и потолков</li>
+              <li>Укладка ламината, линолеума или кварцвинила</li>
+              <li>Замена розеток, выключателей и плинтусов</li>
+            </ul>
+            <button type="button" class="btn btn-outline full" data-load-tier="cosmetic">Рассчитать в калькуляторе</button>
+          </article>
+
+          <article class="tier-card featured">
+            <div class="tier-top">
+              <span class="mono-label">02 · Под ключ</span>
+              <span class="tier-rate">от 450 BYN/м²</span>
+            </div>
+            <h3>Капитальный ремонт</h3>
+            <p>Полный цикл работ в новостройке или вторичке с заменой инженерии и выравниванием.</p>
+            <ul>
+              <li>Демонтаж, перегородки, штукатурка по маякам</li>
+              <li>Новая разводка электрики и сантехники</li>
+              <li>Укладка плитки в санузле и на кухне</li>
+              <li>Установка дверей, окон, потолков и финальная уборка</li>
+            </ul>
+            <button type="button" class="btn btn-ochre full" data-load-tier="capital">Рассчитать в калькуляторе</button>
+          </article>
+
+          <article class="tier-card">
+            <div class="tier-top">
+              <span class="mono-label">03 · Индивидуально</span>
+              <span class="tier-rate">от 650 BYN/м²</span>
+            </div>
+            <h3>Дизайнерский ремонт</h3>
+            <p>Реализация сложного дизайн-проекта с нестандартным светом, скрытыми дверями и мебелью.</p>
+            <ul>
+              <li>Точная работа по чертежам и визуализациям</li>
+              <li>Скрытые профили, теневые потолки, керамогранит</li>
+              <li>Монтаж кондиционирования и встроенной мебели</li>
+              <li>Закупка, доставка и контроль качества на каждом этапе</li>
+            </ul>
+            <button type="button" class="btn btn-outline full" data-load-tier="design">Рассчитать в калькуляторе</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-concrete" id="works">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono-label">02 · Полный спектр работ</span>
+            <h2>Закрываем объект одной командой без поиска разных бригад</h2>
+          </div>
+          <div class="stage-tabs" id="workTabs" role="tablist" aria-label="Этапы ремонта">
+            <button type="button" class="w-tab active" data-stage="rough">01 Черновые</button>
+            <button type="button" class="w-tab" data-stage="eng">02 Инженерия</button>
+            <button type="button" class="w-tab" data-stage="finish">03 Отделка</button>
+            <button type="button" class="w-tab" data-stage="supply">04 Сервис и мебель</button>
+          </div>
+        </div>
+
+        <div class="works-grid reveal" id="worksGrid"></div>
+
+        <div class="trust-row reveal">
+          <article class="trust-card">
+            <span class="trust-no">01</span>
+            <h3>Фото- и видеоотчеты</h3>
+            <p>Не нужно ездить на квартиру каждый день: регулярно скидываем отчеты по выполненным работам в Viber или Telegram.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-no">02</span>
+            <h3>Соблюдение сроков</h3>
+            <p>Прописываем поэтапный график и заранее привозим материалы, чтобы бригада не простаивала.</p>
+          </article>
+          <article class="trust-card">
+            <span class="trust-no">03</span>
+            <h3>Гарантия 12 месяцев</h3>
+            <p>Отвечаем за качество скрытых инженерных узлов и чистовой отделки в течение года после сдачи.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-navy" id="contacts">
+      <div class="wrap">
+        <div class="contacts-grid reveal" id="request">
+          <div class="contact-info">
+            <span class="kicker-ochre">03 · Контакты в Гомеле</span>
+            <h2>Обсудим ваш ремонт и договоримся о замере</h2>
+            <p class="contact-sub">Приезжаем на объект в удобное время, делаем замеры, подсказываем по материалам и готовим понятную смету.</p>
+
+            <div class="contact-rows">
+              <a class="c-row" href="tel:+375293460817">
+                <span>Телефон / Viber / Telegram</span>
+                <strong>+375 (29) 346-08-17</strong>
+              </a>
+              <a class="c-row" href="https://www.instagram.com/remont2452/" target="_blank" rel="noopener noreferrer">
+                <span>Instagram с работами</span>
+                <strong>@remont2452 ↗</strong>
+              </a>
+              <a class="c-row" href="mailto:remont2452@gmail.com">
+                <span>Почта для проектов и смет</span>
+                <strong>remont2452@gmail.com</strong>
+              </a>
+              <div class="c-row static">
+                <span>Адрес в Гомеле</span>
+                <strong>ул. Осипова, д. 7/36</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <iframe
+              title="Remont2452 на Яндекс Картах, Гомель, ул. Осипова, 7/36"
+              src="https://yandex.by/map-widget/v1/?ll=30.985500%2C52.441100&z=14&pt=30.985500%2C52.441100%2Cpm2orgm"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Remont2452 (skg.by) · Комплексный ремонт квартир и домов в Гомеле · Концепт редизайна 2026</span>
+      <div class="footer-links">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#formats">Виды ремонта</a>
+        <a href="#works">Все работы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
