@@ -30,6 +30,9 @@
   --r-full: 9999px;
 
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --spring-fast: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-spatial: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --spring-effects: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Dynamic Color Seeds (Light) */
@@ -207,14 +210,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 16px;
   display: grid;
   place-items: center;
-  transition: border-radius 220ms var(--ease), background-color 200ms var(--ease);
+  transition: border-radius 320ms var(--spring-spatial), transform 320ms var(--spring-fast), background-color 220ms var(--spring-effects);
 }
-.brand:hover .brand-badge { border-radius: var(--r-full); }
+.brand:hover .brand-badge { border-radius: var(--r-full); transform: scale(1.08) rotate(-6deg); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
 .brand-text span { font-family: var(--mono); font-size: 11px; color: var(--on-surface-var); }
 
 .nav-pill {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -223,17 +227,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--surface-low);
   border: 1px solid var(--outline-var);
 }
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--r-full);
+  background: var(--primary-container);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 380ms var(--spring-spatial), width 380ms var(--spring-spatial), height 380ms var(--spring-spatial), opacity 180ms var(--spring-effects);
+}
 .nav-pill a {
+  position: relative;
+  z-index: 1;
   padding: 8px 15px;
   border-radius: var(--r-full);
   font-size: 13.5px;
   font-weight: 600;
   color: var(--on-surface-var);
-  transition: background-color 180ms var(--ease), color 160ms var(--ease);
+  transition: color 180ms var(--spring-effects);
 }
-.nav-pill a:hover {
-  background: var(--surface-high);
-  color: var(--on-surface);
+.nav-pill a:hover,
+.nav-pill a.active {
+  color: var(--on-primary-container);
 }
 
 .header-controls {
@@ -256,16 +272,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+  transition: transform 280ms var(--spring-fast), border-color 180ms var(--spring-effects);
 }
 .seed-dot[data-seed="sage"] { background: #2D624B; }
 .seed-dot[data-seed="cobalt"] { background: #2B54A3; }
 .seed-dot[data-seed="terracotta"] { background: #99462C; }
 .seed-dot[data-seed="slate"] { background: #4B5563; }
-.seed-dot:hover { transform: scale(1.18); }
+.seed-dot:hover { transform: scale(1.24); }
+.seed-dot:active { transform: scale(0.9); }
 .seed-dot.active {
   border-color: var(--on-surface);
-  transform: scale(1.12);
+  transform: scale(1.15);
 }
 
 .icon-btn {
@@ -278,10 +295,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 160ms var(--ease), border-radius 200ms var(--ease), background-color 180ms var(--ease);
+  transition: transform 260ms var(--spring-fast), border-radius 280ms var(--spring-spatial), background-color 180ms var(--spring-effects);
 }
-.icon-btn:hover { background: var(--surface-high); }
-.icon-btn:active { transform: scale(0.93); border-radius: 12px; }
+.icon-btn svg { transition: transform 360ms var(--spring-spatial); }
+.icon-btn:hover { background: var(--surface-high); border-radius: 14px; }
+.icon-btn:hover svg { transform: rotate(22deg); }
+.icon-btn:active { transform: scale(0.91); border-radius: 12px; }
 
 .menu-trigger, .mobile-sheet { display: none; }
 
@@ -300,13 +319,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   cursor: pointer;
   white-space: nowrap;
   transition:
-    transform 160ms var(--ease),
-    border-radius 200ms var(--ease),
-    background-color 180ms var(--ease),
-    border-color 180ms var(--ease),
-    color 160ms var(--ease);
+    transform 260ms var(--spring-fast),
+    border-radius 300ms var(--spring-spatial),
+    background-color 180ms var(--spring-effects),
+    border-color 180ms var(--spring-effects),
+    color 160ms var(--spring-effects),
+    box-shadow 220ms var(--spring-effects);
 }
-.m3-btn:active { transform: scale(0.98); border-radius: 12px; }
+.m3-btn:hover { border-radius: 16px; transform: translateY(-1px); }
+.m3-btn:active { transform: scale(0.96); border-radius: 11px; }
 .m3-btn.full { width: 100%; }
 .m3-btn.btn-sm { height: 38px; padding: 0 16px; font-size: 13.5px; }
 
@@ -347,7 +368,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .text-action:active { transform: scale(0.96); }
 
 /* Hero Bento (Clean M3 Tonal Containers) */
-.hero-sec { padding: 24px 0 36px; }
+.hero-sec { padding: 18px 0 22px; }
 .hero-bento {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -490,16 +511,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   object-fit: cover;
   object-position: top center;
 }
-.preview-canvas.swapping .shot-main img,
-.preview-canvas.swapping .shot-phone img {
-  animation: airySwap 260ms var(--ease);
+.preview-canvas.swapping .shot-main img {
+  animation: md3DeskSwap 360ms var(--spring-spatial);
 }
-@keyframes airySwap {
-  from { opacity: 0.65; }
-  to { opacity: 1; }
+.preview-canvas.swapping .shot-phone img {
+  animation: md3MobSwap 420ms var(--spring-spatial);
+}
+@keyframes md3DeskSwap {
+  from { opacity: 0.45; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes md3MobSwap {
+  from { opacity: 0.4; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
 .segmented-bar {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
@@ -507,7 +535,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: var(--r-full);
   background: color-mix(in srgb, var(--surface-card) 68%, transparent);
 }
+.seg-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 14px;
+  background: var(--primary);
+  pointer-events: none;
+  transition: transform 380ms var(--spring-spatial), width 380ms var(--spring-spatial), height 380ms var(--spring-spatial);
+}
 .seg-item {
+  position: relative;
+  z-index: 1;
   border: none;
   background: transparent;
   color: var(--on-primary-container);
@@ -516,24 +555,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 9px 6px;
   border-radius: var(--r-full);
   cursor: pointer;
-  transition: background-color 180ms var(--ease), color 160ms var(--ease), border-radius 200ms var(--ease);
+  transition: color 180ms var(--spring-effects), transform 220ms var(--spring-fast);
 }
-.seg-item:hover { background: color-mix(in srgb, var(--surface-card) 55%, transparent); }
+.seg-item:active { transform: scale(0.96); }
 .seg-item.active {
-  background: var(--primary);
   color: var(--on-primary);
-  border-radius: 14px;
 }
 
 /* Sections */
-.sec { padding: clamp(48px, 6.5vw, 80px) 0; }
+.sec { padding: clamp(24px, 3.2vw, 38px) 0; }
 .sec-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px 32px;
+  margin-bottom: 20px;
 }
 .sec-kicker,
 .rate-kind {
@@ -574,22 +610,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 160ms var(--ease), border-radius 200ms var(--ease), background-color 180ms var(--ease), color 160ms var(--ease), border-color 180ms var(--ease);
+  transition: transform 260ms var(--spring-fast), border-radius 320ms var(--spring-spatial), background-color 180ms var(--spring-effects), color 160ms var(--spring-effects), border-color 180ms var(--spring-effects);
 }
-.m3-chip:hover { border-color: var(--primary); color: var(--on-surface); }
+.m3-chip:hover { border-color: var(--primary); color: var(--on-surface); border-radius: 14px; }
 .m3-chip.active {
   background: var(--primary-container);
   color: var(--on-primary-container);
   border-color: transparent;
   border-radius: 12px;
 }
-.m3-chip:active { transform: scale(0.95); }
+.m3-chip:active { transform: scale(0.94); }
 
 /* Projects 2x2 Clean M3 Cards */
 .cases-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 .case-card {
   background: var(--surface-low);
@@ -599,15 +635,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+  transition: transform 320ms var(--spring-spatial), border-color 200ms var(--spring-effects), box-shadow 260ms var(--spring-effects), border-radius 300ms var(--spring-spatial);
 }
 .case-card:hover {
   border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--primary) 10%, transparent);
 }
 .case-card[hidden] { display: none; }
-.case-card.motion-in { animation: cardPop 260ms var(--ease) both; }
+.case-card.motion-in { animation: cardPop 380ms var(--spring-spatial) both; }
 @keyframes cardPop {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(14px) scale(0.975); }
   to { opacity: 1; transform: none; }
 }
 
@@ -724,12 +762,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   overflow: hidden;
   background: var(--surface-card);
   cursor: zoom-in;
-  transition: border-color 180ms var(--ease), transform 200ms var(--ease);
+  transition: border-color 200ms var(--spring-effects), transform 340ms var(--spring-spatial), box-shadow 260ms var(--spring-effects), border-radius 320ms var(--spring-spatial);
 }
 .wb-zoom:hover {
   border-color: var(--primary);
-  transform: translateY(-2px);
+  border-radius: 18px;
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 18px 36px rgba(17, 20, 18, 0.14);
 }
+.wb-zoom:active { transform: scale(0.98); }
 .wb-zoom img {
   width: 100%;
   height: auto;
@@ -747,7 +788,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .wb-item figcaption span { font-family: var(--mono); font-size: 11.5px; color: var(--on-surface-var); }
 
 .extra-grid {
-  margin-top: 18px;
+  margin-top: 14px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
@@ -756,13 +797,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--surface-low);
   border: 1px solid var(--outline-var);
   border-radius: var(--r-lg);
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 180ms var(--ease);
+  transition: transform 320ms var(--spring-spatial), border-color 200ms var(--spring-effects), box-shadow 260ms var(--spring-effects);
 }
-.extra-card:hover { border-color: var(--primary); }
+.extra-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 9%, transparent);
+}
 .extra-card h3 { font-size: 18px; font-weight: 600; }
 .extra-price {
   font-family: var(--mono);
@@ -787,6 +832,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: grid;
   place-items: center;
   padding: 24px;
+  animation: lbFade 200ms var(--spring-effects) both;
 }
 .wb-lightbox[hidden] { display: none; }
 .wb-lb-inner {
@@ -797,7 +843,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  animation: lbPop 360ms var(--spring-spatial) both;
 }
+@keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lbPop { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: none; } }
 .wb-lb-inner img {
   width: 100%;
   max-height: 78vh;
@@ -833,13 +882,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--surface-low);
   border: 1px solid var(--outline-var);
   border-radius: var(--r-lg);
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: border-color 200ms var(--ease);
+  transition: transform 320ms var(--spring-spatial), border-color 200ms var(--spring-effects), box-shadow 260ms var(--spring-effects);
 }
-.rate-card:hover { border-color: var(--primary); }
+.rate-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--primary) 10%, transparent);
+}
 .rate-card.featured {
   background: var(--primary-container);
   color: var(--on-primary-container);
@@ -912,20 +965,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: var(--surface-low);
   border: 1px solid var(--outline-var);
   border-radius: var(--r-lg);
-  padding: 24px;
+  padding: 22px;
+  transition: transform 320ms var(--spring-spatial), border-color 200ms var(--spring-effects);
+}
+.step-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
 }
 .step-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   background: var(--primary-container);
   color: var(--on-primary-container);
   font-family: var(--mono);
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
+  transition: border-radius 340ms var(--spring-spatial), transform 340ms var(--spring-fast), background-color 200ms var(--spring-effects), color 200ms var(--spring-effects);
+}
+.step-card:hover .step-badge {
+  border-radius: var(--r-full);
+  transform: scale(1.1) rotate(-6deg);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 .step-card h3 { margin-top: 14px; font-size: 17px; font-weight: 600; }
 .step-card p { margin-top: 8px; font-size: 14px; color: var(--on-surface-var); }
@@ -1038,31 +1103,56 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   bottom: 24px;
   transform: translateX(-50%);
   padding: 12px 20px;
-  border-radius: var(--r-sm);
+  border-radius: 14px;
   background: var(--on-surface);
   color: var(--surface);
   font-size: 13.5px;
   font-weight: 500;
   z-index: 120;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-  animation: snackIn 220ms var(--ease) both;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  animation: snackIn 360ms var(--spring-fast) both;
 }
 @keyframes snackIn {
-  from { opacity: 0; transform: translate(-50%, 10px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 
-/* Calm reveal without bounce */
+/* MD3E Expressive Staggered Scroll Reveals (JS-gated with failsafe) */
 .reveal { opacity: 1; transform: none; }
+html.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 420ms var(--spring-effects), transform 520ms var(--spring-spatial);
+}
+html.js-motion .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+html.js-motion .stagger-item {
+  opacity: 0;
+  transform: translateY(16px) scale(0.975);
+  transition: opacity 380ms var(--spring-effects), transform 480ms var(--spring-spatial);
+  transition-delay: var(--stagger-d, 0ms);
+}
+html.js-motion .in .stagger-item {
+  opacity: 1;
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .reveal, html.js-motion .reveal, html.js-motion .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
 
 @media (max-width: 1080px) {
   .hero-bento, .contact-surface { grid-template-columns: 1fr; }
+  .sec-head { grid-template-columns: 1fr; }
   .rates-grid, .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .extra-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

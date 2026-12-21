@@ -34,6 +34,62 @@
 
   const root = document.documentElement;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReduced) root.classList.add("js-motion");
+
+  /* MD3E Sliding Pill Indicators (Nav + Segmented Control) */
+  function attachSlidingPill(container, itemSelector, indicatorClass) {
+    if (!container) return { moveTo: () => {} };
+    const ind = document.createElement("span");
+    ind.className = indicatorClass;
+    ind.setAttribute("aria-hidden", "true");
+    container.prepend(ind);
+    function moveTo(el) {
+      if (!el) return;
+      const cr = container.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (er.width === 0) return;
+      ind.style.width = `${er.width}px`;
+      ind.style.height = `${er.height}px`;
+      ind.style.transform = `translate(${er.left - cr.left}px, ${er.top - cr.top}px)`;
+      ind.style.opacity = "1";
+    }
+    const syncActive = () => {
+      const active = container.querySelector(`${itemSelector}.active`) || container.querySelector(itemSelector);
+      moveTo(active);
+    };
+    window.addEventListener("resize", syncActive, { passive: true });
+    requestAnimationFrame(syncActive);
+    setTimeout(syncActive, 180);
+    return { moveTo, syncActive };
+  }
+
+  const navPill = document.querySelector(".nav-pill");
+  const navLinks = Array.from(document.querySelectorAll(".nav-pill a"));
+  const navSlider = attachSlidingPill(navPill, "a", "nav-indicator");
+  navLinks.forEach((a) => {
+    a.addEventListener("mouseenter", () => navSlider.moveTo(a));
+    a.addEventListener("click", () => {
+      navLinks.forEach((l) => l.classList.toggle("active", l === a));
+      navSlider.moveTo(a);
+    });
+  });
+  navPill?.addEventListener("mouseleave", () => navSlider.syncActive());
+
+  const spySections = navLinks
+    .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
+    .filter((x) => x.el);
+  if ("IntersectionObserver" in window && spySections.length) {
+    const spyIO = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (!visible.length) return;
+      const hit = spySections.find((s) => s.el === visible[0].target);
+      if (hit) {
+        navLinks.forEach((l) => l.classList.toggle("active", l === hit.link));
+        navSlider.moveTo(hit.link);
+      }
+    }, { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] });
+    spySections.forEach((s) => spyIO.observe(s.el));
+  }
 
   /* Restore saved M3 seed & scheme */
   try {
@@ -107,6 +163,9 @@
   const stageMobImg = document.getElementById("stageMobImg");
   const previewCanvas = document.getElementById("previewCanvas");
 
+  const stageSwitcher = document.getElementById("stageSwitcher");
+  const segSlider = attachSlidingPill(stageSwitcher, ".seg-item", "seg-indicator");
+
   document.querySelectorAll("#stageSwitcher .seg-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = STAGE[btn.dataset.proj];
@@ -116,6 +175,7 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
       });
+      segSlider.moveTo(btn);
       if (stageKind) stageKind.textContent = p.kind;
       if (stageTitle) stageTitle.textContent = p.title;
       if (stageHref) stageHref.href = p.href;
@@ -197,6 +257,11 @@
       document.execCommand("copy");
       ta.remove();
     }
+    if (copyBriefBtn) {
+      const prev = copyBriefBtn.textContent;
+      copyBriefBtn.textContent = "Скопировано ✓";
+      setTimeout(() => { copyBriefBtn.textContent = prev; }, 1600);
+    }
     if (snackbar) {
       snackbar.hidden = false;
       clearTimeout(snackTimer);
@@ -228,7 +293,15 @@
   wbLb?.addEventListener("click", (e) => { if (e.target === wbLb) closeWbLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWbLb(); });
 
-  /* Failsafe Scroll Reveal */
+  /* MD3E Staggered Scroll Reveal (with failsafe) */
+  const staggerSelectors = ".case-card, .wb-item, .extra-card, .rate-card, .step-card";
+  document.querySelectorAll(".reveal").forEach((sec) => {
+    sec.querySelectorAll(staggerSelectors).forEach((item, idx) => {
+      item.classList.add("stagger-item");
+      item.style.setProperty("--stagger-d", `${Math.min(idx * 55, 220)}ms`);
+    });
+  });
+
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !prefersReduced) {
     const io = new IntersectionObserver((entries) => {
@@ -238,14 +311,14 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06, rootMargin: "0px 0px -30px 0px" });
     reveals.forEach((el) => io.observe(el));
     requestAnimationFrame(() => {
       reveals.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add("in");
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.98) el.classList.add("in");
       });
     });
-    setTimeout(() => reveals.forEach((el) => el.classList.add("in")), 2100);
+    setTimeout(() => reveals.forEach((el) => el.classList.add("in")), 1200);
   } else {
     reveals.forEach((el) => el.classList.add("in"));
   }
