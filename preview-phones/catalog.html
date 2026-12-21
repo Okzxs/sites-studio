@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог смартфонов - Резерв</title>
+  <meta name="description" content="Полный каталог новых и проверенных б/у смартфонов в наличии: OnePlus, Nothing, Xiaomi, POCO, Google Pixel, Samsung и Apple с паспортом диагностики.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Резерв, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Резерв</span>
+          <span class="brand-city">Гомель и доставка по РБ</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" class="is-current" aria-current="page">Каталог</a>
+        <a href="trade-in.html">Trade-in</a>
+        <a href="delivery.html">Проверка и доставка</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="phone-link mono" href="tel:+375290001122">+375 (29) 000-11-22</a>
+        <button type="button" class="btn btn-cart" id="openCartBtn" aria-label="Открыть корзину">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"></path>
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+            <path d="M6 6L5 3H2"></path>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-count mono" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html" class="is-current">Каталог</a>
+      <a href="trade-in.html">Trade-in</a>
+      <a href="delivery.html">Проверка и доставка</a>
+      <a class="mono" href="tel:+375290001122">+375 (29) 000-11-22</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Каталог</span>
+        </nav>
+        <div class="page-head-row">
+          <div>
+            <h1>Каталог смартфонов в наличии</h1>
+            <p>Отберите модели по бренду, состоянию и объему памяти. Нажмите на название или фото, чтобы открыть полный лист диагностики.</p>
+          </div>
+          <div class="controls-right">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.5" y2="16.5"></line>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Модель или процессор" aria-label="Поиск модели">
+            </div>
+            <select class="sort-select" id="sortSelect" aria-label="Сортировка">
+              <option value="popular">По популярности</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="battery-desc">По остатку АКБ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-group" id="brandFilters" role="tablist" aria-label="Фильтр по бренду">
+            <button type="button" class="filter-btn is-active" data-brand="all" role="tab" aria-selected="true">Все бренды</button>
+            <button type="button" class="filter-btn" data-brand="OnePlus" role="tab" aria-selected="false">OnePlus</button>
+            <button type="button" class="filter-btn" data-brand="Nothing" role="tab" aria-selected="false">Nothing</button>
+            <button type="button" class="filter-btn" data-brand="Xiaomi" role="tab" aria-selected="false">Xiaomi и POCO</button>
+            <button type="button" class="filter-btn" data-brand="Google" role="tab" aria-selected="false">Google</button>
+            <button type="button" class="filter-btn" data-brand="Samsung" role="tab" aria-selected="false">Samsung</button>
+            <button type="button" class="filter-btn" data-brand="Apple" role="tab" aria-selected="false">Apple</button>
+          </div>
+          <div class="filter-group" id="condFilters" role="tablist" aria-label="Фильтр по состоянию">
+            <button type="button" class="filter-btn is-active" data-cond="all" role="tab" aria-selected="true">Все</button>
+            <button type="button" class="filter-btn" data-cond="new" role="tab" aria-selected="false">Новые</button>
+            <button type="button" class="filter-btn" data-cond="used" role="tab" aria-selected="false">Б/у</button>
+          </div>
+          <div class="filter-group" id="memFilters" role="tablist" aria-label="Фильтр по памяти">
+            <button type="button" class="filter-btn is-active" data-mem="all" role="tab" aria-selected="true">Любая память</button>
+            <button type="button" class="filter-btn mono" data-mem="128" role="tab" aria-selected="false">128 ГБ</button>
+            <button type="button" class="filter-btn mono" data-mem="256" role="tab" aria-selected="false">256 ГБ</button>
+            <button type="button" class="filter-btn mono" data-mem="512" role="tab" aria-selected="false">512 ГБ</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Показано моделей: 9 из 9</span>
+          <button type="button" class="reset-link" id="resetFiltersBtn">Сбросить фильтры</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          По выбранным фильтрам моделей нет. Попробуйте сбросить фильтры или выбрать другой объем памяти.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <h2>Не нашли нужную модель?</h2>
+            <p>Привезем конкретную глобальную версию OnePlus, Pixel, Nothing или Xiaomi под заказ за 4-7 дней. Проверим на складе до выдачи и зафиксируем цену заранее.</p>
+            <a class="btn btn-secondary" href="delivery.html#contacts">Оставить запрос на поиск</a>
+          </div>
+          <div class="delivery-card">
+            <h2>Сдайте старый телефон в зачет</h2>
+            <p>Заранее проверьте сумму выкупа в калькуляторе Trade-in. Скидка сразу подтянется в корзину на всех страницах сайта.</p>
+            <a class="btn btn-primary" href="trade-in.html">Перейти к калькулятору</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Резерв</span>
+              <span class="brand-city">Магазин смартфонов и Trade-in</span>
+            </span>
+          </a>
+          <p class="footer-desc">Проверенные б/у и новые смартфоны в Гомеле с доставкой по всей Беларуси. Демонстрационный многостраничный магазин.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог смартфонов</a></li>
+            <li><a href="trade-in.html">Калькулятор Trade-in</a></li>
+            <li><a href="delivery.html">Проверка, гарантия и доставка</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Популярные бренды</h4>
+          <ul>
+            <li><a href="catalog.html?brand=OnePlus">OnePlus</a></li>
+            <li><a href="catalog.html?brand=Nothing">Nothing Phone</a></li>
+            <li><a href="catalog.html?brand=Xiaomi">Xiaomi и POCO</a></li>
+            <li><a href="catalog.html?brand=Google">Google Pixel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Точка в Гомеле</h4>
+          <ul>
+            <li>пр-т Речицкий, 61</li>
+            <li>Ежедневно 10:00 - 20:00</li>
+            <li><a class="mono" href="tel:+375290001122">+375 (29) 000-11-22</a></li>
+            <li class="mono">@rezerv_by_demo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Демо-проект «Резерв». УНП и цены приведены как пример структуры магазина.</span>
+        <a href="../index.html">Вернуться в портфолио разработчика</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина заказа" hidden>
+    <div class="drawer-head">
+      <h3>Корзина</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Закрыть корзину">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="drawer-summary">
+        <div>
+          <span>Товары</span>
+          <span class="mono" id="cartSubtotal">0 BYN</span>
+        </div>
+        <div id="cartTradeinRow" hidden>
+          <span id="cartTradeinLabel">Зачет Trade-in</span>
+          <span class="mono is-ok" id="cartTradeinDiscount">-0 BYN</span>
+        </div>
+        <div class="drawer-total">
+          <span>К оплате</span>
+          <span class="mono" id="cartTotal">0 BYN</span>
+        </div>
+      </div>
+
+      <form class="quick-form" id="cartOrderForm">
+        <input type="text" id="orderContact" required placeholder="Телефон или @telegram для связи" aria-label="Контакт для заказа">
+        <button type="submit" class="btn btn-primary btn-full">Отправить заказ в Telegram</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

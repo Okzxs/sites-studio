@@ -56,7 +56,7 @@
     </div>
 
     <div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
-      <a href="#projects">Сайты (4 демо)</a>
+      <a href="#projects">Сайты (5 демо)</a>
       <a href="#extra">Карточки WB/Ozon и боты</a>
       <a href="#formats">Форматы и цены</a>
       <a href="#process">Этапы работы</a>
@@ -81,7 +81,7 @@
             </p>
 
             <div class="hero-actions">
-              <a class="m3-btn m3-btn-filled" href="#projects">Смотреть 4 проекта</a>
+              <a class="m3-btn m3-btn-filled" href="#projects">Смотреть 5 проектов</a>
               <a class="m3-btn m3-btn-tonal" href="#contact">Рассчитать задачу</a>
             </div>
 
@@ -95,25 +95,26 @@
           <div class="preview-surface">
             <div class="preview-head">
               <div>
-                <span class="mono-kicker" id="stageKind">Интернет-магазин</span>
-                <strong id="stageTitle">ЗЕРНО · Свежая обжарка</strong>
+                <span class="mono-kicker" id="stageKind">Интернет-магазин · 5 стр.</span>
+                <strong id="stageTitle">Резерв · Смартфоны и Trade-in</strong>
               </div>
-              <a class="open-chip" id="stageHref" href="./shop-demo/">Открыть</a>
+              <a class="open-chip" id="stageHref" href="./preview-phones/">Открыть</a>
             </div>
 
             <div class="preview-canvas" id="previewCanvas">
-              <a class="shot-main" id="stageDeskLink" href="./shop-demo/">
-                <img id="stageDeskImg" src="./assets/previews/shop-demo-desktop.jpg" alt="Превью проекта на компьютере">
+              <a class="shot-main" id="stageDeskLink" href="./preview-phones/">
+                <img id="stageDeskImg" src="./assets/previews/phones-demo-desktop.jpg" alt="Превью проекта на компьютере">
               </a>
               <div class="shot-phone" aria-hidden="true">
-                <img id="stageMobImg" src="./assets/previews/shop-demo-mobile.jpg" alt="">
+                <img id="stageMobImg" src="./assets/previews/phones-demo-mobile.jpg" alt="">
               </div>
             </div>
 
             <div class="segmented-bar" id="stageSwitcher" role="tablist" aria-label="Выбор превью">
-              <button type="button" class="seg-item active" data-proj="shop" role="tab" aria-selected="true">Магазин</button>
+              <button type="button" class="seg-item active" data-proj="phones" role="tab" aria-selected="true">Резерв</button>
+              <button type="button" class="seg-item" data-proj="shop" role="tab" aria-selected="false">Кофе</button>
               <button type="button" class="seg-item" data-proj="mebel" role="tab" aria-selected="false">Мебель</button>
-              <button type="button" class="seg-item" data-proj="detailing" role="tab" aria-selected="false">Детейлинг</button>
+              <button type="button" class="seg-item" data-proj="detailing" role="tab" aria-selected="false">Авто</button>
               <button type="button" class="seg-item" data-proj="beauty" role="tab" aria-selected="false">Бьюти</button>
             </div>
           </div>
@@ -126,17 +127,35 @@
         <div class="sec-head reveal">
           <div>
             <span class="sec-kicker">Портфолио</span>
-            <h2>Четыре живых проекта в разных стилях</h2>
+            <h2>Пять живых проектов в разных стилях</h2>
           </div>
           <div class="chip-row" id="filterRow" role="tablist" aria-label="Фильтр проектов">
-            <button type="button" class="m3-chip active" data-filter="all">Все (4)</button>
-            <button type="button" class="m3-chip" data-filter="shop">Магазин</button>
-            <button type="button" class="m3-chip" data-filter="multipage">Многостраничник</button>
+            <button type="button" class="m3-chip active" data-filter="all">Все (5)</button>
+            <button type="button" class="m3-chip" data-filter="shop">Магазины</button>
+            <button type="button" class="m3-chip" data-filter="multipage">Многостраничники</button>
             <button type="button" class="m3-chip" data-filter="landing">Лендинги</button>
           </div>
         </div>
 
         <div class="cases-grid reveal" id="casesGrid">
+          <article class="case-card case-featured" data-type="shop multipage">
+            <a class="case-shot" href="./preview-phones/">
+              <img src="./assets/previews/phones-demo-desktop.jpg" alt="Интернет-магазин смартфонов Резерв" loading="lazy">
+              <span class="shot-tag">Магазин · 5 страниц</span>
+            </a>
+            <div class="case-body">
+              <div class="case-top">
+                <span>Интернет-магазин + Trade-in</span>
+                <span>5 страниц · localStorage</span>
+              </div>
+              <h3>Резерв, магазин проверенных смартфонов</h3>
+              <p>Полноценный многостраничный магазин под ключ: главная, каталог из 9 моделей с фильтрами по бренду, состоянию и памяти, динамическая карточка товара с паспортом диагностики, калькулятор Trade-in, раздел гарантии и сквозная корзина между страницами.</p>
+              <div class="case-foot">
+                <a class="m3-btn m3-btn-filled btn-sm" href="./preview-phones/">Открыть демо</a>
+                <button type="button" class="text-action" data-pick-format="Интернет-магазин">Хочу такой формат</button>
+              </div>
+            </div>
+          </article>
           <article class="case-card" data-type="shop">
             <a class="case-shot" href="./shop-demo/">
               <img src="./assets/previews/shop-demo-desktop.jpg" alt="Интернет-магазин ЗЕРНО" loading="lazy">
@@ -490,7 +509,7 @@
   <div class="wb-lightbox" id="wbLightbox" hidden aria-hidden="true">
     <div class="wb-lb-inner" role="dialog" aria-modal="true" aria-label="Просмотр карточки">
       <button type="button" class="wb-lb-close" id="wbLbClose" aria-label="Закрыть">Закрыть</button>
-      <img id="wbLbImg" src="" alt="">
+      <img id="wbLbImg" src="./assets/wb/wb-headphones.jpg" alt="">
       <p id="wbLbCap"></p>
     </div>
   </div>

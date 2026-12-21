@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор Trade-in и выкуп - Резерв</title>
+  <meta name="description" content="Рассчитайте ориентировочную стоимость выкупа вашего смартфона в Trade-in за 1 минуту и примените скидку прямо в корзине.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Резерв, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Резерв</span>
+          <span class="brand-city">Гомель и доставка по РБ</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="trade-in.html" class="is-current" aria-current="page">Trade-in</a>
+        <a href="delivery.html">Проверка и доставка</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="phone-link mono" href="tel:+375290001122">+375 (29) 000-11-22</a>
+        <button type="button" class="btn btn-cart" id="openCartBtn" aria-label="Открыть корзину">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"></path>
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+            <path d="M6 6L5 3H2"></path>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-count mono" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="trade-in.html" class="is-current">Trade-in</a>
+      <a href="delivery.html">Проверка и доставка</a>
+      <a class="mono" href="tel:+375290001122">+375 (29) 000-11-22</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Оценка Trade-in</span>
+        </nav>
+        <h1>Калькулятор Trade-in и выкупа</h1>
+        <p>Укажите модель и состояние вашего смартфона, чтобы увидеть ориентир зачета и итоговую доплату. Зачет сохраняется в корзине на всех страницах магазина.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="tradein-grid">
+          <div class="tradein-form">
+            <div class="field">
+              <label for="tiOldModel">Ваш текущий смартфон</label>
+              <select id="tiOldModel">
+                <option value="490" data-name="Samsung Galaxy A26 5G">Samsung Galaxy A26 5G</option>
+                <option value="740" data-name="Samsung Galaxy S23">Samsung Galaxy S23</option>
+                <option value="860" data-name="iPhone 13">iPhone 13</option>
+                <option value="610" data-name="iPhone 12">iPhone 12</option>
+                <option value="430" data-name="POCO F5">POCO F5</option>
+                <option value="470" data-name="Xiaomi 12T Pro">Xiaomi 12T Pro</option>
+                <option value="320" data-name="Redmi Note 13 Pro">Redmi Note 13 Pro</option>
+                <option value="220" data-name="Другая модель Android / iPhone">Другая модель (средний класс)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <span class="field-label">Память вашего телефона</span>
+                <div class="seg-group" id="tiStorage">
+                  <button type="button" class="seg-btn" data-mod="-50">128 ГБ</button>
+                  <button type="button" class="seg-btn is-active" data-mod="0">256 ГБ</button>
+                  <button type="button" class="seg-btn" data-mod="70">512 ГБ</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">Комплектация</span>
+                <div class="seg-group" id="tiBox">
+                  <button type="button" class="seg-btn is-active" data-mod="30">Коробка и чек</button>
+                  <button type="button" class="seg-btn" data-mod="0">Только телефон</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Внешнее состояние и экран</span>
+              <div class="seg-group seg-three" id="tiCondition">
+                <button type="button" class="seg-btn is-active" data-mult="1">Идеал, без сколов</button>
+                <button type="button" class="seg-btn" data-mult="0.86">Мелкие царапины</button>
+                <button type="button" class="seg-btn" data-mult="0.62">Трещина или выгорание</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tiTargetModel">На какой смартфон из каталога меняем</label>
+              <select id="tiTargetModel"></select>
+            </div>
+
+            <div class="field">
+              <label class="checkbox-row">
+                <input type="checkbox" id="tiExtraDevice">
+                <span>Добавить второй запасной телефон в зачет (+90 BYN ориентировочно)</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="tradein-receipt" aria-live="polite">
+            <div class="receipt-top">
+              <span class="receipt-title">Расчет обмена</span>
+              <span class="receipt-tag mono" id="receiptCode">TI-2026</span>
+            </div>
+
+            <dl class="receipt-rows">
+              <div>
+                <dt>Цена выбранного</dt>
+                <dd class="mono" id="rcTargetPrice">0 BYN</dd>
+              </div>
+              <div>
+                <dt id="rcOldLabel">Зачет вашего устройства</dt>
+                <dd class="mono is-ok" id="rcOldValue">-0 BYN</dd>
+              </div>
+              <div class="receipt-total">
+                <dt>Итоговая доплата</dt>
+                <dd class="mono" id="rcDiff">0 BYN</dd>
+              </div>
+            </dl>
+
+            <p class="receipt-note">Точную сумму подтверждаем после 15-минутной проверки на точке в Гомеле или по короткому видео в Telegram.</p>
+
+            <form class="quick-form" id="tradeinSubmitForm">
+              <input type="text" id="tiContact" required placeholder="Ваш телефон или @telegram" aria-label="Ваш телефон или Telegram">
+              <button type="submit" class="btn btn-primary btn-full">Зафиксировать оценку и бронь</button>
+            </form>
+            <button type="button" class="btn btn-secondary btn-full" id="applyToCartBtn">Применить зачет в корзине</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Как проходит обмен за 15 минут</h2>
+            <p class="section-sub">Без сдачи аппарата на диагностику на несколько дней. Проверяем все сразу при вас.</p>
+          </div>
+        </div>
+
+        <div class="specs-strip specs-strip-3">
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">01</div>
+            <h3>Предварительный расчет</h3>
+            <p>Выбираете модель в калькуляторе и оставляете контакт. Бронируем нужный смартфон на 24 часа, чтобы его не забрали до встречи.</p>
+          </article>
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">02</div>
+            <h3>Осмотр при вас за 15 минут</h3>
+            <p>Проверяем экран, камеры, связь, зарядку и отсутствие привязок к аккаунтам. Называем итоговую сумму доплаты без скрытых вычетов.</p>
+          </article>
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">03</div>
+            <h3>Перенос данных и талон</h3>
+            <p>Бесплатно переносим контакты, мессенджеры и фото на новый телефон, сбрасываем старый до заводских и выдаем гарантийный талон.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <h3>Что повышает оценку</h3>
+            <ul class="check-list">
+              <li>Оригинальный дисплей без выгораний, пятен и глубоких царапин</li>
+              <li>Заводская сборка без вскрытий и неоригинальных деталей</li>
+              <li>Коробка с совпадающим IMEI, чек или оригинальная быстрая зарядка</li>
+              <li>Остаток аккумулятора от 88% и выше</li>
+            </ul>
+          </div>
+          <div class="delivery-card">
+            <h3>Что снижает или мешает выкупу</h3>
+            <ul class="check-list">
+              <li>Выгорания шрифтов и клавиатуры на AMOLED-матрице</li>
+              <li>Неотвязанные аккаунты Google, Mi, Samsung или Apple ID</li>
+              <li>Операторские блокировки и невыплаченный лизинг</li>
+              <li>Следы влаги внутри корпуса или неработающие датчики</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Частые вопросы по Trade-in</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Можно ли сдать сразу два старых телефона в счет одного?</summary>
+            <p>Да, принимаем до двух рабочих устройств в зачет одной покупки. Отметьте галочку в калькуляторе, а точную сумму за второй аппарат назовем по фото в Telegram.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Работает ли Trade-in для других городов Беларуси?</summary>
+            <p>Да. Для Минска, Бреста, Могилева и других городов делаем предварительную оценку по видео в Telegram, после чего согласовываем встречу или обмен через доставку.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли заранее сбрасывать мой смартфон перед визитом?</summary>
+            <p>Не обязательно. Удобнее сначала проверить телефон и перенести ваши данные на новый прямо на точке, а уже потом выйти из аккаунтов и сделать сброс при вас.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли просто продать телефон без покупки нового?</summary>
+            <p>Да, мы выкупаем живые модели OnePlus, Samsung, Xiaomi, Pixel и iPhone. Сумма прямого выкупа обычно на 5-8% ниже, чем при обмене по Trade-in.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Резерв</span>
+              <span class="brand-city">Магазин смартфонов и Trade-in</span>
+            </span>
+          </a>
+          <p class="footer-desc">Проверенные б/у и новые смартфоны в Гомеле с доставкой по всей Беларуси. Демонстрационный многостраничный магазин.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог смартфонов</a></li>
+            <li><a href="trade-in.html">Калькулятор Trade-in</a></li>
+            <li><a href="delivery.html">Проверка, гарантия и доставка</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Популярные бренды</h4>
+          <ul>
+            <li><a href="catalog.html?brand=OnePlus">OnePlus</a></li>
+            <li><a href="catalog.html?brand=Nothing">Nothing Phone</a></li>
+            <li><a href="catalog.html?brand=Xiaomi">Xiaomi и POCO</a></li>
+            <li><a href="catalog.html?brand=Google">Google Pixel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Точка в Гомеле</h4>
+          <ul>
+            <li>пр-т Речицкий, 61</li>
+            <li>Ежедневно 10:00 - 20:00</li>
+            <li><a class="mono" href="tel:+375290001122">+375 (29) 000-11-22</a></li>
+            <li class="mono">@rezerv_by_demo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Демо-проект «Резерв». УНП и цены приведены как пример структуры магазина.</span>
+        <a href="../index.html">Вернуться в портфолио разработчика</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина заказа" hidden>
+    <div class="drawer-head">
+      <h3>Корзина</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Закрыть корзину">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="drawer-summary">
+        <div>
+          <span>Товары</span>
+          <span class="mono" id="cartSubtotal">0 BYN</span>
+        </div>
+        <div id="cartTradeinRow" hidden>
+          <span id="cartTradeinLabel">Зачет Trade-in</span>
+          <span class="mono is-ok" id="cartTradeinDiscount">-0 BYN</span>
+        </div>
+        <div class="drawer-total">
+          <span>К оплате</span>
+          <span class="mono" id="cartTotal">0 BYN</span>
+        </div>
+      </div>
+
+      <form class="quick-form" id="cartOrderForm">
+        <input type="text" id="orderContact" required placeholder="Телефон или @telegram для связи" aria-label="Контакт для заказа">
+        <button type="submit" class="btn btn-primary btn-full">Отправить заказ в Telegram</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

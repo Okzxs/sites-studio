@@ -637,6 +637,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transform: translateY(-4px);
   box-shadow: 0 14px 30px color-mix(in srgb, var(--primary) 10%, transparent);
 }
+.case-card.case-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 22px;
+  align-items: center;
+}
+.case-card.case-featured .case-body {
+  padding: 10px 12px 10px 4px;
+}
 .case-card[hidden] { display: none; }
 .case-card.motion-in { animation: cardPop 380ms var(--spring-spatial) both; }
 @keyframes cardPop {
@@ -1187,5 +1197,7 @@ html.js-motion .in .stagger-item {
   .shot-phone { display: none; }
   .segmented-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; border-radius: 18px; }
   .segmented-bar .seg-item { width: auto !important; margin-left: 0 !important; }
+  .segmented-bar .seg-item:first-child { grid-column: 1 / -1; }
+  .case-card.case-featured { grid-template-columns: 1fr; gap: 14px; }
   .cases-grid, .rates-grid, .steps-row, .wb-grid, .extra-grid { grid-template-columns: 1fr; }
 }

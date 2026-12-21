@@ -2,6 +2,13 @@
   "use strict";
 
   const STAGE = {
+    phones: {
+      kind: "Интернет-магазин · 5 стр.",
+      title: "Резерв · Смартфоны и Trade-in",
+      href: "./preview-phones/",
+      desk: "./assets/previews/phones-demo-desktop.jpg",
+      mob: "./assets/previews/phones-demo-mobile.jpg"
+    },
     shop: {
       kind: "Интернет-магазин",
       title: "ЗЕРНО · Свежая обжарка",
@@ -358,7 +365,8 @@
       const val = chip.dataset.filter;
       let idx = 0;
       caseCards.forEach((card) => {
-        const hide = val !== "all" && card.dataset.type !== val;
+        const types = (card.dataset.type || "").split(/\s+/);
+        const hide = val !== "all" && !types.includes(val);
         card.hidden = hide;
         if (!hide && !prefersReduced) {
           card.classList.remove("motion-in");
@@ -417,7 +425,7 @@
     }
     if (copyBriefBtn) {
       const prev = copyBriefBtn.textContent;
-      copyBriefBtn.textContent = "Скопировано ✓";
+      copyBriefBtn.textContent = "Скопировано";
       setTimeout(() => { copyBriefBtn.textContent = prev; }, 1600);
     }
     if (snackbar) {

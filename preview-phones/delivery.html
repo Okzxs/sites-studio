@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проверка, гарантия и доставка - Резерв</title>
+  <meta name="description" content="Как мы проверяем б/у смартфоны по 50 пунктам, условия гарантии 60 дней и 12 месяцев, доставка по Беларуси и самовывоз в Гомеле.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Резерв, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Резерв</span>
+          <span class="brand-city">Гомель и доставка по РБ</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="trade-in.html">Trade-in</a>
+        <a href="delivery.html" class="is-current" aria-current="page">Проверка и доставка</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="phone-link mono" href="tel:+375290001122">+375 (29) 000-11-22</a>
+        <button type="button" class="btn btn-cart" id="openCartBtn" aria-label="Открыть корзину">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6h15l-1.5 9h-12z"></path>
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+            <path d="M6 6L5 3H2"></path>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-count mono" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="trade-in.html">Trade-in</a>
+      <a href="delivery.html" class="is-current">Проверка и доставка</a>
+      <a class="mono" href="tel:+375290001122">+375 (29) 000-11-22</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+          <a href="index.html">Главная</a>
+          <span>/</span>
+          <span>Проверка, гарантия и доставка</span>
+        </nav>
+        <h1>Как мы проверяем смартфоны и доставляем по Беларуси</h1>
+        <p>Каждый б/у телефон проходит стендовую диагностику и получает собственный паспорт. На все аппараты выдается письменный гарантийный талон.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="specs-strip">
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">01</div>
+            <h3>Дисплей и корпус</h3>
+            <ul class="check-list">
+              <li>Тест заливки белого, серого и RGB на выгорания</li>
+              <li>Проверка мультитача и сканера отпечатка</li>
+              <li>Осмотр рамы, стекла камер и винтов на вскрытие</li>
+            </ul>
+          </article>
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">02</div>
+            <h3>Питание и контроллер</h3>
+            <ul class="check-list">
+              <li>Снятие числа циклов и остаточной емкости АКБ</li>
+              <li>Тест быстрой зарядки и нагрева под нагрузкой</li>
+              <li>Проверка порта USB-C / Lightning на люфт</li>
+            </ul>
+          </article>
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">03</div>
+            <h3>Камеры и акустика</h3>
+            <ul class="check-list">
+              <li>Автофокус, стабилизация OIS и пыль под линзами</li>
+              <li>Стереодинамики, разговорный микрофон и шумодав</li>
+              <li>Вибромотор, датчик приближения и гироскоп</li>
+            </ul>
+          </article>
+          <article class="spec-col">
+            <div class="spec-icon mono" aria-hidden="true">04</div>
+            <h3>Сеть и юридическая чистота</h3>
+            <ul class="check-list">
+              <li>Тест 4G/5G на белорусских частотах и eSIM</li>
+              <li>Проверка IMEI, региона прошивки и OEM Unlock</li>
+              <li>Полная отвязка Google, Mi, Samsung и Apple ID</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Условия гарантии</h2>
+            <p class="section-sub">Без навязанных доплат за расширенную страховку. Если выявился скрытый дефект, ремонтируем за наш счет или меняем на аналогичный.</p>
+          </div>
+        </div>
+
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <h3>Проверенные б/у смартфоны</h3>
+            <p>Гарантия магазина 60 календарных дней с даты покупки. Покрывает плату, модем, камеры, динамики, микрофоны и стабильность работы системы.</p>
+            <dl class="info-list">
+              <div>
+                <dt>Срок гарантии</dt>
+                <dd class="mono">60 дней</dd>
+              </div>
+              <div>
+                <dt>Обмен при браке</dt>
+                <dd>В течение 14 дней</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="delivery-card">
+            <h3>Новые запечатанные аппараты</h3>
+            <p>Официальная гарантия 12 месяцев. Коробка с заводской пломбой вскрывается при вас после оплаты или под видеозапись перед отправкой.</p>
+            <dl class="info-list">
+              <div>
+                <dt>Срок гарантии</dt>
+                <dd class="mono">12 месяцев</dd>
+              </div>
+              <div>
+                <dt>Документы</dt>
+                <dd>Чек и гарантийный талон</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Доставка и оплата</h2>
+          </div>
+        </div>
+
+        <div class="delivery-grid">
+          <div class="delivery-card">
+            <h3>Самовывоз в Гомеле</h3>
+            <p>Гомель, пр-т Речицкий, 61, 2 этаж. Работаем ежедневно с 10:00 до 20:00. На месте можно сравнить 2-3 модели вживую, вставить свою SIM и перенести данные.</p>
+            <dl class="info-list">
+              <div>
+                <dt>Оплата</dt>
+                <dd>Наличные, карта, рассрочка</dd>
+              </div>
+              <div>
+                <dt>Бронь модели</dt>
+                <dd class="mono">Бесплатно на 24 часа</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="delivery-card">
+            <h3>Доставка по всей Беларуси</h3>
+            <p>Отправляем Европочтой, Белпочтой с описью вложения или курьером до двери за 1-2 дня. Записываем видео конкретного экземпляра с серийным номером до отправки.</p>
+            <dl class="info-list">
+              <div>
+                <dt>Стоимость</dt>
+                <dd class="mono">0 BYN при заказе от 500 BYN</dd>
+              </div>
+              <div>
+                <dt>Осмотр посылки</dt>
+                <dd>Включение и тест до оплаты</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled" id="contacts">
+      <div class="container">
+        <div class="tradein-grid">
+          <div class="delivery-card">
+            <h2>Контакты и запрос модели</h2>
+            <p>Напишите, если хотите забронировать аппарат, уточнить наличие под заказ или получить видеообзор конкретного смартфона с витрины.</p>
+            <dl class="info-list">
+              <div>
+                <dt>Телефон</dt>
+                <dd class="mono">+375 (29) 000-11-22</dd>
+              </div>
+              <div>
+                <dt>Telegram</dt>
+                <dd class="mono">@rezerv_by_demo</dd>
+              </div>
+              <div>
+                <dt>Адрес самовывоза</dt>
+                <dd>Гомель, пр-т Речицкий, 61</dd>
+              </div>
+              <div>
+                <dt>Режим работы</dt>
+                <dd class="mono">10:00 - 20:00 без выходных</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="tradein-form" id="contactForm">
+            <div class="field">
+              <label for="cfContact">Телефон или @telegram</label>
+              <input type="text" id="cfContact" required placeholder="+375 (29) ... или @username">
+            </div>
+            <div class="field">
+              <label for="cfMessage">Какая модель интересует или какой вопрос</label>
+              <textarea id="cfMessage" required placeholder="Например: интересует OnePlus Nord 4 256 ГБ с доставкой в Минск"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Отправить сообщение</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Резерв</span>
+              <span class="brand-city">Магазин смартфонов и Trade-in</span>
+            </span>
+          </a>
+          <p class="footer-desc">Проверенные б/у и новые смартфоны в Гомеле с доставкой по всей Беларуси. Демонстрационный многостраничный магазин.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог смартфонов</a></li>
+            <li><a href="trade-in.html">Калькулятор Trade-in</a></li>
+            <li><a href="delivery.html">Проверка, гарантия и доставка</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Популярные бренды</h4>
+          <ul>
+            <li><a href="catalog.html?brand=OnePlus">OnePlus</a></li>
+            <li><a href="catalog.html?brand=Nothing">Nothing Phone</a></li>
+            <li><a href="catalog.html?brand=Xiaomi">Xiaomi и POCO</a></li>
+            <li><a href="catalog.html?brand=Google">Google Pixel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Точка в Гомеле</h4>
+          <ul>
+            <li>пр-т Речицкий, 61</li>
+            <li>Ежедневно 10:00 - 20:00</li>
+            <li><a class="mono" href="tel:+375290001122">+375 (29) 000-11-22</a></li>
+            <li class="mono">@rezerv_by_demo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Демо-проект «Резерв». УНП и цены приведены как пример структуры магазина.</span>
+        <a href="../index.html">Вернуться в портфолио разработчика</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина заказа" hidden>
+    <div class="drawer-head">
+      <h3>Корзина</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Закрыть корзину">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="drawer-summary">
+        <div>
+          <span>Товары</span>
+          <span class="mono" id="cartSubtotal">0 BYN</span>
+        </div>
+        <div id="cartTradeinRow" hidden>
+          <span id="cartTradeinLabel">Зачет Trade-in</span>
+          <span class="mono is-ok" id="cartTradeinDiscount">-0 BYN</span>
+        </div>
+        <div class="drawer-total">
+          <span>К оплате</span>
+          <span class="mono" id="cartTotal">0 BYN</span>
+        </div>
+      </div>
+
+      <form class="quick-form" id="cartOrderForm">
+        <input type="text" id="orderContact" required placeholder="Телефон или @telegram для связи" aria-label="Контакт для заказа">
+        <button type="submit" class="btn btn-primary btn-full">Отправить заказ в Telegram</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
