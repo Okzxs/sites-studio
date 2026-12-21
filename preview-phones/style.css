@@ -525,15 +525,17 @@ select:focus-visible {
 .card-photo {
   position: relative;
   border-radius: 10px;
-  background: var(--surface-soft);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  padding: 8px;
 }
 
 .card-photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .card-badge {
