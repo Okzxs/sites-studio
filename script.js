@@ -204,6 +204,30 @@
     }
   });
 
+  /* WB/Ozon Lightbox */
+  const wbLb = document.getElementById("wbLightbox");
+  const wbLbImg = document.getElementById("wbLbImg");
+  const wbLbCap = document.getElementById("wbLbCap");
+  const wbLbClose = document.getElementById("wbLbClose");
+  function closeWbLb() {
+    if (!wbLb) return;
+    wbLb.hidden = true;
+    wbLb.setAttribute("aria-hidden", "true");
+  }
+  document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!wbLb || !wbLbImg) return;
+      wbLbImg.src = btn.dataset.lightbox || "";
+      wbLbImg.alt = btn.dataset.caption || "";
+      if (wbLbCap) wbLbCap.textContent = btn.dataset.caption || "";
+      wbLb.hidden = false;
+      wbLb.setAttribute("aria-hidden", "false");
+    });
+  });
+  wbLbClose?.addEventListener("click", closeWbLb);
+  wbLb?.addEventListener("click", (e) => { if (e.target === wbLb) closeWbLb(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWbLb(); });
+
   /* Failsafe Scroll Reveal */
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !prefersReduced) {

@@ -665,6 +665,164 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-wrap: wrap;
 }
 
+/* Extra Services & WB/Ozon Showcase */
+.wb-showcase {
+  background: var(--surface-low);
+  border: 1px solid var(--outline-var);
+  border-radius: var(--r-xl);
+  padding: clamp(20px, 3vw, 32px);
+  display: grid;
+  gap: 24px;
+}
+.wb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.wb-head h3 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.wb-head p {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--on-surface-var);
+  max-width: 56ch;
+}
+.wb-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.wb-price {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.wb-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wb-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--outline-var);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-card);
+  cursor: zoom-in;
+  transition: border-color 180ms var(--ease), transform 200ms var(--ease);
+}
+.wb-zoom:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.wb-zoom img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.wb-item figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 4px;
+}
+.wb-item figcaption strong { font-size: 14.5px; font-weight: 600; }
+.wb-item figcaption span { font-family: var(--mono); font-size: 11.5px; color: var(--on-surface-var); }
+
+.extra-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.extra-card {
+  background: var(--surface-low);
+  border: 1px solid var(--outline-var);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 180ms var(--ease);
+}
+.extra-card:hover { border-color: var(--primary); }
+.extra-card h3 { font-size: 18px; font-weight: 600; }
+.extra-price {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.extra-card p {
+  font-size: 14px;
+  color: var(--on-surface-var);
+  flex: 1;
+  margin-bottom: 6px;
+}
+
+.wb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(14, 18, 15, 0.82);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.wb-lightbox[hidden] { display: none; }
+.wb-lb-inner {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.wb-lb-inner img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+.wb-lb-inner p {
+  font-size: 14px;
+  color: #E5EAE6;
+  text-align: center;
+}
+.wb-lb-close {
+  align-self: flex-end;
+  padding: 8px 16px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wb-lb-close:hover { background: rgba(255, 255, 255, 0.22); }
+
 /* Pricing M3 Cards */
 .rates-grid {
   display: grid;
@@ -906,6 +1064,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 1080px) {
   .hero-bento, .contact-surface { grid-template-columns: 1fr; }
   .rates-grid, .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extra-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -942,5 +1101,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .preview-canvas { padding-right: 0; padding-bottom: 0; }
   .shot-phone { display: none; }
   .segmented-bar { grid-template-columns: repeat(2, 1fr); border-radius: var(--r-md); }
-  .cases-grid, .rates-grid, .steps-row { grid-template-columns: 1fr; }
+  .cases-grid, .rates-grid, .steps-row, .wb-grid, .extra-grid { grid-template-columns: 1fr; }
 }

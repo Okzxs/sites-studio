@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ателье Кухни · Кухни на заказ в Бресте</title>
+  <meta name="description" content="Кухни на заказ от производителя в Бресте и области. Более 10 лет опыта, дизайн-проект, доставка и сборка. От 370 BYN за м.п. ул. Янки Купалы, 111.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <strong>АТЕЛЬЕ <span>КУХНИ</span></strong>
+        <small>Брест · ул. Янки Купалы, 111</small>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#materials">Материалы и цены</a>
+        <a href="#estimator">Калькулятор</a>
+        <a href="#gallery">Примеры</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="phone" href="tel:+375297228082">+375 (29) 722-80-82</a>
+        <a class="btn btn-dark btn-sm" href="#estimator">3D-проект</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+
+    <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+      <a href="#materials">Материалы и цены</a>
+      <a href="#estimator">Калькулятор кухни</a>
+      <a href="#gallery">Примеры работ</a>
+      <a href="#contacts">Контакты и карта</a>
+      <a class="mob-tel" href="tel:+375297228082">+375 (29) 722-80-82</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Более 10 лет в Бресте · От производителя без переплат</p>
+          <h1>Кухни по индивидуальным размерам <em>вплоть до миллиметра</em></h1>
+          <p class="lead">
+            Создаем дизайн-проект, подбираем фасады и европейскую фурнитуру, изготавливаем, доставляем и собираем кухни под ключ по Бресту и Брестской области.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#estimator">Рассчитать стоимость</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/atelie_mebel.brest/" target="_blank" rel="noopener noreferrer">Instagram @atelie_mebel.brest</a>
+          </div>
+
+          <dl class="facts">
+            <div><dt>Опыт работы</dt><dd>более 10 лет</dd></div>
+            <div><dt>Стоимость</dt><dd>от 370 BYN / м.п.</dd></div>
+            <div><dt>Полный цикл</dt><dd>проект, доставка, сборка</dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-frame">
+          <img src="img/hero-kitchen.jpg" alt="Индивидуальный проект кухни Ателье Кухни в Бресте">
+          <figcaption>
+            <span>Дизайн-проект и подбор материалов</span>
+            <strong>Брест и область</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec-warm" id="materials">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Материалы фасадов</p>
+            <h2>Прозрачные цены за погонный метр</h2>
+          </div>
+          <p class="sec-note">Нажмите на подходящий материал, чтобы сразу рассчитать бюджет по вашей длине и планировке.</p>
+        </div>
+
+        <div class="mat-grid">
+          <button type="button" class="mat-card" data-pick-mat="ldsp">
+            <span class="mat-tag">Практичный выбор</span>
+            <h3>ЛДСП</h3>
+            <div class="mat-price">от 370 BYN <span>/ м.п.</span></div>
+            <p>Широкий выбор древесных и однотонных декоров, лаконичная геометрия и быстрый срок изготовления.</p>
+          </button>
+
+          <button type="button" class="mat-card" data-pick-mat="plastic">
+            <span class="mat-tag">Износостойкость</span>
+            <h3>Пластик</h3>
+            <div class="mat-price">от 580 BYN <span>/ м.п.</span></div>
+            <p>Стойкость к влаге, пару и царапинам. Доступны матовые, софт-тач и глянцевые поверхности.</p>
+          </button>
+
+          <button type="button" class="mat-card featured" data-pick-mat="enamel">
+            <span class="mat-tag">Популярно</span>
+            <h3>Эмаль (крашеный МДФ)</h3>
+            <div class="mat-price">от 1 100 BYN <span>/ м.п.</span></div>
+            <p>Любой оттенок по палитре, фрезеровка под неоклассику или гладкие фасады без ручек.</p>
+          </button>
+
+          <button type="button" class="mat-card" data-pick-mat="wood">
+            <span class="mat-tag">Премиум</span>
+            <h3>Массив дерева</h3>
+            <div class="mat-price">от 1 100 BYN <span>/ м.п.</span></div>
+            <p>Натуральная фактура дерева, патина и долговечность на десятилетия для классических интерьеров.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="estimator">
+      <div class="wrap est-grid">
+        <div class="est-copy">
+          <p class="eyebrow">Быстрый подбор вместо длинных меню</p>
+          <h2>Соберите параметры вашей будущей кухни</h2>
+          <p class="sec-note">
+            Расчет опирается на базовые расценки Ателье Кухни за погонный метр. Финальную смету подготовим вместе с дизайн-проектом под ваши размеры и технику.
+          </p>
+
+          <div class="est-controls">
+            <div class="ctrl">
+              <span>Форма кухни</span>
+              <div class="pill-row" id="shapeRow">
+                <button type="button" class="pill active" data-shape="1" data-label="Прямая">Прямая</button>
+                <button type="button" class="pill" data-shape="1.08" data-label="Угловая">Угловая</button>
+                <button type="button" class="pill" data-shape="1.15" data-label="П-образная">П-образная</button>
+                <button type="button" class="pill" data-shape="1.22" data-label="С островом">С островом</button>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <span>Фасад</span>
+              <div class="pill-row" id="matRow">
+                <button type="button" class="pill" data-mat="ldsp" data-rate="370" data-label="ЛДСП">ЛДСП (от 370)</button>
+                <button type="button" class="pill active" data-mat="plastic" data-rate="580" data-label="Пластик">Пластик (от 580)</button>
+                <button type="button" class="pill" data-mat="enamel" data-rate="1100" data-label="Эмаль МДФ">Эмаль (от 1 100)</button>
+                <button type="button" class="pill" data-mat="wood" data-rate="1100" data-label="Массив">Массив (от 1 100)</button>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <span>Стиль</span>
+              <div class="pill-row" id="styleRow">
+                <button type="button" class="pill active" data-style="Минимализм">Минимализм</button>
+                <button type="button" class="pill" data-style="Неоклассика">Неоклассика</button>
+                <button type="button" class="pill" data-style="Скандинавский">Скандинавский</button>
+                <button type="button" class="pill" data-style="Лофт">Лофт</button>
+              </div>
+            </div>
+
+            <div class="ctrl">
+              <div class="range-top">
+                <label for="lenRange">Длина гарнитура</label>
+                <strong id="lenVal">3.2 м.п.</strong>
+              </div>
+              <input type="range" id="lenRange" min="1.8" max="6.0" step="0.2" value="3.2">
+            </div>
+          </div>
+        </div>
+
+        <div class="est-summary">
+          <div class="sum-head">
+            <span>Предварительный ориентир</span>
+            <strong id="estTotal">от 1 860 BYN</strong>
+            <small id="estMeta">Прямая · Пластик · Минимализм · 3.2 м.п.</small>
+          </div>
+
+          <form class="est-form" id="estForm" novalidate>
+            <input type="text" id="cName" placeholder="Ваше имя" required>
+            <input type="tel" id="cPhone" placeholder="+375 (29) 000-00-00" required>
+            <button type="submit" class="btn btn-dark full">Заказать дизайн-проект</button>
+            <p class="est-msg" id="estMsg">Перезвоним, уточним размеры и пригласим в салон на ул. Янки Купалы, 111.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-warm" id="gallery">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Из каталога Ателье Кухни</p>
+            <h2>Примеры планировок и решений</h2>
+          </div>
+          <a class="inline-link" href="#estimator">Подобрать вариант →</a>
+        </div>
+
+        <div class="gal-grid">
+          <figure class="gal-card">
+            <img src="img/k1.jpg" alt="Угловая кухня на заказ" loading="lazy" width="400" height="250">
+            <figcaption><strong>Угловая планировка</strong><span>Эргономичный рабочий треугольник</span></figcaption>
+          </figure>
+          <figure class="gal-card">
+            <img src="img/k2.jpg" alt="Современная кухня с верхними модулями" loading="lazy" width="400" height="250">
+            <figcaption><strong>Современный минимализм</strong><span>Гладкие фасады и встроенная техника</span></figcaption>
+          </figure>
+          <figure class="gal-card">
+            <img src="img/k3.jpg" alt="Двухуровневая кухня под потолок" loading="lazy" width="400" height="250">
+            <figcaption><strong>Кухня в потолок</strong><span>Максимум хранения без зазоров</span></figcaption>
+          </figure>
+          <figure class="gal-card">
+            <img src="img/k4.jpg" alt="Кухня по индивидуальным размерам в Бресте" loading="lazy" width="400" height="250">
+            <figcaption><strong>Индивидуальный проект</strong><span>Точная подгонка под ниши и углы</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-dark" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="eyebrow light">Салон в Бресте</p>
+          <h2>Приходите посмотреть образцы фасадов и фурнитуры</h2>
+          <p class="dark-note">Поможем выбрать цвет, столешницу и наполнение шкафов с учетом вашего бюджета.</p>
+
+          <div class="c-list">
+            <a class="c-row" href="tel:+375297228082">
+              <span>Телефон</span>
+              <strong>+375 (29) 722-80-82</strong>
+            </a>
+            <a class="c-row" href="https://www.instagram.com/atelie_mebel.brest/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <strong>@atelie_mebel.brest</strong>
+            </a>
+            <a class="c-row" href="mailto:info@atelie-kuhni.by">
+              <span>Почта</span>
+              <strong>info@atelie-kuhni.by</strong>
+            </a>
+            <div class="c-row">
+              <span>Адрес салона</span>
+              <strong>г. Брест, ул. Янки Купалы, д. 111</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Ателье Кухни на Яндекс Картах, Брест, ул. Янки Купалы, 111"
+            src="https://yandex.by/map-widget/v1/?ll=23.758240%2C52.104970&z=16&pt=23.758240%2C52.104970%2Cpm2dgm"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-row">
+      <span>Ателье Кухни (atelie-kuhni.by) · Брест · Концепт обновления 2026</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
