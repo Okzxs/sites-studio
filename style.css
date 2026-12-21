@@ -288,23 +288,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .icon-btn {
   width: 40px;
   height: 40px;
-  border-radius: var(--r-full);
+  border-radius: 20px;
   border: 1px solid var(--outline-var);
   background: var(--surface-low);
   color: var(--on-surface);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 260ms var(--spring-fast), border-radius 280ms var(--spring-spatial), background-color 180ms var(--spring-effects);
+  transition: background-color 180ms var(--spring-effects);
 }
-.icon-btn svg { transition: transform 360ms var(--spring-spatial); }
-.icon-btn:hover { background: var(--surface-high); border-radius: 14px; }
-.icon-btn:hover svg { transform: rotate(22deg); }
-.icon-btn:active { transform: scale(0.91); border-radius: 12px; }
+.icon-btn svg { transition: transform 340ms var(--spring-spatial); }
+.icon-btn:hover { background: var(--surface-high); }
+.icon-btn:hover svg { transform: rotate(20deg); }
 
 .menu-trigger, .mobile-sheet { display: none; }
 
-/* M3 Expressive Tactile Buttons (pill -> subtle rounded rect morph on press) */
+/* M3 Expressive Spring Buttons (exact half-height pill radius; spring morph via JS on press) */
 .m3-btn {
   display: inline-flex;
   align-items: center;
@@ -312,24 +311,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   gap: 8px;
   height: 44px;
   padding: 0 22px;
-  border-radius: var(--r-full);
+  border-radius: 22px;
   font-size: 14px;
   font-weight: 500;
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
   transition:
-    transform 260ms var(--spring-fast),
-    border-radius 300ms var(--spring-spatial),
     background-color 180ms var(--spring-effects),
     border-color 180ms var(--spring-effects),
     color 160ms var(--spring-effects),
-    box-shadow 220ms var(--spring-effects);
+    filter 180ms var(--spring-effects);
 }
-.m3-btn:hover { border-radius: 16px; transform: translateY(-1px); }
-.m3-btn:active { transform: scale(0.96); border-radius: 11px; }
 .m3-btn.full { width: 100%; }
-.m3-btn.btn-sm { height: 38px; padding: 0 16px; font-size: 13.5px; }
+.m3-btn.btn-sm { height: 38px; padding: 0 16px; border-radius: 19px; font-size: 13.5px; }
 
 .m3-btn-filled {
   background: var(--primary);
@@ -464,16 +462,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .preview-head strong { display: block; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 .open-chip {
   padding: 8px 14px;
-  border-radius: var(--r-full);
+  border-radius: 17px;
   background: var(--surface-card);
   color: var(--on-surface);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 180ms var(--ease), border-radius 200ms var(--ease), transform 160ms var(--ease);
+  user-select: none;
+  transition: background-color 180ms var(--spring-effects);
 }
 .open-chip:hover { background: var(--surface-high); }
-.open-chip:active { transform: scale(0.98); border-radius: 12px; }
 
 .preview-canvas {
   position: relative;
@@ -528,37 +526,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .segmented-bar {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  display: flex;
+  align-items: stretch;
   padding: 5px;
-  border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--surface-card) 68%, transparent);
-}
-.seg-indicator {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 14px;
-  background: var(--primary);
-  pointer-events: none;
-  transition: transform 380ms var(--spring-spatial), width 380ms var(--spring-spatial), height 380ms var(--spring-spatial);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--surface-card) 58%, transparent);
+  user-select: none;
+  -webkit-user-select: none;
 }
 .seg-item {
-  position: relative;
-  z-index: 1;
+  flex: none;
+  height: 42px;
   border: none;
-  background: transparent;
+  border-radius: 21px;
+  background: color-mix(in srgb, var(--surface-card) 82%, transparent);
   color: var(--on-primary-container);
   font-size: 13px;
   font-weight: 600;
-  padding: 9px 6px;
-  border-radius: var(--r-full);
+  padding: 0 6px;
   cursor: pointer;
-  transition: color 180ms var(--spring-effects), transform 220ms var(--spring-fast);
+  touch-action: manipulation;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 260ms var(--spring-effects), color 220ms var(--spring-effects);
 }
-.seg-item:active { transform: scale(0.96); }
+.seg-item:hover { background: var(--surface-card); }
 .seg-item.active {
+  background: var(--primary);
   color: var(--on-primary);
 }
 
@@ -603,23 +598,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .m3-chip {
   height: 38px;
   padding: 0 16px;
-  border-radius: var(--r-full);
+  border-radius: 19px;
   border: 1px solid var(--outline-var);
   background: var(--surface-card);
   color: var(--on-surface-var);
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 260ms var(--spring-fast), border-radius 320ms var(--spring-spatial), background-color 180ms var(--spring-effects), color 160ms var(--spring-effects), border-color 180ms var(--spring-effects);
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 220ms var(--spring-effects), color 180ms var(--spring-effects), border-color 180ms var(--spring-effects);
 }
-.m3-chip:hover { border-color: var(--primary); color: var(--on-surface); border-radius: 14px; }
+.m3-chip:hover { border-color: var(--primary); color: var(--on-surface); }
 .m3-chip.active {
   background: var(--primary-container);
   color: var(--on-primary-container);
   border-color: transparent;
-  border-radius: 12px;
 }
-.m3-chip:active { transform: scale(0.94); }
 
 /* Projects 2x2 Clean M3 Cards */
 .cases-grid {
@@ -1190,6 +1185,7 @@ html.js-motion .in .stagger-item {
   .hero-pills { grid-template-columns: 1fr; }
   .preview-canvas { padding-right: 0; padding-bottom: 0; }
   .shot-phone { display: none; }
-  .segmented-bar { grid-template-columns: repeat(2, 1fr); border-radius: var(--r-md); }
+  .segmented-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; border-radius: 18px; }
+  .segmented-bar .seg-item { width: auto !important; margin-left: 0 !important; }
   .cases-grid, .rates-grid, .steps-row, .wb-grid, .extra-grid { grid-template-columns: 1fr; }
 }

@@ -33,12 +33,172 @@
   };
 
   const root = document.documentElement;
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReduced = calm.matches;
   if (!prefersReduced) root.classList.add("js-motion");
 
-  /* MD3E Sliding Pill Indicators (Nav + Segmented Control) */
+  /* Real MD3E Spring Physics (Google M3E values: k = 800, damping = 0.6) */
+  class Spring {
+    constructor(v, k = 800, z = 0.6) {
+      this.v = this.to = v;
+      this.s = 0;
+      this.k = k;
+      this.c = 2 * z * Math.sqrt(k);
+    }
+    step(dt) {
+      if (calm.matches) { this.v = this.to; this.s = 0; return false; }
+      for (let i = 0; i < 4; i++) {
+        const h = dt / 4;
+        this.s += ((this.to - this.v) * this.k - this.s * this.c) * h;
+        this.v += this.s * h;
+      }
+      if (Math.abs(this.to - this.v) < 0.01 && Math.abs(this.s) < 0.05) {
+        this.v = this.to;
+        this.s = 0;
+        return false;
+      }
+      return true;
+    }
+  }
+
+  const springTasks = new Set();
+  let springRaf = 0;
+  let springLast = 0;
+  function wakeSprings() {
+    if (springRaf) return;
+    springLast = performance.now();
+    const tick = (t) => {
+      const dt = Math.min(0.032, (t - springLast) / 1000 || 0.016);
+      springLast = t;
+      let active = false;
+      springTasks.forEach((fn) => { if (fn(dt)) active = true; });
+      springRaf = active ? requestAnimationFrame(tick) : 0;
+    };
+    springRaf = requestAnimationFrame(tick);
+  }
+
+  /* Tactile MD3E press morph for standalone buttons, icon buttons & filter chips */
+  function bindSpringMorph(el, opts) {
+    const restR = opts.rest;
+    const pressR = opts.press;
+    const activeR = opts.active ?? restR;
+    const rSpring = new Spring(el.classList.contains("active") ? activeR : restR, 800, 0.6);
+    const sSpring = new Spring(1, 800, 0.6);
+    let down = false;
+    let freeAt = 0;
+
+    const update = (dt) => {
+      const targetR = down ? pressR : (el.classList.contains("active") ? activeR : restR);
+      rSpring.to = targetR;
+      sSpring.to = down ? 0.965 : 1;
+      const m1 = rSpring.step(dt);
+      const m2 = sSpring.step(dt);
+      el.style.borderRadius = `${Math.max(0, rSpring.v).toFixed(1)}px`;
+      el.style.transform = Math.abs(1 - sSpring.v) > 0.0005 ? `scale(${sSpring.v.toFixed(4)})` : "";
+      return m1 || m2 || down;
+    };
+    springTasks.add(update);
+
+    el.addEventListener("pointerdown", () => {
+      down = true;
+      freeAt = performance.now() + 110;
+      wakeSprings();
+    });
+    const release = () => {
+      if (!down) return;
+      const wait = Math.max(0, freeAt - performance.now());
+      setTimeout(() => { down = false; wakeSprings(); }, wait);
+    };
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+    el.addEventListener("pointerleave", release);
+    return () => wakeSprings();
+  }
+
+  document.querySelectorAll(".m3-btn").forEach((el) => {
+    const small = el.classList.contains("btn-sm");
+    bindSpringMorph(el, { rest: small ? 19 : 22, press: 9 });
+  });
+  document.querySelectorAll(".icon-btn").forEach((el) => {
+    bindSpringMorph(el, { rest: 20, press: 10 });
+  });
+  document.querySelectorAll(".open-chip").forEach((el) => {
+    bindSpringMorph(el, { rest: 17, press: 8 });
+  });
+  const chipRefreshers = [];
+  document.querySelectorAll("#filterRow .m3-chip").forEach((el) => {
+    chipRefreshers.push(bindSpringMorph(el, { rest: 19, active: 12, press: 8 }));
+  });
+
+  /* MD3E Connected Spring Button Group (#stageSwitcher): pressed widens +15%, neighbors compress */
+  const stageSwitcher = document.getElementById("stageSwitcher");
+  const segBtns = stageSwitcher ? Array.from(stageSwitcher.querySelectorAll(".seg-item")) : [];
+  if (stageSwitcher && segBtns.length) {
+    const GAP = 6;
+    const pushSprings = segBtns.map(() => new Spring(0, 800, 0.6));
+    const roundSprings = segBtns.map((b) => new Spring(b.classList.contains("active") ? 13 : 21, 800, 0.6));
+    let segDown = -1;
+    let segFreeAt = 0;
+
+    function layoutSeg(dt) {
+      const mobile = window.innerWidth <= 760;
+      let busy = false;
+      pushSprings.forEach((p, i) => {
+        p.to = segDown === i ? 1 : 0;
+        if (p.step(dt)) busy = true;
+      });
+      roundSprings.forEach((r, i) => {
+        r.to = segDown === i ? 9 : (segBtns[i].classList.contains("active") ? 13 : 21);
+        if (r.step(dt)) busy = true;
+      });
+      if (!mobile) {
+        const innerW = stageSwitcher.clientWidth - 10 - GAP * (segBtns.length - 1);
+        if (innerW > 0) {
+          const base = innerW / segBtns.length;
+          const widths = segBtns.map(() => base);
+          pushSprings.forEach((p, i) => {
+            const more = base * 0.16 * p.v;
+            const near = [i - 1, i + 1].filter((j) => segBtns[j]);
+            widths[i] += more;
+            near.forEach((j) => { widths[j] -= more / near.length; });
+          });
+          segBtns.forEach((b, i) => {
+            b.style.width = `${widths[i].toFixed(2)}px`;
+            b.style.marginLeft = i ? `${GAP}px` : "0";
+            b.style.borderRadius = `${Math.max(0, roundSprings[i].v).toFixed(1)}px`;
+          });
+        }
+      } else {
+        segBtns.forEach((b, i) => {
+          b.style.borderRadius = `${Math.max(0, roundSprings[i].v).toFixed(1)}px`;
+        });
+      }
+      return busy || segDown !== -1;
+    }
+    springTasks.add(layoutSeg);
+
+    segBtns.forEach((b, i) => {
+      b.addEventListener("pointerdown", () => {
+        segDown = i;
+        segFreeAt = performance.now() + 110;
+        wakeSprings();
+      });
+      const rel = () => {
+        const idx = i;
+        setTimeout(() => { if (segDown === idx) { segDown = -1; wakeSprings(); } }, Math.max(0, segFreeAt - performance.now()));
+      };
+      b.addEventListener("pointerup", rel);
+      b.addEventListener("pointercancel", rel);
+      b.addEventListener("pointerleave", rel);
+    });
+    window.addEventListener("resize", wakeSprings, { passive: true });
+    requestAnimationFrame(() => { layoutSeg(0.016); });
+    setTimeout(() => { layoutSeg(0.016); }, 160);
+  }
+
+  /* MD3E Sliding Pill Indicator (Top Nav) */
   function attachSlidingPill(container, itemSelector, indicatorClass) {
-    if (!container) return { moveTo: () => {} };
+    if (!container) return { moveTo: () => {}, syncActive: () => {} };
     const ind = document.createElement("span");
     ind.className = indicatorClass;
     ind.setAttribute("aria-hidden", "true");
@@ -163,9 +323,6 @@
   const stageMobImg = document.getElementById("stageMobImg");
   const previewCanvas = document.getElementById("previewCanvas");
 
-  const stageSwitcher = document.getElementById("stageSwitcher");
-  const segSlider = attachSlidingPill(stageSwitcher, ".seg-item", "seg-indicator");
-
   document.querySelectorAll("#stageSwitcher .seg-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = STAGE[btn.dataset.proj];
@@ -175,7 +332,7 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
       });
-      segSlider.moveTo(btn);
+      wakeSprings();
       if (stageKind) stageKind.textContent = p.kind;
       if (stageTitle) stageTitle.textContent = p.title;
       if (stageHref) stageHref.href = p.href;
@@ -197,6 +354,7 @@
     chip.addEventListener("click", () => {
       filterChips.forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
+      chipRefreshers.forEach((fn) => fn());
       const val = chip.dataset.filter;
       let idx = 0;
       caseCards.forEach((card) => {
