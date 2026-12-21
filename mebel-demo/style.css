@@ -4,7 +4,7 @@
   --surface-alt: #EDEAE2;
   --ink: #171918;
   --body: #3A3E3B;
-  --muted: #696E6A;
+  --muted: #565B57;
   --accent: #1E3A2F;
   --accent-hover: #152B22;
   --accent-soft: #E5ECE8;
@@ -676,10 +676,11 @@ p {
 
 .product-cat {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--accent);
 }
 
+.product-body h2,
 .product-body h3 {
   font-size: 24px;
 }

@@ -7,7 +7,7 @@
   --hero-border: rgba(255, 255, 255, 0.12);
   --ink: #121417;
   --ink-2: #4B515B;
-  --ink-3: #6C7380;
+  --ink-3: #59606D;
   --border: rgba(18, 20, 23, 0.09);
   --border-strong: rgba(18, 20, 23, 0.18);
   --accent: #1B54F8;
@@ -877,6 +877,10 @@ textarea:focus-visible {
   color: #C4C9D2;
 }
 
+.tradein-example-row .is-ok {
+  color: #4ADE80;
+}
+
 .tradein-example-row.is-total {
   padding-top: 10px;
   border-top: 1px solid var(--hero-border);
@@ -1300,16 +1304,28 @@ textarea:focus-visible {
   border-left: 0;
 }
 
+.spec-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.spec-head svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.spec-head h3 {
+  margin: 0;
+}
+
 .spec-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink-2);
-  display: grid;
-  place-items: center;
-  margin-bottom: 14px;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
 }
 
 .spec-col h3 {
@@ -1405,6 +1421,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--border);
+  padding-top: 8px;
 }
 
 .faq-item {

@@ -6,7 +6,7 @@
   --espresso-soft: #2E2521;
   --ink: #1A1614;
   --ink-soft: #59504A;
-  --ink-muted: #82766E;
+  --ink-muted: #665B54;
   --line: #E6DDD1;
   --cobalt: #1D4ED8;
   --cobalt-hover: #1E40AF;
@@ -104,7 +104,7 @@ button, input, select { font-family: inherit; }
 }
 .brand small {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 
@@ -279,7 +279,7 @@ button, input, select { font-family: inherit; }
 }
 .bag-primary .bag-top { color: var(--cobalt); font-weight: 600; }
 .bag-secondary .bag-top { color: #BFDBFE; }
-.bag-body h3 {
+.bag-body .bag-title {
   font-family: var(--serif);
   font-size: 32px;
   font-weight: 400;
@@ -412,7 +412,7 @@ button, input, select { font-family: inherit; }
 }
 .pack-badge {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 4px;
@@ -421,7 +421,7 @@ button, input, select { font-family: inherit; }
 }
 .pack-origin {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   opacity: 0.78;
 }
 .pack-label {
